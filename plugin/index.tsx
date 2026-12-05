@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.4.11";
+const PLUGIN_VERSION = "0.4.12";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -26,7 +26,7 @@ const TAG = "[Orbek]";
 const VIDEO = ["WATCH_VIDEO", "WATCH_VIDEO_ON_MOBILE"];
 const TASK_ORDER = ["WATCH_VIDEO", "PLAY_ON_DESKTOP", "STREAM_ON_DESKTOP", "PLAY_ACTIVITY", "WATCH_VIDEO_ON_MOBILE"];
 
-interface Reward { type: number; name: string; orbs: number; img: string; }
+interface Reward { type: number; name: string; orbs: number; img: string; vid: string; sku: string; deco?: string; }
 interface Quest {
     id: string; name: string; game: string; publisher: string; appId: string;
     task: string; target: number; progress: number; configVersion: number;
@@ -90,7 +90,9 @@ function normalize(raw: any): Quest | null {
             type: Number(r.type),
             name: r.messages?.name ?? r.messages?.nameWithArticle ?? "",
             orbs: Number(r.orbQuantity ?? 0),
-            img: asset(q.id, r.asset)
+            img: asset(q.id, r.asset),
+            vid: video(q.id, r.assetVideo, r.asset),
+            sku: String(r.skuId ?? "")
         })),
         hero: asset(q.id, c.assets?.hero, c.assets?.questBarHero, c.assets?.gameTile, c.assets?.gameTileDark, c.assets?.gameTileLight),
         icon: asset(q.id, c.assets?.gameTile, c.assets?.gameTileDark, c.assets?.gameTileLight, c.assets?.logotype, c.assets?.logotypeDark, c.assets?.logotypeLight)
@@ -108,6 +110,40 @@ function normalize(raw: any): Quest | null {
         actUrl: String(tc.enrollmentUrl ?? "")
     };
 }
+
+// a film's address (a cosmetic's preview is often only a film)
+function video(questId: string, ...cands: any[]): string {
+    const a = cands.find(x => typeof x === "string" && /\.(mp4|webm)(\?|$)/i.test(x));
+    if (!a) return "";
+    if (/^https?:/.test(a)) return a;
+    return a.startsWith("quests/") ? CDN + a : `${CDN}quests/${questId}/${a}`;
+}
+
+// Avatar decorations given as a reward: the decoration itself, as the Shop shows it on your avatar.
+// The quest names only the product (sku); the product lists its items, and an avatar decoration
+// (item type 0) has its picture under avatar-decoration-presets. Each product is asked for once.
+const decos = new Map<string, string>(); // sku → decoration picture ("" = the product has none)
+let decoBusy = false;
+async function fetchDecos() {
+    if (decoBusy) return;
+    decoBusy = true;
+    try {
+        for (const q of [...known.values()]) for (const r of q.rewards) {
+            if (r.type !== 3 || !r.sku || decos.has(r.sku)) continue;
+            let pic = "";
+            try {
+                const res = await RestAPI.get({ url: `/collectibles-products/${r.sku}` });
+                const item = (res?.body?.items ?? []).find((i: any) => i?.type === 0 && typeof i.asset === "string" && i.asset);
+                if (item) pic = `${CDN}avatar-decoration-presets/${item.asset}.png?size=240&passthrough=true`;
+            } catch (e) { console.info(TAG, "collectible", r.sku, errText(e)); }
+            decos.set(r.sku, pic);
+            await sleep(400);
+        }
+    } finally { decoBusy = false; }
+}
+const withDecos = (q: Quest): Quest => q.rewards.some(r => r.sku && decos.get(r.sku))
+    ? { ...q, rewards: q.rewards.map(r => (r.sku && decos.get(r.sku) ? { ...r, deco: decos.get(r.sku) } : r)) }
+    : q;
 
 const questsStore = () => {
     try { return findStore("QuestsStore") as any; } catch { return null; }
@@ -890,12 +926,13 @@ async function tick() {
         if (!lastLoad || Date.now() - lastLoad > refreshMs) await load();
         mergeLive();
         findOrbIcon();
+        fetchDecos();
         const me = UserStore.getCurrentUser();
         const body = JSON.stringify({
             v: 1,
             plugin: PLUGIN_VERSION,
-            user: me ? { id: me.id, name: (me as any).globalName ?? me.username, avatar: me.getAvatarURL?.(undefined, 64) ?? "" } : null,
-            quests: [...known.values()],
+            user: me ? { id: me.id, name: (me as any).globalName ?? me.username, avatar: me.getAvatarURL?.(undefined, 128) ?? "" } : null,
+            quests: [...known.values()].map(withDecos),
             loaded, err: loadErr, orbs,
             runs: [...runs.values()].map(r => ({ id: r.id, progress: r.progress, progressAt: r.progressAt, note: r.note, since: r.since })),
             queue: [...queue],

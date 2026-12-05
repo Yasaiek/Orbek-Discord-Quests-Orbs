@@ -129,7 +129,7 @@ func (s *server) handleOp(r opReq) map[string]any {
 		e.push(Cmd{Op: "run", IDs: r.IDs})
 	case "settings":
 		e.mu.Lock()
-		langChanged, autostart := false, (*bool)(nil)
+		langChanged, autostart, wasAuto := false, (*bool)(nil), e.set.AutoMode
 		for k, v := range r.Patch {
 			switch k {
 			case "lang":
@@ -208,8 +208,17 @@ func (s *server) handleOp(r opReq) map[string]any {
 			}
 		}
 		off := !e.set.AutoMode
+		autoChanged := wasAuto != e.set.AutoMode
 		e.saveSettings()
 		e.mu.Unlock()
+
+		if autoChanged { // written down, so "the automat went off by itself" can be checked in the log
+			if off {
+				e.log.Info("L.autoOff")
+			} else {
+				e.log.Info("L.autoOn")
+			}
+		}
 
 		if off {
 			e.push(Cmd{Op: "stopAll"})

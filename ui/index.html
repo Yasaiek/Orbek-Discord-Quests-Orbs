@@ -226,6 +226,14 @@ body.still .q, body.still .mt { animation: none; }
 .im .rwi { width: 22px; height: 22px; color: #c9b2ff; } .im .rwi.t3 { color: #ff8fd0; } .im .rwi.t2 { color: #7cc4ff; }
 .rw .im { width: 42px; height: 42px; border-radius: 9px; flex-shrink: 0; background: #0d0e1a; display: grid; place-items: center; overflow: hidden; }
 .rw .im img, .rw .im video { width: 100%; height: 100%; object-fit: cover; }
+.rw .deco { position: relative; width: 58px; height: 58px; flex-shrink: 0; display: grid; place-items: center; cursor: zoom-in; transition: width .2s, height .2s; }
+.rw .deco.big { width: 150px; height: 150px; cursor: zoom-out; }
+.rw .deco .av { width: 83%; height: 83%; border-radius: 50%; object-fit: cover; background: #0d0e1a; }
+.rw .deco .dc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.rw.hasdeco { flex-wrap: wrap; }
+.rw .rhint { font-size: 11px; color: var(--sub); margin-top: 2px; }
+.row.flash { animation: rowflash 1.6s ease; }
+@keyframes rowflash { 0%, 100% { box-shadow: none; } 20%, 60% { box-shadow: 0 0 0 2px rgba(var(--a1-rgb), .8); } }
 .rw .rn { font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rk { font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 4px; }
 .rk.t4 { color: var(--orb); } .rk.t3 { color: var(--cos); } .rk.t2 { color: var(--game); } .rk.t1 { color: var(--sub); } .rk.t5 { color: #ff8fd0; }
@@ -790,7 +798,7 @@ function orbDot(big) {
 }
 function rewardImg(r) {
   const im = el('div', 'im'); tilt(im, 30, 1.16);
-  const src = r.img || (r.type === 4 ? orbImg(r.orbs) : '');
+  const src = r.img || r.vid || (r.type === 4 ? orbImg(r.orbs) : '');
   const fallback = () => { im.textContent = ''; if (r.type === 4) im.append(orbDot(true)); else im.append(icon(r.type === 3 ? 'spark' : r.type === 2 ? 'game' : 'gift', 'rwi t' + r.type)); };
   if (src) {
     const media = /\.(mp4|webm)(\?|$)/i.test(src) ? Object.assign(el('video'), { autoplay: true, muted: true, loop: true, playsInline: true }) : el('img');
@@ -800,10 +808,22 @@ function rewardImg(r) {
 }
 const rewardName = (r) => (r.type === 4 && r.orbs ? t('r.orbsN', { n: fmtNum(r.orbs) }) : r.name || t('r.t' + r.type));
 
+// an avatar decoration on the user's own avatar, the way the Shop shows it (click: bigger)
+function decoPreview(r) {
+  const box = el('div', 'deco'), av = el('img', 'av'), dc = el('img', 'dc');
+  av.src = (S.user && S.user.avatar) || 'icon.svg'; av.onerror = () => { av.src = 'icon.svg'; };
+  dc.src = r.deco; dc.onerror = () => box.replaceWith(rewardImg({ ...r, deco: '' }));
+  box.title = t('r.preview');
+  box.onclick = (e) => { e.stopPropagation(); box.classList.toggle('big'); };
+  box.append(av, dc);
+  return box;
+}
+
 function rewardEl(r) {
   const row = el('div', 'rw'), txt = el('div'); txt.style.minWidth = '0';
   txt.append(el('div', 'rn', rewardName(r)), withIc({ 4: 'orb', 3: 'spark', 2: 'game', 1: 'gift', 5: 'gift' }[r.type] || 'gift', t('r.t' + r.type), 'rk t' + r.type));
-  row.append(rewardImg(r), txt);
+  if (r.deco) { row.classList.add('hasdeco'); txt.append(el('div', 'rhint', t('r.preview'))); }
+  row.append(r.deco ? decoPreview(r) : rewardImg(r), txt);
   return row;
 }
 
@@ -821,6 +841,12 @@ function actions(q) {
       const x = btn('pri', t('q.run'), () => op({ op: 'run', ids: [q.id] }), 'play');
       if ((q.task === 'PLAY_ON_DESKTOP' || q.task === 'STREAM_ON_DESKTOP') && !S.desktop) { x.disabled = true; x.title = t('q.needApp'); }
       if (q.task === 'STREAM_ON_DESKTOP') x.title = t('run.streamHint');
+    } else if (q.auto && !MINI) { // the automat is off: say so, instead of a card that just stands still
+      btn('', t('q.autoOff'), () => {
+        const nb = document.querySelector('nav button[data-p="settings"]'); if (nb) nb.click();
+        const sw = document.querySelector('[data-set="autoMode"]'), row = sw && sw.closest('.row');
+        if (row) { row.scrollIntoView({ block: 'center', behavior: 'smooth' }); row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 1600); }
+      }, 'settings');
     }
   }
   return acts;
@@ -1038,7 +1064,7 @@ function render(force) {
   $('stopAll').hidden = !(runs.length || S.queue.length);
   const live = runs.length > 0;
   // progress of running quests is updated in place (updateLive); only real changes redraw the list
-  const sig = JSON.stringify([list.map((q) => [q.id, runOf(q) ? 0 : Math.floor(q.progress / 30), q.enrolledAt, q.completedAt, q.claimedAt]), runs.map((r) => r.id + r.note), S.queue, S.connected, S.settings.autoMode, S.desktop, ui, LANG, img]);
+  const sig = JSON.stringify([list.map((q) => [q.id, runOf(q) ? 0 : Math.floor(q.progress / 30), q.enrolledAt, q.completedAt, q.claimedAt, (q.rewards || []).map((r) => r.deco || '')]), runs.map((r) => r.id + r.note), S.queue, S.connected, S.settings.autoMode, S.desktop, ui, LANG, img]);
   if (!force && sig === lastSig) { if (live) updateLive(); return; }
   const animate = force || !lastSig;
   lastSig = sig;

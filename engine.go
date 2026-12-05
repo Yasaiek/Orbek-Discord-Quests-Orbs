@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.4.38"
+var version = "0.4.39"
 
 const appName = "Orbek"
 
@@ -93,6 +93,9 @@ type Reward struct {
 	Name string  `json:"name"`
 	Orbs float64 `json:"orbs"`
 	Img  string  `json:"img"`
+	Vid  string  `json:"vid,omitempty"`  // a film of the reward (cosmetics often have only that)
+	Sku  string  `json:"sku,omitempty"`  // the Shop product of a cosmetic
+	Deco string  `json:"deco,omitempty"` // an avatar decoration's own picture, shown on the user's avatar
 }
 
 const rCollectible, rOrbs = 3, 4

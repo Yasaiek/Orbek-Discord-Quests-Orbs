@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.39 (plugin 0.4.12)
+- Avatar decorations given as a quest reward are shown on your own avatar, the way the Shop shows them; click the preview to enlarge it. Other cosmetics that have only a film show that film.
+- With the automat off, a quest Orbek could do no longer just stands still: its card says the automat is off, and the button opens Settings at that switch.
+- The log notes when the automat is switched on or off.
+
 ## 0.4.38 (plugin 0.4.11)
 - Setup: Vencord builds again when its folder has no .git (the source Orbek downloads as a zip) or git isn't installed. The build gets the commit and the remote from VENCORD_HASH and VENCORD_REMOTE instead of asking git. Thanks to @0xE69 (#1, #2).
 
