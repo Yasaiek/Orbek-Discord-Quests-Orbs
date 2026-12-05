@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.4.12";
+const PLUGIN_VERSION = "0.4.13";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -393,8 +393,7 @@ function claimBar(text: string | null) {
     }
     const q = known.get(claimCur);
     const done = claimAll.filter(id => known.get(id)?.claimedAt || claimGot.some(g => g.id === id)).length;
-    const pic = q ? (q.rewards.find(r => r.img)?.img || q.icon) : "";
-    win.querySelector(".oc-ic")!.innerHTML = pic ? `<img src="${esc(pic)}" alt="">` : "🎁";
+    win.querySelector(".oc-ic")!.innerHTML = q ? picHtml(q) : "🎁";
     win.querySelector(".oc-st")!.innerHTML = text;
     win.querySelector(".oc-n")!.textContent = `${done}/${claimTotal || claimAll.length}`;
     (win.querySelector(".oc-bar i") as HTMLElement).style.width = `${Math.round(done / Math.max(1, claimAll.length) * 100)}%`;
@@ -404,11 +403,30 @@ function claimBar(text: string | null) {
         const st = got ? "ok" : id === claimCur ? "now" : claimSkipped.has(id) ? "skip" : "wait";
         const r = x?.rewards ?? [], orbs = r.reduce((a, b) => a + (b.orbs || 0), 0);
         const what = orbs ? `+${orbs} ${plural(orbs, "Orb", "Orby", "Orbów")}` : (r[0]?.name || "Nagroda");
-        const img = r.find(z => z.img)?.img || x?.icon || "";
-        return `<div class="oc-row ${st}"><div class="oc-img">${img ? `<img src="${esc(img)}" alt="">` : "🎁"}</div>
+        return `<div class="oc-row ${st}"><div class="oc-img">${picHtml(x)}</div>
           <div class="oc-tx"><b>${esc(x?.name ?? "")}</b><span>${esc(what)}</span></div>
           <i class="oc-s">${st === "ok" ? "✓" : st === "skip" ? "⤼" : st === "now" ? "" : "•"}</i></div>`;
     }).join("");
+    picFallback(win);
+}
+
+// a quest's picture, with its other pictures to try when one does not load (see picFallback)
+function picHtml(q: Quest | undefined, ...first: string[]): string {
+    const srcs = [...first, ...(q?.rewards ?? []).map(r => r.img), q?.icon ?? "", q?.hero ?? ""].filter((v, i, a) => v && a.indexOf(v) === i);
+    return srcs.length ? `<img src="${esc(srcs[0])}" data-alt="${esc(srcs.slice(1).join(" "))}" alt="">` : "🎁";
+}
+function picFallback(root: Element) {
+    root.querySelectorAll("img[data-alt]").forEach(im => {
+        if ((im as any).orbekFb) return;
+        (im as any).orbekFb = true;
+        im.addEventListener("error", () => {
+            const rest = (im.getAttribute("data-alt") ?? "").split(" ").filter(Boolean);
+            if (rest.length) { im.setAttribute("data-alt", rest.slice(1).join(" ")); (im as HTMLImageElement).src = rest[0]; }
+            else im.replaceWith("🎁");
+        });
+        const i = im as HTMLImageElement;
+        if (i.complete && i.naturalWidth === 0 && i.src) i.dispatchEvent(new Event("error")); // failed before the listener came
+    });
 }
 
 function unhighlight() {
@@ -444,15 +462,37 @@ function closeRewardModal() {
 }
 
 // karta zadania na stronie zadań: obrazek z adresu …/quests/<id>/…, w górę do elementu z przyciskiem
-function questCard(id: string): HTMLElement | null {
-    const img = document.querySelector(`img[src*="/quests/${id}/"], video[src*="/quests/${id}/"], source[src*="/quests/${id}/"]`);
-    let el: HTMLElement | null = img?.parentElement ?? null;
+function cardAround(start: Element | null): HTMLElement | null {
+    let el: HTMLElement | null = start?.parentElement ?? null;
     for (let i = 0; el && i < 12; i++, el = el.parentElement) {
         const r = el.getBoundingClientRect();
         if (el.querySelector("button") && r.width > 250 && r.height > 180) return el;
     }
     return null;
 }
+function questCard(id: string): HTMLElement | null {
+    for (const m of document.querySelectorAll(`img[src*="/quests/${id}/"], video[src*="/quests/${id}/"], source[src*="/quests/${id}/"], [style*="/quests/${id}/"]`)) {
+        const c = cardAround(m);
+        if (c) return c;
+    }
+    // not by its pictures (not loaded yet, or another quest's): by the reward's name, which tells apart
+    // two quests of one game (e.g. Orbs and a decoration), then by the quest's name if only one card has it
+    const q = known.get(id);
+    if (!q) return null;
+    const names = [...q.rewards.map(r => r.name).filter(n => n && n.length > 3), q.name];
+    for (const name of names) {
+        const hits = new Set<HTMLElement>();
+        const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let t = walk.nextNode(); t; t = walk.nextNode()) {
+            if (!(t.nodeValue ?? "").includes(name) || (t.parentElement?.closest("#orbek-claim, #orbek-toast, #orbek-sum"))) continue;
+            const c = cardAround(t.parentElement);
+            if (c) hits.add(c);
+        }
+        if (hits.size === 1) return [...hits][0];
+    }
+    return null;
+}
+const CLAIM_RE = /odbierz|claim|receber|reclamar|récupérer|abholen|riscatta|получ|отрим|al$|受け取|领取/i;
 
 function claimShow() {
     clearTimeout(claimFindT);
@@ -461,13 +501,18 @@ function claimShow() {
     const n = claimTotal - claimQueue.length;
     claimBar(`Teraz: <b>${(q?.name ?? "nagroda").replace(/</g, "&lt;")}</b>`); void n;
     let tries = 0;
+    const id0 = claimCur;
     const find = () => {
+        if (claimCur !== id0) return;
         const card = questCard(claimCur);
         if (card) {
-            card.classList.add(HL);
-            card.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (!card.classList.contains(HL)) {
+                unhighlight();
+                card.classList.add(HL);
+                card.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
             // zaznaczenie na przycisku odbioru: Enter albo kliknięcie odbiera (to robisz Ty)
-            const btn = [...card.querySelectorAll("button")].find(b => /odbierz|claim|receber|reclamar|récupérer|abholen|riscatta|получ|отрим|al$|受け取|领取/i.test(b.textContent ?? "")) as HTMLButtonElement | undefined;
+            const btn = [...card.querySelectorAll("button")].find(b => CLAIM_RE.test(b.textContent ?? "")) as HTMLButtonElement | undefined;
             if (btn) {
                 btn.classList.add("orbek-claim-btn");
                 setTimeout(() => btn.focus({ preventScroll: true }), 450);
@@ -476,10 +521,13 @@ function claimShow() {
                     const id = claimCur;
                     setTimeout(() => { if (claimCur === id && btn.isConnected) btn.click(); }, 900);
                 }
+                return;
             }
-            return;
+            // the card is there, its claim button not yet (it renders a moment later): look again
         }
-        if (++tries < 40) claimFindT = setTimeout(find, 500); // strona zadań jeszcze się ładuje
+        if (++tries < 40) { claimFindT = setTimeout(find, 500); return; } // strona zadań jeszcze się ładuje
+        // not found in 20 s: say so instead of a spinner forever (a claim by hand still moves on, see onClaimed)
+        claimBar(`⚠️ Nie widzę <b>${esc(known.get(id0)?.name ?? "tej nagrody")}</b> na stronie zadań – odbierz ją sam w Discordzie albo kliknij „Pomiń”`);
     };
     find();
 }
@@ -593,7 +641,7 @@ async function rewardSummary(got: Got[]) {
     box.id = "orbek-sum";
     const rows = items.map(({ q, r, code }, i) => `
         <div class="os-row" style="animation-delay:${i * 70}ms">
-          <div class="os-img">${r.img || q.icon ? `<img src="${esc(r.img || q.icon)}" alt="">` : "🎁"}</div>
+          <div class="os-img">${picHtml(q, r.img)}</div>
           <div class="os-txt">
             <b>${r.orbs ? `+${r.orbs} ${plural(r.orbs, "Orb", "Orby", "Orbów")}` : esc(r.name || "Nagroda")} <i class="os-kind">${esc(KIND[r.type] ?? "Nagroda")}</i></b>
             <span>${esc(q.name)}${r.orbs && r.name && !/orb/i.test(r.name) ? " · " + esc(r.name) : ""}</span>
@@ -620,6 +668,7 @@ async function rewardSummary(got: Got[]) {
     });
     document.addEventListener("keydown", key, true);
     document.body.append(box);
+    picFallback(box);
 }
 
 // ---------- Orbek's own popup: rewards waiting to be claimed (instead of Discord's quest bar) ----------
@@ -635,7 +684,7 @@ function claimToast() {
     const box = old ?? document.createElement("div");
     box.id = "orbek-toast"; box.dataset.sig = sig;
     const orbs = list.reduce((a, q) => a + q.rewards.reduce((b, r) => b + (r.orbs || 0), 0), 0);
-    const pics = list.slice(0, 4).map(q => { const img = q.rewards.find(r => r.img)?.img || q.icon; return `<i title="${esc(q.name)}">${img ? `<img src="${esc(img)}" alt="">` : "🎁"}</i>`; }).join("");
+    const pics = list.slice(0, 4).map(q => `<i title="${esc(q.name)}">${picHtml(q)}</i>`).join("");
     box.innerHTML = `<div class="ot-ic">🎁</div>
       <div class="ot-tx"><b>${list.length} ${plural(list.length, "nagroda czeka", "nagrody czekają", "nagród czeka")} na odebranie</b>
         <span>${list.slice(0, 2).map(q => esc(q.name)).join(" · ")}${list.length > 2 ? ` i ${list.length - 2} więcej` : ""}${orbs ? ` · <b>+${orbs} ${plural(orbs, "Orb", "Orby", "Orbów")}</b>` : ""}</span>
@@ -647,6 +696,7 @@ function claimToast() {
     box.querySelector(".ot-later")!.addEventListener("click", later);
     box.querySelector(".ot-x")!.addEventListener("click", later);
     if (!old) document.body.appendChild(box);
+    picFallback(box);
 }
 
 function claimStart(ids: string[]) {
