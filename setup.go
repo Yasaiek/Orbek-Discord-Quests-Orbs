@@ -282,6 +282,7 @@ func (e *Engine) fetchVencord() (string, error) {
 	if err := unzip(zipPath, tmp); err != nil {
 		return "", err
 	}
+	commit := zipComment(zipPath)
 	os.Remove(zipPath)
 	root := tmp // the archive holds one folder (Vencord-main)
 	if ents, _ := os.ReadDir(tmp); len(ents) == 1 && ents[0].IsDir() {
@@ -291,12 +292,65 @@ func (e *Engine) fetchVencord() (string, error) {
 		return "", err
 	}
 	os.RemoveAll(tmp)
+	if isCommit(commit) { // the build names it (see vencordGitEnv)
+		os.WriteFile(filepath.Join(dst, vencordCommitFile), []byte(commit), 0o644)
+	}
 	e.mu.Lock()
 	e.set.VencordDir = dst
 	e.saveSettings()
 	e.mu.Unlock()
 	s.line("Vencord: %s", dst)
 	return dst, nil
+}
+
+// vencordCommitFile keeps the commit a downloaded Vencord source was made from (a zip has no .git).
+const vencordCommitFile = ".orbek-vencord-commit"
+
+// zipComment: GitHub's source zips carry the commit they were made from as the zip comment.
+func zipComment(p string) string {
+	r, err := zip.OpenReader(p)
+	if err != nil {
+		return ""
+	}
+	defer r.Close()
+	return strings.TrimSpace(r.Comment)
+}
+
+func isCommit(s string) bool {
+	if len(s) != 40 {
+		return false
+	}
+	for _, c := range s {
+		if !strings.ContainsRune("0123456789abcdef", c) {
+			return false
+		}
+	}
+	return true
+}
+
+// vencordGitEnv: Vencord's build asks git for the commit and the remote (scripts/build/common.mjs) and
+// stops when the folder is not a git repository, as with the source Orbek downloads as a zip, or when
+// git is not installed. It takes both from VENCORD_HASH and VENCORD_REMOTE instead when they are set.
+func vencordGitEnv(vdir string) []string {
+	if _, err := os.Stat(filepath.Join(vdir, ".git")); err == nil {
+		if _, err := exec.LookPath("git"); err == nil {
+			return nil
+		}
+	}
+	hash := "unknown"
+	if b, err := os.ReadFile(filepath.Join(vdir, vencordCommitFile)); err == nil {
+		if c := strings.TrimSpace(string(b)); isCommit(c) {
+			hash = c[:7]
+		}
+	}
+	var env []string
+	if os.Getenv("VENCORD_HASH") == "" {
+		env = append(env, "VENCORD_HASH="+hash)
+	}
+	if os.Getenv("VENCORD_REMOTE") == "" {
+		env = append(env, "VENCORD_REMOTE=Vendicated/Vencord")
+	}
+	return env
 }
 
 // ---- 3. plugin ----
@@ -333,6 +387,10 @@ func (e *Engine) buildVencord(node, vdir string) error {
 	pnpmDir := filepath.Join(toolsDir(e.dir), "pnpm-"+ver)
 	nodeDir := filepath.Dir(node)
 	env := append(os.Environ(), "PATH="+nodeDir+string(os.PathListSeparator)+os.Getenv("PATH"), "CI=1", "npm_config_update_notifier=false")
+	if g := vencordGitEnv(vdir); len(g) > 0 {
+		s.line("Vencord: building without git (%s)", strings.Join(g, " "))
+		env = append(env, g...)
+	}
 	run := func(dir string, args ...string) error {
 		cmd := exec.Command(node, args...)
 		cmd.Dir, cmd.Env = dir, env
