@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.38 (plugin 0.4.11)
+- Setup: Vencord builds again when its folder has no .git (the source Orbek downloads as a zip) or git isn't installed. The build gets the commit and the remote from VENCORD_HASH and VENCORD_REMOTE instead of asking git. Thanks to @0xE69 (#1, #2).
+
 ## 0.4.37 (plugin 0.4.11)
 - The coffee in the Support banner is animated: the saucer appears, the cup lands on it, coffee is poured in, the crema swirls and steam rises, with a few sparkles and a heart. It plays when the banner comes into view and again on hover; Settings → Performance → "Coffee animation" turns it off (the coffee then just stands there). The same coffee is on the website.
 
