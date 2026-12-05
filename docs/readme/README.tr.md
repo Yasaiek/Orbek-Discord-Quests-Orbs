@@ -28,7 +28,7 @@
 ## Rehber
 
 1. **Orbek'i indir ve çalıştır** – Orbek.exe'yi proje sayfasından indir, ayrı bir klasöre koy ve çalıştır. Simgesi saatin yanında belirir.
-2. **“Her şeyi kur”a tıkla** – Kurulum sekmesinde Orbek, Node.js ve Vencord'u indirir, eklentiyi koyar, derler ve Discord'a bağlar. Birkaç dakika sürer.
+2. **“Her şeyi kur”a tıkla** – Kurulum sekmesinde Orbek, Node.js ve Vencord'u indirir, eklentiyi koyar, derler ve Discord'a bağlar. Birkaç dakika sürer. Vencord kaynaktan yeniden derlenir ama sahip olduğun hiçbir şey bozulmaz: Vencord ayarları, temalar, Vencord ayarlarında açtığın eklentiler ve diğer userplugin'lerin (örneğin DMLogger) olduğu gibi kalır – Orbek yalnızca kendi klasörünü, src/userplugins/orbQuests'i yazar.
 3. **Discord kendiliğinden yeniden başlar** – Kurulumdan sonra Discord, Orbek eklentisiyle yeniden açılır. Pencerenin altında “Discord bağlı” yeşile döner.
 4. **Görevlere göz at** – Oyunlar, Videolar ve Orbs için sekmeleri, sıralama ve kozmetik filtresi. Her görev ödüllerini, ilerlemesini ve kalan süresini gösterir.
 5. **Kabul et ve al** – “Görevi kabul et” görevi alır. Bitince “Discord'da tek tek al”a tıkla – Discord ödülleri sırayla gösterir, sen yalnızca çıkarsa captcha'yı çözersin.

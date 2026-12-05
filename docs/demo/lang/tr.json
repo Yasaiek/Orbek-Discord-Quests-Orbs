@@ -166,7 +166,7 @@
 "guide.1t": "Orbek'i indir ve çalıştır",
 "guide.1": "Orbek.exe'yi proje sayfasından indir, ayrı bir klasöre koy ve çalıştır. Simgesi saatin yanında belirir.",
 "guide.2t": "“Her şeyi kur”a tıkla",
-"guide.2": "Kurulum sekmesinde Orbek, Node.js ve Vencord'u indirir, eklentiyi koyar, derler ve Discord'a bağlar. Birkaç dakika sürer.",
+"guide.2": "Kurulum sekmesinde Orbek, Node.js ve Vencord'u indirir, eklentiyi koyar, derler ve Discord'a bağlar. Birkaç dakika sürer. Vencord kaynaktan yeniden derlenir ama sahip olduğun hiçbir şey bozulmaz: Vencord ayarları, temalar, Vencord ayarlarında açtığın eklentiler ve diğer userplugin'lerin (örneğin DMLogger) olduğu gibi kalır – Orbek yalnızca kendi klasörünü, src/userplugins/orbQuests'i yazar.",
 "guide.3t": "Discord kendiliğinden yeniden başlar",
 "guide.3": "Kurulumdan sonra Discord, Orbek eklentisiyle yeniden açılır. Pencerenin altında “Discord bağlı” yeşile döner.",
 "guide.4t": "Görevlere göz at",

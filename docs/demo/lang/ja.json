@@ -166,7 +166,7 @@
 "guide.1t": "Orbekをダウンロードして起動",
 "guide.1": "プロジェクトページからOrbek.exeをダウンロードし、専用のフォルダーに入れて起動します。時計の横にアイコンが表示されます。",
 "guide.2t": "「すべてインストール」をクリック",
-"guide.2": "セットアップタブでOrbekがNode.jsとVencordをダウンロードし、プラグインを入れてビルドし、Discordに組み込みます。数分かかります。",
+"guide.2": "セットアップタブでOrbekがNode.jsとVencordをダウンロードし、プラグインを入れてビルドし、Discordに組み込みます。数分かかります。 Vencord はソースから再ビルドされますが、既存のものは壊れません。Vencord の設定・テーマ・Vencord の設定でオンにしたプラグイン・ほかの userplugins（例: DMLogger）はそのまま残ります。Orbek が書き込むのは自分のフォルダー src/userplugins/orbQuests だけです。",
 "guide.3t": "Discordが自動で再起動",
 "guide.3": "セットアップ後、DiscordがOrbekプラグイン付きで再起動します。ウィンドウ下部の「Discord接続中」が緑になります。",
 "guide.4t": "クエストを見る",

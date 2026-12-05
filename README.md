@@ -28,7 +28,7 @@
 ## Tutorial
 
 1. **Download and run Orbek** – Download Orbek.exe from the project page, put it in a folder of its own and run it. Its icon appears next to the clock.
-2. **Click “Install everything”** – On the Setup tab Orbek downloads Node.js and Vencord, puts the plugin in, builds it and hooks it into Discord. It takes a few minutes.
+2. **Click “Install everything”** – On the Setup tab Orbek downloads Node.js and Vencord, puts the plugin in, builds it and hooks it into Discord. It takes a few minutes. Vencord is built again from source, but nothing you already have breaks: Vencord's settings, themes, the plugins you switched on in Vencord's settings and your other userplugins (for example DMLogger) stay as they are – Orbek only writes its own folder, src/userplugins/orbQuests.
 3. **Discord restarts by itself** – After the setup Discord starts again with the Orbek plugin. “Discord connected” turns green at the bottom of the window.
 4. **Browse the quests** – Games, Videos and For Orbs tabs, sorting and a cosmetics filter. Every quest shows its rewards, progress and time left.
 5. **Accept and claim** – “Accept quest” takes the quest. When it's done, click “Claim one by one in Discord” – Discord shows the rewards one after another and you only solve a captcha when one appears.

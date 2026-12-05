@@ -49,7 +49,7 @@ const SITE = {
    ],
    [
     "Click “Install everything”",
-    "On the Setup tab Orbek downloads Node.js and Vencord, puts the plugin in, builds it and hooks it into Discord. It takes a few minutes."
+    "On the Setup tab Orbek downloads Node.js and Vencord, puts the plugin in, builds it and hooks it into Discord. It takes a few minutes. Vencord is built again from source, but nothing you already have breaks: Vencord's settings, themes, the plugins you switched on in Vencord's settings and your other userplugins (for example DMLogger) stay as they are – Orbek only writes its own folder, src/userplugins/orbQuests."
    ],
    [
     "Discord restarts by itself",
@@ -128,7 +128,7 @@ const SITE = {
    ],
    [
     "Kliknij „Zainstaluj wszystko”",
-    "W zakładce Instalacja Orbek sam pobierze Node.js i Vencorda, wgra plugin, zbuduje go i podepnie do Discorda. Trwa to kilka minut."
+    "W zakładce Instalacja Orbek sam pobierze Node.js i Vencorda, wgra plugin, zbuduje go i podepnie do Discorda. Trwa to kilka minut. Vencord buduje się od nowa ze źródeł, ale nic, co już masz, się nie psuje: ustawienia Vencorda, motywy, pluginy włączone w ustawieniach Vencorda i Twoje inne userpluginy (np. DMLogger) zostają bez zmian – Orbek zapisuje tylko swój folder src/userplugins/orbQuests."
    ],
    [
     "Discord sam się uruchomi",
@@ -207,7 +207,7 @@ const SITE = {
    ],
    [
     "Auf „Alles installieren“ klicken",
-    "Im Tab Einrichtung lädt Orbek Node.js und Vencord, legt das Plugin hinein, baut es und hängt es in Discord ein. Das dauert ein paar Minuten."
+    "Im Tab Einrichtung lädt Orbek Node.js und Vencord, legt das Plugin hinein, baut es und hängt es in Discord ein. Das dauert ein paar Minuten. Vencord wird aus dem Quellcode neu gebaut, aber nichts Vorhandenes geht kaputt: Vencord-Einstellungen, Themes, die in den Vencord-Einstellungen eingeschalteten Plugins und deine anderen Userplugins (z. B. DMLogger) bleiben – Orbek schreibt nur seinen eigenen Ordner src/userplugins/orbQuests."
    ],
    [
     "Discord startet von selbst neu",
@@ -286,7 +286,7 @@ const SITE = {
    ],
    [
     "Clique sur « Tout installer »",
-    "Dans l'onglet Installation, Orbek télécharge Node.js et Vencord, y met le plugin, le compile et le branche sur Discord. Ça prend quelques minutes."
+    "Dans l'onglet Installation, Orbek télécharge Node.js et Vencord, y met le plugin, le compile et le branche sur Discord. Ça prend quelques minutes. Vencord est recompilé depuis les sources, mais rien de ce que tu as ne casse : réglages de Vencord, thèmes, plugins activés dans les réglages de Vencord et tes autres userplugins (par ex. DMLogger) restent tels quels – Orbek n'écrit que son propre dossier src/userplugins/orbQuests."
    ],
    [
     "Discord redémarre tout seul",
@@ -365,7 +365,7 @@ const SITE = {
    ],
    [
     "Pulsa «Instalar todo»",
-    "En la pestaña Instalación, Orbek descarga Node.js y Vencord, pone el plugin, lo compila y lo conecta a Discord. Tarda unos minutos."
+    "En la pestaña Instalación, Orbek descarga Node.js y Vencord, pone el plugin, lo compila y lo conecta a Discord. Tarda unos minutos. Vencord se vuelve a compilar desde el código, pero no se rompe nada de lo que ya tienes: los ajustes de Vencord, los temas, los plugins activados en los ajustes de Vencord y tus otros userplugins (por ejemplo DMLogger) se quedan igual – Orbek solo escribe su propia carpeta src/userplugins/orbQuests."
    ],
    [
     "Discord se reinicia solo",
@@ -444,7 +444,7 @@ const SITE = {
    ],
    [
     "Clicca «Installa tutto»",
-    "Nella scheda Installazione Orbek scarica Node.js e Vencord, inserisce il plugin, lo compila e lo collega a Discord. Ci vogliono pochi minuti."
+    "Nella scheda Installazione Orbek scarica Node.js e Vencord, inserisce il plugin, lo compila e lo collega a Discord. Ci vogliono pochi minuti. Vencord viene ricompilato dai sorgenti, ma non si rompe nulla di ciò che hai: impostazioni di Vencord, temi, plugin attivati nelle impostazioni di Vencord e gli altri tuoi userplugin (ad es. DMLogger) restano come sono – Orbek scrive solo la propria cartella src/userplugins/orbQuests."
    ],
    [
     "Discord si riavvia da solo",
@@ -523,7 +523,7 @@ const SITE = {
    ],
    [
     "Clique em “Instalar tudo”",
-    "Na aba Instalação, o Orbek baixa o Node.js e o Vencord, coloca o plugin, compila e liga ao Discord. Leva alguns minutos."
+    "Na aba Instalação, o Orbek baixa o Node.js e o Vencord, coloca o plugin, compila e liga ao Discord. Leva alguns minutos. O Vencord é compilado de novo a partir do código, mas nada do que você já tem quebra: configurações do Vencord, temas, plugins ligados nas configurações do Vencord e seus outros userplugins (por exemplo o DMLogger) ficam como estão – o Orbek grava só a própria pasta src/userplugins/orbQuests."
    ],
    [
     "O Discord reinicia sozinho",
@@ -602,7 +602,7 @@ const SITE = {
    ],
    [
     "Нажмите «Установить всё»",
-    "На вкладке Установка Orbek скачает Node.js и Vencord, добавит плагин, соберёт его и подключит к Discord. Это займёт несколько минут."
+    "На вкладке Установка Orbek скачает Node.js и Vencord, добавит плагин, соберёт его и подключит к Discord. Это займёт несколько минут. Vencord заново собирается из исходников, но ничего из того, что у тебя есть, не ломается: настройки Vencord, темы, плагины, включённые в настройках Vencord, и другие твои userplugins (например, DMLogger) остаются как есть – Orbek пишет только свою папку src/userplugins/orbQuests."
    ],
    [
     "Discord перезапустится сам",
@@ -681,7 +681,7 @@ const SITE = {
    ],
    [
     "Натисніть «Встановити все»",
-    "На вкладці Встановлення Orbek завантажить Node.js і Vencord, додасть плагін, збере його й підключить до Discord. Це триває кілька хвилин."
+    "На вкладці Встановлення Orbek завантажить Node.js і Vencord, додасть плагін, збере його й підключить до Discord. Це триває кілька хвилин. Vencord заново збирається з вихідного коду, але нічого з того, що в тебе є, не ламається: налаштування Vencord, теми, плагіни, увімкнені в налаштуваннях Vencord, та інші твої userplugins (наприклад, DMLogger) лишаються як є – Orbek пише лише свою папку src/userplugins/orbQuests."
    ],
    [
     "Discord перезапуститься сам",
@@ -760,7 +760,7 @@ const SITE = {
    ],
    [
     "“Her şeyi kur”a tıkla",
-    "Kurulum sekmesinde Orbek, Node.js ve Vencord'u indirir, eklentiyi koyar, derler ve Discord'a bağlar. Birkaç dakika sürer."
+    "Kurulum sekmesinde Orbek, Node.js ve Vencord'u indirir, eklentiyi koyar, derler ve Discord'a bağlar. Birkaç dakika sürer. Vencord kaynaktan yeniden derlenir ama sahip olduğun hiçbir şey bozulmaz: Vencord ayarları, temalar, Vencord ayarlarında açtığın eklentiler ve diğer userplugin'lerin (örneğin DMLogger) olduğu gibi kalır – Orbek yalnızca kendi klasörünü, src/userplugins/orbQuests'i yazar."
    ],
    [
     "Discord kendiliğinden yeniden başlar",
@@ -839,7 +839,7 @@ const SITE = {
    ],
    [
     "「すべてインストール」をクリック",
-    "セットアップタブでOrbekがNode.jsとVencordをダウンロードし、プラグインを入れてビルドし、Discordに組み込みます。数分かかります。"
+    "セットアップタブでOrbekがNode.jsとVencordをダウンロードし、プラグインを入れてビルドし、Discordに組み込みます。数分かかります。 Vencord はソースから再ビルドされますが、既存のものは壊れません。Vencord の設定・テーマ・Vencord の設定でオンにしたプラグイン・ほかの userplugins（例: DMLogger）はそのまま残ります。Orbek が書き込むのは自分のフォルダー src/userplugins/orbQuests だけです。"
    ],
    [
     "Discordが自動で再起動",
@@ -918,7 +918,7 @@ const SITE = {
    ],
    [
     "点击“全部安装”",
-    "在安装页，Orbek 会下载 Node.js 和 Vencord、放入插件、构建并接入 Discord。需要几分钟。"
+    "在安装页，Orbek 会下载 Node.js 和 Vencord、放入插件、构建并接入 Discord。需要几分钟。 Vencord 会从源码重新构建，但不会破坏你已有的东西：Vencord 设置、主题、在 Vencord 设置中启用的插件以及你的其他 userplugins（例如 DMLogger）都保持不变——Orbek 只写入自己的文件夹 src/userplugins/orbQuests。"
    ],
    [
     "Discord 会自动重启",

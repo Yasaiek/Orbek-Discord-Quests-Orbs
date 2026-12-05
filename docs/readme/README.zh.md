@@ -28,7 +28,7 @@
 ## 教程
 
 1. **下载并运行 Orbek** – 从项目页面下载 Orbek.exe，放进单独的文件夹并运行。图标会出现在时钟旁边。
-2. **点击“全部安装”** – 在安装页，Orbek 会下载 Node.js 和 Vencord、放入插件、构建并接入 Discord。需要几分钟。
+2. **点击“全部安装”** – 在安装页，Orbek 会下载 Node.js 和 Vencord、放入插件、构建并接入 Discord。需要几分钟。 Vencord 会从源码重新构建，但不会破坏你已有的东西：Vencord 设置、主题、在 Vencord 设置中启用的插件以及你的其他 userplugins（例如 DMLogger）都保持不变——Orbek 只写入自己的文件夹 src/userplugins/orbQuests。
 3. **Discord 会自动重启** – 安装后 Discord 会带着 Orbek 插件重新启动。窗口底部的“Discord 已连接”会变成绿色。
 4. **浏览任务** – 游戏、视频和 Orbs 奖励页签、排序以及装饰筛选。每个任务都会显示奖励、进度和剩余时间。
 5. **接受并领取** – “接受任务”会接下任务。完成后点击“在 Discord 中逐个领取”——Discord 会逐个显示奖励，只有出现验证码时你才需要完成它。

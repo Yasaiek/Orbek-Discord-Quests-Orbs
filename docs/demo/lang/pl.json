@@ -166,7 +166,7 @@
 "guide.1t": "Pobierz i uruchom Orbka",
 "guide.1": "Pobierz Orbek.exe ze strony projektu, wrzuć go do osobnego folderu i uruchom. Ikonka pojawi się przy zegarku.",
 "guide.2t": "Kliknij „Zainstaluj wszystko”",
-"guide.2": "W zakładce Instalacja Orbek sam pobierze Node.js i Vencorda, wgra plugin, zbuduje go i podepnie do Discorda. Trwa to kilka minut.",
+"guide.2": "W zakładce Instalacja Orbek sam pobierze Node.js i Vencorda, wgra plugin, zbuduje go i podepnie do Discorda. Trwa to kilka minut. Vencord buduje się od nowa ze źródeł, ale nic, co już masz, się nie psuje: ustawienia Vencorda, motywy, pluginy włączone w ustawieniach Vencorda i Twoje inne userpluginy (np. DMLogger) zostają bez zmian – Orbek zapisuje tylko swój folder src/userplugins/orbQuests.",
 "guide.3t": "Discord sam się uruchomi",
 "guide.3": "Po instalacji Discord włączy się ponownie z pluginem Orbek. Na dole okna pojawi się zielone „Discord połączony”.",
 "guide.4t": "Przeglądaj zadania",

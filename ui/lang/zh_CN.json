@@ -166,7 +166,7 @@
 "guide.1t": "下载并运行 Orbek",
 "guide.1": "从项目页面下载 Orbek.exe，放进单独的文件夹并运行。图标会出现在时钟旁边。",
 "guide.2t": "点击“全部安装”",
-"guide.2": "在安装页，Orbek 会下载 Node.js 和 Vencord、放入插件、构建并接入 Discord。需要几分钟。",
+"guide.2": "在安装页，Orbek 会下载 Node.js 和 Vencord、放入插件、构建并接入 Discord。需要几分钟。 Vencord 会从源码重新构建，但不会破坏你已有的东西：Vencord 设置、主题、在 Vencord 设置中启用的插件以及你的其他 userplugins（例如 DMLogger）都保持不变——Orbek 只写入自己的文件夹 src/userplugins/orbQuests。",
 "guide.3t": "Discord 会自动重启",
 "guide.3": "安装后 Discord 会带着 Orbek 插件重新启动。窗口底部的“Discord 已连接”会变成绿色。",
 "guide.4t": "浏览任务",
