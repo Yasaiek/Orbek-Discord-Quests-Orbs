@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.4.13";
+const PLUGIN_VERSION = "0.4.14";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -319,6 +319,12 @@ function claimCss() {
 @keyframes osRow { from { opacity: 0; transform: translateY(6px); } }
 #orbek-sum .os-img { width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0; display: grid; place-items: center; overflow: hidden; background: rgba(0,0,0,.3); font-size: 24px; }
 #orbek-sum .os-img img { width: 100%; height: 100%; object-fit: contain; }
+#orbek-sum .os-img video { width: 100%; height: 100%; object-fit: cover; }
+#orbek-sum .os-img.deco, #orbek-claim .oc-img.deco { position: relative; overflow: visible; background: none; border-radius: 0; cursor: zoom-in; transition: width .2s, height .2s; }
+#orbek-sum .os-img.deco { width: 64px; height: 64px; }
+#orbek-sum .os-img.deco.big { width: 150px; height: 150px; cursor: zoom-out; }
+.os-img.deco img.av, .oc-img.deco img.av { position: absolute; left: 8.5%; top: 8.5%; width: 83%; height: 83%; border-radius: 50%; object-fit: cover; }
+.os-img.deco img.dc, .oc-img.deco img.dc { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 #orbek-sum .os-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 #orbek-sum .os-txt b { font-size: 15px; color: #fff; }
 #orbek-sum .os-txt span { font-size: 12.5px; color: #a9a6c8; }
@@ -403,7 +409,8 @@ function claimBar(text: string | null) {
         const st = got ? "ok" : id === claimCur ? "now" : claimSkipped.has(id) ? "skip" : "wait";
         const r = x?.rewards ?? [], orbs = r.reduce((a, b) => a + (b.orbs || 0), 0);
         const what = orbs ? `+${orbs} ${plural(orbs, "Orb", "Orby", "Orbów")}` : (r[0]?.name || "Nagroda");
-        return `<div class="oc-row ${st}"><div class="oc-img">${picHtml(x)}</div>
+        const cos = r.find(z => z.type === 3);
+        return `<div class="oc-row ${st}">${cos && x && (decoOf(cos) || cos.vid) ? rewardPic(x, cos, "oc-img") : `<div class="oc-img">${picHtml(x)}</div>`}
           <div class="oc-tx"><b>${esc(x?.name ?? "")}</b><span>${esc(what)}</span></div>
           <i class="oc-s">${st === "ok" ? "✓" : st === "skip" ? "⤼" : st === "now" ? "" : "•"}</i></div>`;
     }).join("");
@@ -415,6 +422,18 @@ function picHtml(q: Quest | undefined, ...first: string[]): string {
     const srcs = [...first, ...(q?.rewards ?? []).map(r => r.img), q?.icon ?? "", q?.hero ?? ""].filter((v, i, a) => v && a.indexOf(v) === i);
     return srcs.length ? `<img src="${esc(srcs[0])}" data-alt="${esc(srcs.slice(1).join(" "))}" alt="">` : "🎁";
 }
+// a cosmetic as it looks: an avatar decoration on your own avatar (as the Shop shows it), otherwise its film
+const decoOf = (r: Reward) => (r.sku && decos.get(r.sku)) || "";
+function myAvatar(): string {
+    try { return (UserStore.getCurrentUser() as any)?.getAvatarURL?.(undefined, 128) ?? ""; } catch { return ""; }
+}
+function rewardPic(q: Quest, r: Reward, cls: string): string {
+    const deco = r.type === 3 ? decoOf(r) : "";
+    if (deco) return `<div class="${cls} deco" title="Podgląd na Twoim awatarze (kliknij)"><img class="av" src="${esc(myAvatar())}" alt=""><img class="dc" src="${esc(deco)}" alt=""></div>`;
+    if (r.type === 3 && r.vid && !r.img) return `<div class="${cls}"><video src="${esc(r.vid)}" autoplay muted loop playsinline></video></div>`;
+    return `<div class="${cls}">${picHtml(q, r.img)}</div>`;
+}
+
 function picFallback(root: Element) {
     root.querySelectorAll("img[data-alt]").forEach(im => {
         if ((im as any).orbekFb) return;
@@ -641,7 +660,7 @@ async function rewardSummary(got: Got[]) {
     box.id = "orbek-sum";
     const rows = items.map(({ q, r, code }, i) => `
         <div class="os-row" style="animation-delay:${i * 70}ms">
-          <div class="os-img">${picHtml(q, r.img)}</div>
+          ${rewardPic(q, r, "os-img")}
           <div class="os-txt">
             <b>${r.orbs ? `+${r.orbs} ${plural(r.orbs, "Orb", "Orby", "Orbów")}` : esc(r.name || "Nagroda")} <i class="os-kind">${esc(KIND[r.type] ?? "Nagroda")}</i></b>
             <span>${esc(q.name)}${r.orbs && r.name && !/orb/i.test(r.name) ? " · " + esc(r.name) : ""}</span>
@@ -663,6 +682,8 @@ async function rewardSummary(got: Got[]) {
     box.addEventListener("click", e => {
         const t = e.target as HTMLElement;
         if (t === box || t.classList.contains("os-ok")) shut();
+        const d = t.closest?.(".os-img.deco");
+        if (d) d.classList.toggle("big");
         const c = t.getAttribute?.("data-code");
         if (c) { copyText(c); t.textContent = "Skopiowano ✓"; setTimeout(() => { t.textContent = "Kopiuj"; }, 1800); }
     });

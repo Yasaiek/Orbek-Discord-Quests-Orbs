@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.41 (plugin 0.4.14)
+- The summary after claiming shows cosmetics as they look: an avatar decoration on your own avatar (click to enlarge), other cosmetics as their film. The claim window's list does the same.
+
 ## 0.4.40 (plugin 0.4.13)
 - Claiming all: a reward whose card Orbek could not find no longer leaves a spinner forever. Cards are also found by the reward's name (two quests of one game, e.g. Orbs and a decoration), a card whose claim button shows up late is looked at again, and after 20 s the window says to claim it by hand or skip it.
 - Pictures in the claim window, the popup and the summary that do not load fall back to the quest's other pictures, then to a gift.
