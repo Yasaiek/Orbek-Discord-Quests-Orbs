@@ -188,8 +188,8 @@ footer { margin: 90px 0 0; padding: 26px 0 40px; border-top: 1px solid var(--lin
 .tut { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
 .tstep { position: relative; padding: 20px 20px 20px 64px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; transition: border-color .25s, transform .3s var(--ease); }
 .tstep:hover { border-color: var(--line-2); transform: translateY(-3px); }
-.tstep { padding: 20px 20px 20px 76px; overflow: hidden; }
-.tstep .tn { position: absolute; left: 18px; top: 18px; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: 0 12px 24px -12px var(--c2), inset 0 1px 0 rgba(255,255,255,.3); }
+.tstep { padding: 20px; overflow: hidden; }
+.tstep .tn { display: inline-grid; vertical-align: middle; margin: 0 12px 12px 0; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: 0 12px 24px -12px var(--c2), inset 0 1px 0 rgba(255,255,255,.3); }
 .tstep .tn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .tstep .tnum { font: 700 11px var(--font, inherit); letter-spacing: .08em; color: var(--sub); opacity: .7; }
 .tstep::before { content: ""; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, var(--c2), transparent 70%); opacity: .14; pointer-events: none; }
