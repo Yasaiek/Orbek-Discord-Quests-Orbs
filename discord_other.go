@@ -10,6 +10,9 @@ import (
 	"time"
 )
 
+// phoenixRunning: Discord Phoenix is looked for on Windows only.
+func phoenixRunning() bool { return false }
+
 // dialDiscord connects to the Discord client's local socket number i.
 func dialDiscord(i int) (net.Conn, error) {
 	dir := os.Getenv("DROPOMAT_DISCORD") // tests point this at a stand-in

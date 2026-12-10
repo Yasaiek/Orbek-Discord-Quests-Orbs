@@ -9,6 +9,8 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">Report a bug</a> &nbsp;·&nbsp;
   <a href="#support">☕ Support</a>
 </p>
+> **🔥 Discord Phoenix** – Discord is rolling out Phoenix – its new app rebuilt in Rust, for now in early access for Nitro. It has no Vencord, so Orbek doesn't work in it yet. For now, use the regular Discord: Settings → Phoenix and switch back. A version of Orbek for Phoenix is on the way – through Vencord if it comes to Phoenix, or as Orbek's own plugins without Vencord.
+
 <p align="center"><img src="docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
 <td align="center" valign="top"><img src="docs/img/settings.png" alt="" width="420"></td>

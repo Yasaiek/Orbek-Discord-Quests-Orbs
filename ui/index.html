@@ -261,6 +261,7 @@ body.still .q, body.still .mt { animation: none; }
 .setup p { margin: 0; color: var(--sub); }
 .banner { display: flex; align-items: center; gap: 12px; background: rgba(79,163,255,.08); border: 1px solid rgba(79,163,255,.35); border-radius: 14px; padding: 10px 14px; margin-bottom: 16px; font-size: 13px; color: var(--sub); }
 .banner .grow { flex: 1; }
+.banner.phx { background: rgba(255,120,60,.08); border-color: rgba(255,120,60,.4); align-items: flex-start; line-height: 1.5; } .banner.phx b { color: var(--text); } .banner .phxic { font-size: 20px; line-height: 1.2; }
 
 /* rings, mini view */
 .pr { display: flex; align-items: center; gap: 12px; }
@@ -518,6 +519,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
       <div class="grow"><h3><i data-ic="alert"></i><span data-i="setup.title"></span></h3><p data-i="setup.text"></p></div>
       <button class="btn pri" id="goSetup"><i data-ic="setup"></i><span data-i="setup.go"></span></button>
     </div>
+    <div class="banner phx" id="phxBanner" hidden><span class="phxic">🔥</span><div class="grow"><b data-i="phx.title"></b><br><span data-i="phx.banner"></span></div></div>
     <div class="banner" id="plugBanner" hidden><i data-ic="plug"></i><div class="grow" id="plugText"></div><button class="btn pri sm" id="plugBtn" data-i="plug.update"></button></div>
     <div class="tools">
       <div class="trow">
@@ -1059,7 +1061,8 @@ function render(force) {
   $('conn').className = 'conn ' + (S.connected ? 'ok' : 'off'); $('conn').textContent = S.connected ? t('conn.ok') : t('conn.off');
   $('who').hidden = !(S.connected && S.user);
   if (S.user) { $('whoName').textContent = S.user.name; $('whoImg').src = S.user.avatar || 'icon.svg'; }
-  $('setupCard').hidden = S.connected; $('navSetup').hidden = S.connected;
+  $('setupCard').hidden = S.connected || !!S.phoenix; $('navSetup').hidden = S.connected;
+  $('phxBanner').hidden = !S.phoenix; // Discord runs as Phoenix: no Vencord there, the plugin cannot start
   const old = S.connected && S.plugin && vnum(S.plugin) < vnum(S.pluginLatest) && !S.pluginWait;
   $('plugBanner').hidden = !old && !S.pluginWait;
   $('plugBtn').hidden = !!S.pluginWait;

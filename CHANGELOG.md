@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.44 (plugin 0.4.15)
+- Discord Phoenix: when Discord runs as Phoenix (its new app rebuilt in Rust, Nitro early access), the panel says so and how to switch back to the regular Discord – Phoenix has no Vencord, so Orbek's plugin cannot start in it. A version of Orbek for Phoenix is on the way: through Vencord if it comes to Phoenix, or as Orbek's own plugins without Vencord. The same note is on the website and in the README.
+
 ## 0.4.43 (plugin 0.4.15)
 - Rewards popup in Discord: "Remind me every so often" is a switch, and the time is any number of minutes, hours or days (up to 30 days), the same way as "Look for new quests every".
 

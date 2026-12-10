@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.4.43"
+var version = "0.4.44"
 
 const appName = "Orbek"
 
@@ -192,6 +192,7 @@ type Engine struct {
 	// version is not shown as "needs an update" (that made the panel offer the update a second time)
 	plugWait   string
 	plugWaitAt time.Time
+	phoenix    bool // Discord runs as Phoenix (no Vencord there: the plugin cannot start)
 	cmds       []Cmd
 	fails      map[string]time.Time
 	autoSent   map[string]time.Time // quests handed to the plugin by "do them by themselves"
@@ -413,6 +414,7 @@ func (e *Engine) run() {
 	go e.discordLoop()
 	go e.statsLoop("orbek")
 	go e.expiryLoop()
+	go e.phoenixLoop()
 	t := time.NewTicker(30 * time.Second)
 	defer t.Stop()
 	for {
@@ -513,6 +515,26 @@ func (e *Engine) restartSelf(arg string) error {
 		}
 	}()
 	return nil
+}
+
+// phoenixLoop: looks every 10 s whether Discord runs as Phoenix (the panel then says what to do).
+func (e *Engine) phoenixLoop() {
+	t := time.NewTicker(10 * time.Second)
+	defer t.Stop()
+	for {
+		on := phoenixRunning()
+		e.mu.Lock()
+		if on && !e.phoenix {
+			e.log.Warn("L.phoenix")
+		}
+		e.phoenix = on
+		e.mu.Unlock()
+		select {
+		case <-e.quit:
+			return
+		case <-t.C:
+		}
+	}
 }
 
 // plugWaitLocked: the plugin version Orbek just installed while Discord is still starting with it.
