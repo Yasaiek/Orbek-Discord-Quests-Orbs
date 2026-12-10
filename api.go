@@ -177,8 +177,10 @@ func (s *server) handleOp(r opReq) map[string]any {
 				e.set.PopNew = boolean(v)
 			case "popExp":
 				e.set.PopExp = boolean(v)
+			case "popEveryOn":
+				e.set.PopEveryOn = boolean(v)
 			case "popEvery":
-				if n := int(num(v)); n >= 0 && n <= 1440 {
+				if n := int(num(v)); n >= 1 && n <= 43200 {
 					e.set.PopEvery = n
 				}
 			case "popMin":

@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.4.42"
+var version = "0.4.43"
 
 const appName = "Orbek"
 
@@ -55,7 +55,9 @@ type Settings struct {
 	BarInit     bool              `json:"barInit"`
 	// when Orbek's popup in Discord shows the rewards waiting to be claimed (any rule that is on shows it)
 	PopNew   bool `json:"popNew"`   // a reward came that was not there when the popup was put away
-	PopEvery int  `json:"popEvery"` // again every this many minutes, also after "Later" (0 = no)
+	PopEveryOn bool `json:"popEveryOn"` // again every PopEvery minutes, also after "Later"
+	PopEvery int  `json:"popEvery"`   // minutes (1 – 30 days)
+	PopEveryInit bool `json:"popEveryInit"`
 	PopMin   int  `json:"popMin"`   // only from this many waiting rewards (new / every); 0 or 1 = from one
 	PopExp   bool `json:"popExp"`   // a reward ends within ExpiryHours (the reminders' time): shown whatever the count
 	PopInit  bool `json:"popInit"`
@@ -225,6 +227,12 @@ func newEngine(dir string) *Engine {
 	if !e.set.PopInit {
 		e.set.PopNew, e.set.PopExp, e.set.PopInit = true, true, true
 	}
+	if !e.set.PopEveryInit { // 0.4.42 kept "off" as popEvery 0
+		e.set.PopEveryOn, e.set.PopEveryInit = e.set.PopEvery > 0, true
+		if e.set.PopEvery <= 0 {
+			e.set.PopEvery = 60
+		}
+	}
 	if !e.set.FastInit {
 		e.set.FastClose, e.set.FastInit = true, true
 	}
@@ -332,7 +340,7 @@ func (e *Engine) onSync(s Sync) map[string]any {
 	if cmds == nil {
 		cmds = []Cmd{}
 	}
-	return map[string]any{"cmds": cmds, "auto": e.set.AutoMode, "parallel": e.set.Parallel, "autoClick": e.set.ClickSelf, "fastClose": e.set.FastClose, "questBar": e.set.QuestBar, "pop": map[string]any{"new": e.set.PopNew, "every": e.set.PopEvery, "min": e.set.PopMin, "exp": e.set.PopExp, "expHours": max(1, e.set.ExpiryHours)}, "refresh": e.set.RefreshMin, "lang": curLang.Load()}
+	return map[string]any{"cmds": cmds, "auto": e.set.AutoMode, "parallel": e.set.Parallel, "autoClick": e.set.ClickSelf, "fastClose": e.set.FastClose, "questBar": e.set.QuestBar, "pop": map[string]any{"new": e.set.PopNew, "every": popEvery(e.set), "min": e.set.PopMin, "exp": e.set.PopExp, "expHours": max(1, e.set.ExpiryHours)}, "refresh": e.set.RefreshMin, "lang": curLang.Load()}
 }
 
 // desktopTask: done by the Discord app on the computer itself.
@@ -379,6 +387,14 @@ func (e *Engine) autoQueueLocked() {
 	}
 	e.cmds = append(e.cmds, Cmd{Op: "run", IDs: ids})
 	e.log.Info("L.autoQueued", len(ids))
+}
+
+// popEvery: how often the rewards popup comes back, in minutes (0 = not at all)
+func popEvery(s Settings) int {
+	if !s.PopEveryOn {
+		return 0
+	}
+	return max(1, s.PopEvery)
 }
 
 func exp(q *Quest) int64 {

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.43 (plugin 0.4.15)
+- Rewards popup in Discord: "Remind me every so often" is a switch, and the time is any number of minutes, hours or days (up to 30 days), the same way as "Look for new quests every".
+
 ## 0.4.42 (plugin 0.4.15)
 - Settings → "Rewards popup in Discord": choose when Orbek's popup with rewards to claim shows up. The rules add up: when a new reward comes, again every 15 min – 4 h (also after "Later"), only from a minimum number of rewards, and when a reward is about to be lost. "About to be lost" uses the time from Reminders, so both stay in step; the popup then names the reward and how long is left.
 

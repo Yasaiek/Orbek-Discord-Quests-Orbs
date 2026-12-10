@@ -141,7 +141,7 @@ img.i.orbpic { object-fit: contain; filter: drop-shadow(0 0 4px rgba(140,110,255
 .chip .gico { width: 24px; height: 24px; border-radius: 7px; object-fit: cover; flex-shrink: 0; }
 .chip .gico.none { display: inline-grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; background: var(--grad); }
 .chips.off, .pks.off { opacity: .45; pointer-events: none; }
-#popCard.off .row, #popCard.off .frow { opacity: .45; pointer-events: none; }
+#popCard.off .row, #popCard.off .frow, #popEveryRow.dim .every { opacity: .45; pointer-events: none; }
 .cardhint { display: block; color: var(--sub); font-size: 12px; margin: -2px 0 8px; } .cardhint.warn { color: var(--warn); margin: 8px 0 0; }
 .pks { display: inline-flex; padding: 4px; gap: 4px; border-radius: 14px; background: rgba(0,0,0,.25); border: 1px solid var(--line); }
 .pk { display: inline-flex; align-items: center; gap: 6px; min-width: 40px; justify-content: center; padding: 7px 13px; border-radius: 10px; border: 0; background: transparent; color: var(--sub); font: 600 13px var(--display); cursor: pointer; transition: all .18s var(--ease); }
@@ -593,7 +593,9 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
       <small class="cardhint" id="popOffNote" data-i="pop.needBar"></small>
       <label class="row"><span><span data-i="pop.new"></span><small data-i="pop.newHint"></small></span><input type="checkbox" class="sw" data-set="popNew"></label>
       <label class="row"><span><span data-i="pop.exp"></span><small id="popExpHint"></small></span><input type="checkbox" class="sw" data-set="popExp"></label>
-      <div class="frow"><div class="fl"><b data-i="pop.every"></b><small data-i="pop.everyHint"></small></div><div class="pks" id="fPopEvery"></div></div>
+      <label class="row"><span><span data-i="pop.every"></span><small data-i="pop.everyHint"></small></span><input type="checkbox" class="sw" data-set="popEveryOn"></label>
+      <div class="frow" id="popEveryRow"><div class="fl"><b data-i="pop.everyTime"></b></div>
+        <div class="every"><input type="number" id="popN" min="1" max="999"><div class="pks" id="popU"></div></div></div>
       <div class="frow"><div class="fl"><b data-i="pop.min"></b><small data-i="pop.minHint"></small></div><div class="pks" id="fPopMin"></div></div>
       <small class="cardhint warn" id="popNever" data-i="pop.never"></small>
     </div>
@@ -1177,7 +1179,8 @@ function gameIcon(name) {
 }
 function toggleIn(list, v) { const a = (list || []).slice(), i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); return a; }
 const UNITS = [['m', 1], ['h', 60], ['d', 1440]];
-let refUnit = '';
+let refUnit = '', popUnit = '';
+const popClamp = (m) => Math.min(43200, Math.max(1, m));
 function renderFilters(force) {
   const st = S.settings, q = ($('fGameQ').value || '').trim().toLowerCase(), games = (S.games || []).map((g) => g.name);
   const sig = JSON.stringify([st, S.games, q, LANG, orbImg(), S.orbGlyph, S.rpc]);
@@ -1209,11 +1212,16 @@ function renderFilters(force) {
   // when Orbek's popup in Discord shows rewards to claim (rules that add up; the time "ends soon" is the reminders' one)
   $('popCard').classList.toggle('off', !st.questBar); $('popOffNote').hidden = !!st.questBar;
   $('popExpHint').textContent = t('pop.expHint', { h: st.expiryHours || 24 });
-  const pe = $('fPopEvery'); pe.textContent = '';
-  for (const m of [0, 15, 30, 60, 120, 240]) { const b = el('button', 'pk' + ((st.popEvery || 0) === m ? ' on' : ''), m ? (m < 60 ? m + ' min' : m / 60 + ' h') : t('pop.off')); b.type = 'button'; b.onclick = () => setPatch({ popEvery: m }); pe.append(b); }
+  const pmins = st.popEvery || 60;
+  if (!popUnit) popUnit = pmins % 1440 === 0 ? 'd' : pmins % 60 === 0 ? 'h' : 'm';
+  const pper = UNITS.find((u) => u[0] === popUnit)[1];
+  if (document.activeElement !== $('popN')) $('popN').value = Math.max(1, Math.round(pmins / pper));
+  $('popEveryRow').classList.toggle('dim', !st.popEveryOn);
+  const pu = $('popU'); pu.textContent = '';
+  for (const [u, m] of UNITS) { const b = el('button', 'pk' + (u === popUnit ? ' on' : ''), t('u.' + u)); b.type = 'button'; b.onclick = () => { popUnit = u; setPatch({ popEvery: popClamp(Math.round(+$('popN').value || 1) * m) }); }; pu.append(b); }
   const pm = $('fPopMin'); pm.textContent = '';
   for (const n of [1, 2, 3, 5, 10]) { const b = el('button', 'pk' + (Math.max(1, st.popMin || 1) === n ? ' on' : ''), n === 1 ? t('pop.any') : n + '+'); b.type = 'button'; b.onclick = () => setPatch({ popMin: n }); pm.append(b); }
-  $('popNever').hidden = !st.questBar || !!(st.popNew || st.popExp || st.popEvery);
+  $('popNever').hidden = !st.questBar || !!(st.popNew || st.popExp || st.popEveryOn);
   // how often to look for new quests
   const mins = st.refreshMin || 10;
   if (!refUnit) refUnit = mins % 1440 === 0 ? 'd' : mins % 60 === 0 ? 'h' : 'm';
@@ -1232,6 +1240,7 @@ function renderFilters(force) {
   }
 }
 $('fGameQ').oninput = () => renderFilters(true);
+$('popN').onchange = () => { const per = UNITS.find((u) => u[0] === (popUnit || 'h'))[1]; setPatch({ popEvery: popClamp(Math.round(+$('popN').value || 1) * per) }); };
 $('refN').onchange = () => { const per = UNITS.find((u) => u[0] === (refUnit || 'm'))[1]; setPatch({ refreshMin: Math.min(43200, Math.max(1, Math.round(+$('refN').value || 1) * per)) }); };
 const LANG_NAMES = [['en', 'English'], ['pl', 'Polski'], ['de', 'Deutsch'], ['fr', 'Français'], ['es', 'Español'], ['it', 'Italiano'], ['pt_BR', 'Português (BR)'], ['ru', 'Русский'], ['uk', 'Українська'], ['tr', 'Türkçe'], ['ja', '日本語'], ['zh_CN', '简体中文']];
 function flagOf(code) { if (!code) { const s = icon('globe', 'flag'); return s; } const i = el('img', 'flag'); i.src = 'flags/' + code.split('_')[0] + '.svg'; i.alt = ''; return i; }
