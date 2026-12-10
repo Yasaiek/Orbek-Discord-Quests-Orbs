@@ -173,6 +173,18 @@ func (s *server) handleOp(r opReq) map[string]any {
 				e.set.FastClose = boolean(v)
 			case "questBar":
 				e.set.QuestBar = boolean(v)
+			case "popNew":
+				e.set.PopNew = boolean(v)
+			case "popExp":
+				e.set.PopExp = boolean(v)
+			case "popEvery":
+				if n := int(num(v)); n >= 0 && n <= 1440 {
+					e.set.PopEvery = n
+				}
+			case "popMin":
+				if n := int(num(v)); n >= 0 && n <= 50 {
+					e.set.PopMin = n
+				}
 			case "ambient":
 				if x, ok := v.(string); ok && len(x) < 2000 {
 					e.set.Ambient = x

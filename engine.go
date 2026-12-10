@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.4.41"
+var version = "0.4.42"
 
 const appName = "Orbek"
 
@@ -53,6 +53,12 @@ type Settings struct {
 	FastClose   bool              `json:"fastClose"` // the reward window closes at once; a summary of everything comes at the end
 	QuestBar    bool              `json:"questBar"`  // Discord's quest bar above the activity is hidden; Orbek's popup shows rewards to claim
 	BarInit     bool              `json:"barInit"`
+	// when Orbek's popup in Discord shows the rewards waiting to be claimed (any rule that is on shows it)
+	PopNew   bool `json:"popNew"`   // a reward came that was not there when the popup was put away
+	PopEvery int  `json:"popEvery"` // again every this many minutes, also after "Later" (0 = no)
+	PopMin   int  `json:"popMin"`   // only from this many waiting rewards (new / every); 0 or 1 = from one
+	PopExp   bool `json:"popExp"`   // a reward ends within ExpiryHours (the reminders' time): shown whatever the count
+	PopInit  bool `json:"popInit"`
 	FastInit    bool              `json:"fastInit"`
 	VencordDir  string            `json:"vencordDir"`         // where the Vencord source is (for installing the plugin)
 	OrbTile     string            `json:"orbTile"`            // Discord's own Orbs pictures, as the plugin found them on Discord's quests page:
@@ -216,6 +222,9 @@ func newEngine(dir string) *Engine {
 	if !e.set.BarInit {
 		e.set.QuestBar, e.set.BarInit = true, true
 	}
+	if !e.set.PopInit {
+		e.set.PopNew, e.set.PopExp, e.set.PopInit = true, true, true
+	}
 	if !e.set.FastInit {
 		e.set.FastClose, e.set.FastInit = true, true
 	}
@@ -323,7 +332,7 @@ func (e *Engine) onSync(s Sync) map[string]any {
 	if cmds == nil {
 		cmds = []Cmd{}
 	}
-	return map[string]any{"cmds": cmds, "auto": e.set.AutoMode, "parallel": e.set.Parallel, "autoClick": e.set.ClickSelf, "fastClose": e.set.FastClose, "questBar": e.set.QuestBar, "refresh": e.set.RefreshMin, "lang": curLang.Load()}
+	return map[string]any{"cmds": cmds, "auto": e.set.AutoMode, "parallel": e.set.Parallel, "autoClick": e.set.ClickSelf, "fastClose": e.set.FastClose, "questBar": e.set.QuestBar, "pop": map[string]any{"new": e.set.PopNew, "every": e.set.PopEvery, "min": e.set.PopMin, "exp": e.set.PopExp, "expHours": max(1, e.set.ExpiryHours)}, "refresh": e.set.RefreshMin, "lang": curLang.Load()}
 }
 
 // desktopTask: done by the Discord app on the computer itself.

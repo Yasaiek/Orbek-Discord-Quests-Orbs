@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.4.14";
+const PLUGIN_VERSION = "0.4.15";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -344,6 +344,7 @@ html.orbek-nobar [class*="panels"] > div:has([class*="questProgressWrapper"]) { 
 @keyframes otPulse { 50% { box-shadow: 0 0 0 7px rgba(255,190,60,0); } }
 #orbek-toast .ot-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 #orbek-toast .ot-tx > b { font-size: 14.5px; font-weight: 800; color: #fff; } #orbek-toast .ot-tx > span { font-size: 12.5px; color: #b9b6d8; } #orbek-toast .ot-tx > span b { color: #d8c9ff; }
+#orbek-toast .ot-tx > span.ot-soon { color: #ffb86b; font-weight: 600; }
 #orbek-toast .ot-pics { display: flex; margin: 6px 0 4px; } #orbek-toast .ot-pics i { width: 30px; height: 30px; border-radius: 8px; overflow: hidden; display: grid; place-items: center; margin-left: -6px; background: #24223a; box-shadow: 0 0 0 2px #1b1a2b; font-style: normal; font-size: 15px; } #orbek-toast .ot-pics i:first-child { margin-left: 0; } #orbek-toast .ot-pics img { width: 100%; height: 100%; object-fit: cover; }
 #orbek-toast .ot-btns { display: flex; gap: 7px; margin-top: 4px; }
 #orbek-toast .ot-btns button { all: unset; cursor: pointer; padding: 7px 12px; border-radius: 10px; font-weight: 700; font-size: 13px; color: #e6e1ff; background: rgba(255,255,255,.08); } #orbek-toast .ot-btns button:hover { background: rgba(255,255,255,.16); }
@@ -693,26 +694,52 @@ async function rewardSummary(got: Got[]) {
 }
 
 // ---------- Orbek's own popup: rewards waiting to be claimed (instead of Discord's quest bar) ----------
-let toastSeen = ""; // the rewards the popup was put away for ("Later"): it comes back when there are new ones
+// When it shows (Orbek's Settings → "Popup with rewards in Discord"; any rule that is on shows it):
+//   new   – a reward came that was not there when the popup was put away ("Later")
+//   every – again every so many minutes, also after "Later"
+//   min   – new / every only from this many waiting rewards
+//   exp   – a reward ends within the reminders' time: shown whatever the count, once per reward
+let pop = { new: true, every: 0, min: 0, exp: true, expHours: 24 };
+const toastPut = new Set<string>(); // what the popup was put away with: quest ids, and "exp:<id>" for ending ones
+let toastLaterAt = 0;
+function leftText(ms: number) {
+    const h = Math.floor(ms / 3_600_000);
+    return h >= 1 ? `${h} h` : `${Math.max(1, Math.round(ms / 60_000))} min`;
+}
 function claimToast() {
     const old = document.getElementById("orbek-toast");
     const now = Date.now();
     const list = [...known.values()].filter(q => q.completedAt && !q.claimedAt && !(q.expiresAt && q.expiresAt <= now));
     const sig = list.map(q => q.id).sort().join(",");
-    if (!barSwap || !list.length || claimTotal || document.getElementById("orbek-sum") || sig === toastSeen) { old?.remove(); return; }
-    if (old && old.dataset.sig === sig) return;
+    if (!barSwap || !list.length || claimTotal || document.getElementById("orbek-sum")) { old?.remove(); return; }
+    const soon = list.filter(q => q.expiresAt && q.expiresAt - now <= pop.expHours * 3_600_000).sort((a, b) => a.expiresAt - b.expiresAt);
+    if (!old) {
+        const urgent = pop.exp && soon.some(q => !toastPut.has("exp:" + q.id));
+        const enough = list.length >= Math.max(1, pop.min);
+        const fresh = pop.new && list.some(q => !toastPut.has(q.id));
+        const due = pop.every > 0 && now - toastLaterAt >= pop.every * 60_000;
+        if (!urgent && !(enough && (fresh || due))) return;
+    }
+    const soonTxt = pop.exp && soon.length ? `⏳ ${esc(soon[0].name)} – przepada za ${leftText(soon[0].expiresAt - now)}${soon.length > 1 ? ` (+${soon.length - 1})` : ""}` : "";
+    if (old && old.dataset.sig === sig + soonTxt) return;
     claimCss();
     const box = old ?? document.createElement("div");
-    box.id = "orbek-toast"; box.dataset.sig = sig;
+    box.id = "orbek-toast"; box.dataset.sig = sig + soonTxt;
     const orbs = list.reduce((a, q) => a + q.rewards.reduce((b, r) => b + (r.orbs || 0), 0), 0);
     const pics = list.slice(0, 4).map(q => `<i title="${esc(q.name)}">${picHtml(q)}</i>`).join("");
     box.innerHTML = `<div class="ot-ic">🎁</div>
       <div class="ot-tx"><b>${list.length} ${plural(list.length, "nagroda czeka", "nagrody czekają", "nagród czeka")} na odebranie</b>
         <span>${list.slice(0, 2).map(q => esc(q.name)).join(" · ")}${list.length > 2 ? ` i ${list.length - 2} więcej` : ""}${orbs ? ` · <b>+${orbs} ${plural(orbs, "Orb", "Orby", "Orbów")}</b>` : ""}</span>
+        ${soonTxt ? `<span class="ot-soon">${soonTxt}</span>` : ""}
         <div class="ot-pics">${pics}</div>
         <div class="ot-btns"><button class="ot-go">Odbierz wszystko</button><button class="ot-later">Później</button></div></div>
       <button class="ot-x" title="Zamknij">✕</button>`;
-    const later = () => { toastSeen = sig; box.classList.add("out"); setTimeout(() => box.remove(), 200); };
+    const later = () => {
+        for (const q of list) toastPut.add(q.id);
+        for (const q of soon) toastPut.add("exp:" + q.id);
+        toastLaterAt = Date.now();
+        box.classList.add("out"); setTimeout(() => box.remove(), 200);
+    };
     box.querySelector(".ot-go")!.addEventListener("click", () => { box.remove(); claimStart(list.map(q => q.id)); });
     box.querySelector(".ot-later")!.addEventListener("click", later);
     box.querySelector(".ot-x")!.addEventListener("click", later);
@@ -1021,6 +1048,7 @@ async function tick() {
             autoClick = res.autoClick !== false;
             fastClose = res.fastClose !== false;
             barSwap = res.questBar !== false;
+            if (res.pop) pop = { new: res.pop.new !== false, every: Math.max(0, Number(res.pop.every) || 0), min: Math.max(0, Number(res.pop.min) || 0), exp: res.pop.exp !== false, expHours: Math.max(1, Number(res.pop.expHours) || 24) };
             document.documentElement.classList.toggle("orbek-nobar", barSwap);
             maxParallel = Math.max(0, Number(res.parallel ?? 1));
             if (!autoAllowed && (runs.size || queue.length)) stopAll();

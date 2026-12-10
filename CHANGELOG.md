@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.42 (plugin 0.4.15)
+- Settings → "Rewards popup in Discord": choose when Orbek's popup with rewards to claim shows up. The rules add up: when a new reward comes, again every 15 min – 4 h (also after "Later"), only from a minimum number of rewards, and when a reward is about to be lost. "About to be lost" uses the time from Reminders, so both stay in step; the popup then names the reward and how long is left.
+
 ## 0.4.41 (plugin 0.4.14)
 - The summary after claiming shows cosmetics as they look: an avatar decoration on your own avatar (click to enlarge), other cosmetics as their film. The claim window's list does the same.
 
