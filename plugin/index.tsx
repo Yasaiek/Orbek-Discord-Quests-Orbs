@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.4.15";
+const PLUGIN_VERSION = "0.4.16";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -291,6 +291,16 @@ let barSwap = true; // Discord's quest bar above the activity: hidden, and Orbek
 let fastClose = true; // okno nagrody zamyka się od razu, a na końcu wyskakuje podsumowanie pluginu
 const clicked = new Set<string>();
 const HL = "orbek-claim-hl";
+// a claim that failed (Discord's "Something went wrong / Try again") or got no answer at all is tried again by itself
+const CLAIM_TRIES = 4; // tries in a row; then the reward goes to the end of the queue once, then it is skipped
+const claimTries = new Map<string, number>();
+const claimRequeued = new Set<string>();
+const claimHuman = new Set<string>(); // a captcha was not solved: this one waits for your click, no auto retry
+let claimRetryT: any = 0, claimWatchT: any = 0;
+// a pause between claims: many claims in a row make Discord show a captcha almost every time
+const CLAIM_GAP = 5000, CLAIM_JITTER = 3000;
+let claimLastAt = 0; // when Orbek last clicked a claim (or its retry)
+const claimWait = () => Math.max(900, claimLastAt + CLAIM_GAP + Math.random() * CLAIM_JITTER - Date.now());
 
 function claimCss() {
     if (document.getElementById("orbek-claim-css")) return;
@@ -513,6 +523,25 @@ function questCard(id: string): HTMLElement | null {
     return null;
 }
 const CLAIM_RE = /odbierz|claim|receber|reclamar|récupérer|abholen|riscatta|получ|отрим|al$|受け取|领取/i;
+function claimButton(card: HTMLElement | null) {
+    return card ? [...card.querySelectorAll("button")].find(b => CLAIM_RE.test(b.textContent ?? "")) as HTMLButtonElement | undefined : undefined;
+}
+// Discord's "Try again" after a failed claim: in its window or on the quest's card
+const RETRY_RE = /spróbuj (ponownie|jeszcze raz)|try again|retry|erneut versuchen|réessayer|riprova|reintenta|tentar novamente|tente novamente|tekrar dene|попробовать снова|повторить|спробувати знову|再試行|もう一度|重试|再试/i;
+function retryButton(): HTMLElement | null {
+    const scopes = [...document.querySelectorAll('[class*="layerContainer"], [role="dialog"]'), questCard(claimCur)];
+    for (const s of scopes) {
+        if (!s) continue;
+        for (const b of s.querySelectorAll('button, [role="button"]')) {
+            if (b.closest("#orbek-claim, #orbek-toast, #orbek-sum")) continue;
+            if (RETRY_RE.test(b.textContent ?? "") && (b as HTMLElement).offsetParent && !(b as HTMLButtonElement).disabled) return b as HTMLElement;
+        }
+    }
+    return null;
+}
+function captchaOpen() {
+    return !!document.querySelector('iframe[src*="hcaptcha"], iframe[src*="captcha"], iframe[title*="captcha" i]');
+}
 
 function claimShow() {
     clearTimeout(claimFindT);
@@ -532,14 +561,24 @@ function claimShow() {
                 card.scrollIntoView({ behavior: "smooth", block: "center" });
             }
             // zaznaczenie na przycisku odbioru: Enter albo kliknięcie odbiera (to robisz Ty)
-            const btn = [...card.querySelectorAll("button")].find(b => CLAIM_RE.test(b.textContent ?? "")) as HTMLButtonElement | undefined;
+            const btn = claimButton(card);
             if (btn) {
                 btn.classList.add("orbek-claim-btn");
                 setTimeout(() => btn.focus({ preventScroll: true }), 450);
                 if (autoClick && !clicked.has(claimCur)) { // jedno kliknięcie na zadanie; dalej (captcha) – Ty
                     clicked.add(claimCur);
                     const id = claimCur;
-                    setTimeout(() => { if (claimCur === id && btn.isConnected) btn.click(); }, 900);
+                    const wait = claimWait();
+                    if (wait > 1500) claimBar(`Teraz: <b>${esc(known.get(id)?.name ?? "nagroda")}</b> · ⏳ odbiór za ${Math.ceil(wait / 1000)} s (przerwa, żeby nie było captchy)`);
+                    claimFindT = setTimeout(() => {
+                        if (claimCur !== id) return;
+                        const b = btn.isConnected ? btn : claimButton(questCard(id));
+                        if (!b) { clicked.delete(id); claimShow(); return; } // the card was drawn again: find it once more
+                        claimLastAt = Date.now();
+                        claimBar(`Teraz: <b>${esc(known.get(id)?.name ?? "nagroda")}</b>`);
+                        b.click();
+                        claimWatch(id);
+                    }, wait);
                 }
                 return;
             }
@@ -572,6 +611,7 @@ function showQuest(id: string) {
 
 function claimNext(skip = false) {
     if (skip && claimCur) { say("claimSkip", known.get(claimCur)); claimSkipped.add(claimCur); }
+    clearTimeout(claimRetryT); clearTimeout(claimWatchT); claimRetryT = claimWatchT = 0;
     claimCur = "";
     while (claimQueue.length) {
         const id = claimQueue.shift()!;
@@ -584,6 +624,7 @@ function claimNext(skip = false) {
 
 function claimEnd(done = false) {
     clearTimeout(claimFindT);
+    clearTimeout(claimRetryT); clearTimeout(claimWatchT); claimRetryT = claimWatchT = 0;
     unhighlight();
     if (done && claimTotal) say("claimAllDone");
     claimQueue = []; claimCur = ""; claimTotal = 0; claimAll = [];
@@ -751,23 +792,85 @@ function claimStart(ids: string[]) {
     const list = ids.filter(id => { const q = known.get(id); return q && q.completedAt && !q.claimedAt; });
     if (!list.length) { say("claimNone"); return; }
     claimQueue = list; claimTotal = list.length; clicked.clear(); claimAll = [...list]; claimSkipped = new Set();
+    claimTries.clear(); claimRequeued.clear(); claimHuman.clear();
     openQuests();
     setTimeout(() => claimNext(), 700);
 }
 
 // Discord wydał nagrodę (kliknięciem w Discordzie) – następna
-// Discord nie wydał nagrody (np. captcha nierozwiązana) – zostajemy przy tej, klikasz sam
+// Discord nie wydał nagrody: błąd po jego stronie → Orbek klika „Spróbuj ponownie” (albo „Odbierz nagrodę”) sam,
+// kilka razy z coraz dłuższą przerwą; nierozwiązana captcha → czeka na Ciebie (captchy Orbek nie rusza)
 function onClaimFail(e: any) {
     const id = String(e?.questId ?? "");
-    if (id && id === claimCur) {
-        const q = known.get(id);
-        claimBar(`⚠️ <b>${(q?.name ?? "").replace(/</g, "&lt;")}</b> – nie wyszło, kliknij „Odbierz nagrodę” sam`);
+    if (!id || id !== claimCur) return;
+    const name = esc(known.get(id)?.name ?? "");
+    let captcha = false;
+    try { captcha = /captcha/i.test(JSON.stringify(e)); } catch { }
+    if (captcha || !autoClick) {
+        clearTimeout(claimWatchT);
+        if (captcha) claimHuman.add(id);
+        claimBar(captcha
+            ? `🧩 <b>${name}</b> – captcha nie przeszła. Kliknij „Odbierz nagrodę” sam albo „Pomiń”`
+            : `⚠️ <b>${name}</b> – nie wyszło, kliknij „Odbierz nagrodę” sam`);
+        return;
     }
+    claimRetry(id);
+}
+
+// no answer from Discord after the click (no success, no error): not left spinning forever
+function claimWatch(id: string) {
+    clearTimeout(claimWatchT);
+    claimWatchT = setTimeout(() => {
+        if (claimCur !== id || known.get(id)?.claimedAt || claimHuman.has(id)) return;
+        if (captchaOpen()) { claimBar(`🧩 Captcha – rozwiąż ją w Discordzie, Orbek poczeka`); claimWatch(id); return; }
+        claimRetry(id);
+    }, 20_000);
+}
+
+function claimRetry(id: string) {
+    if (id !== claimCur || claimRetryT) return; // one retry at a time (Discord may send the error twice)
+    clearTimeout(claimWatchT);
+    const name = esc(known.get(id)?.name ?? "");
+    const n = (claimTries.get(id) ?? 0) + 1;
+    claimTries.set(id, n);
+    if (n > CLAIM_TRIES) {
+        const again = !claimRequeued.has(id) && claimQueue.length > 0;
+        claimBar(again
+            ? `⚠️ <b>${name}</b> – Discord dalej daje błąd, wrócę do niej na końcu`
+            : `⚠️ <b>${name}</b> – nie dało się odebrać, pomijam (odbierzesz ją później)`);
+        claimRetryT = setTimeout(() => {
+            claimRetryT = 0;
+            if (claimCur !== id) return;
+            closeRewardModal();
+            if (again) { claimRequeued.add(id); claimTries.set(id, 0); claimQueue.push(id); claimNext(); }
+            else claimNext(true);
+        }, 2500);
+        return;
+    }
+    const wait = Math.max(claimWait(), 2000 * n); // dłużej z każdą próbą, ale nie szybciej niż przerwa między odbiorami
+    claimBar(`🔄 <b>${name}</b> – błąd Discorda, próbuję ponownie za ${Math.ceil(wait / 1000)} s (${n}/${CLAIM_TRIES})`);
+    claimRetryT = setTimeout(() => {
+        claimRetryT = 0;
+        if (claimCur !== id || known.get(id)?.claimedAt) return;
+        if (captchaOpen()) { claimBar(`🧩 Captcha – rozwiąż ją w Discordzie, Orbek poczeka`); claimWatch(id); return; }
+        claimLastAt = Date.now();
+        const again = retryButton();
+        if (again) { again.click(); claimBar(`Teraz: <b>${name}</b> · ponowna próba ${n}/${CLAIM_TRIES}`); claimWatch(id); return; }
+        // no "Try again" to press: Discord's window shut, and the card's claim button once more
+        if (rewardDialog()) closeRewardModal();
+        setTimeout(() => {
+            if (claimCur !== id) return;
+            const b = claimButton(questCard(id));
+            if (b) { b.click(); claimBar(`Teraz: <b>${name}</b> · ponowna próba ${n}/${CLAIM_TRIES}`); claimWatch(id); }
+            else { clicked.delete(id); claimShow(); } // card not found: look for it, it is clicked when found
+        }, 400);
+    }, wait);
 }
 
 function onClaimed(e: any) {
     const id = String(e?.questId ?? "");
     const q = known.get(id);
+    if (id && id === claimCur) { clearTimeout(claimRetryT); clearTimeout(claimWatchT); claimRetryT = claimWatchT = 0; }
     if (id && claimTotal && !claimGot.some(g => g.id === id)) claimGot.push({ id, code: findCode(e) }); // for the summary at the end
     else if (id && !claimTotal && fastClose && !soloGot.some(g => g.id === id)) { // claimed by hand: a summary shortly after
         soloGot.push({ id, code: findCode(e) });

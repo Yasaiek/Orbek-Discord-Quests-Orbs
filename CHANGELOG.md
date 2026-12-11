@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.45 (plugin 0.4.16)
+- Claiming: when Discord answers a claim with an error ("Something went wrong" / "Try again"), Orbek presses "Try again" itself (or the claim button once more), up to 4 times with longer and longer pauses. A reward that still fails goes to the end of the queue once, then it is skipped, so the claim window no longer gets stuck on it. A claim that gets no answer at all is tried again after 20 s. A captcha is never touched: Orbek waits while it is open, and a captcha that was not solved is left for you to click.
+- Claiming: a pause of 5-8 s between claims (and retries), because many claims in a row made Discord ask for a captcha almost every time.
+
 ## 0.4.44 (plugin 0.4.15)
 - Discord Phoenix: when Discord runs as Phoenix (its new app rebuilt in Rust, Nitro early access), the panel says so and how to switch back to the regular Discord – Phoenix has no Vencord, so Orbek's plugin cannot start in it. A version of Orbek for Phoenix is on the way: through Vencord if it comes to Phoenix, or as Orbek's own plugins without Vencord. The same note is on the website and in the README.
 
