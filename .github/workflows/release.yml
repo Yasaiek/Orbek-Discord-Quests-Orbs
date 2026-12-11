@@ -28,6 +28,22 @@ jobs:
           test -n "$V"
           echo "v=$V" >> "$GITHUB_OUTPUT"
           if gh release view "v$V" >/dev/null 2>&1; then echo "exists=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Release notes from CHANGELOG
+        run: |
+          V="${{ steps.v.outputs.v }}"
+          # the section "## <version>" (the heading may go on, e.g. "## 0.4.45 (plugin 0.4.16)") up to the next "## "
+          awk -v v="## $V" '{ sub(/\r$/, "") }
+            /^## / { if (f) exit; f = ($0 == v || index($0, v " ") == 1); next }
+            f' CHANGELOG.md | sed -e '/./,$!d' > notes.md
+          test -s notes.md || echo "Orbek $V" > notes.md
+          cat notes.md
+      - name: Fill in the notes of a release published without them
+        if: steps.v.outputs.exists == '1'
+        run: |
+          V="${{ steps.v.outputs.v }}"
+          BODY=$(gh release view "v$V" --json body -q .body)
+          # only a release that got the bare fallback "Orbek <version>": notes written by hand are left alone
+          if [ "$BODY" = "Orbek $V" ] && [ "$(cat notes.md)" != "Orbek $V" ]; then gh release edit "v$V" --notes-file notes.md; fi
       - name: Build
         if: steps.v.outputs.exists != '1'
         env:
@@ -48,6 +64,4 @@ jobs:
         if: steps.v.outputs.exists != '1'
         run: |
           V="${{ steps.v.outputs.v }}"
-          awk -v v="## $V" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
-          test -s notes.md || echo "Orbek $V" > notes.md
           gh release create "v$V" Orbek.exe Orbek-update.bin version.json --title "Orbek $V" --notes-file notes.md
