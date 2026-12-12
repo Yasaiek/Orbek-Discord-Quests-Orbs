@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.4 (plugin 0.5.1)
+- Discord Phoenix: the plugin no longer puts an Orbek button next to Mute; Orbek opens from its tray icon as before.
+
 ## 0.5.3 (plugin 0.5.0)
 - Discord Phoenix: Sunbird 0.8.2 keeps its plugins and settings in a new folder for the Phoenix of a regular Discord install (Discord\phoenix\sunbird instead of DiscordPhoenix\sunbird) and doesn't move the old ones over. Orbek now looks in the folder Sunbird really uses, so after that update it offers to install the Phoenix plugin again instead of saying it is up to date, and it installs there.
 

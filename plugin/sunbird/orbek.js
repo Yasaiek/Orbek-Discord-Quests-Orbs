@@ -1,5 +1,5 @@
 // @description Orbek for Discord Phoenix: links Discord's Quests and Orbs with the Orbek app on this computer
-// @version 0.5.0
+// @version 0.5.1
 // @author Sówka (Yasaiek)
 // @permissions discord http
 
@@ -22,7 +22,7 @@
 (function () {
   "use strict";
 
-  const PLUGIN_VERSION = "0.5.0"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
+  const PLUGIN_VERSION = "0.5.1"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
   const CDN = "https://cdn.discordapp.com/";
   const VIDEO = ["WATCH_VIDEO", "WATCH_VIDEO_ON_MOBILE"];
   const TASK_ORDER = ["WATCH_VIDEO", "PLAY_ON_DESKTOP", "STREAM_ON_DESKTOP", "PLAY_ACTIVITY", "WATCH_VIDEO_ON_MOBILE"];
@@ -361,17 +361,6 @@
       await sleep(Date.now() - lastOk > 15_000 ? 8000 : runs.size ? 1000 : 2000);
     }
   })();
-
-  // a button that opens Orbek's panel (the Vencord plugin has "Open Orbek" in its toolbox)
-  const ICON = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M12 2 4 6v6c0 5 3.4 9.3 8 10 4.6-.7 8-5 8-10V6l-8-4Zm0 5.2a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6Zm0 2.2a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Z"/></svg>';
-  async function openOrbek() {
-    const b = bridge();
-    try {
-      const r = await phoenix.fetch(`http://127.0.0.1:${b.port}/api/show`, { headers: { "X-Orbek-Key": b.key } });
-      if (!r.ok) throw new Error("HTTP " + r.status);
-    } catch (_) { phoenix.ui.toast("Orbek is not running – start Orbek.exe"); }
-  }
-  try { phoenix.ui.addAccountButton({ icon: ICON, label: "Orbek", onPress: openOrbek }); } catch (e) { warn("button:", errText(e)); }
 
   phoenix.onUnload(() => { alive = false; stopAll(); });
   log("Orbek " + PLUGIN_VERSION + " for Phoenix on");
