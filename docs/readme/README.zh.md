@@ -9,7 +9,7 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">报告问题</a> &nbsp;·&nbsp;
   <a href="#support">☕ 支持</a>
 </p>
-> **🔥 Discord Phoenix** – Discord 正在推出 Phoenix——用 Rust 重写的新应用，目前为 Nitro 抢先体验。它没有 Vencord，所以 Orbek 暂时无法在其中使用。请暂时使用普通 Discord：设置 → Phoenix 并切换回去。适用于 Phoenix 的 Orbek 版本正在准备中——如果 Vencord 支持 Phoenix 就通过 Vencord，否则作为不依赖 Vencord 的 Orbek 自有插件。
+> **🔥 Discord Phoenix** – Orbek 现在可以通过 Sunbird（Phoenix 的插件加载器）在 Phoenix——用 Rust 重写的 Discord 新应用——中运行。安装 Sunbird（sunbird.tools）并通过它启动一次 Discord，Orbek 面板就会出现“安装到 Phoenix”。视频、活动和游戏任务都可用；直播任务仍需普通 Discord，奖励在 Phoenix 的任务页面领取。
 
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>

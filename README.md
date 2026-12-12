@@ -9,7 +9,7 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">Report a bug</a> &nbsp;·&nbsp;
   <a href="#support">☕ Support</a>
 </p>
-> **🔥 Discord Phoenix** – Discord is rolling out Phoenix – its new app rebuilt in Rust, for now in early access for Nitro. It has no Vencord, so Orbek doesn't work in it yet. For now, use the regular Discord: Settings → Phoenix and switch back. A version of Orbek for Phoenix is on the way – through Vencord if it comes to Phoenix, or as Orbek's own plugins without Vencord.
+> **🔥 Discord Phoenix** – Orbek works in Phoenix – Discord's new app rebuilt in Rust – through Sunbird, a plugin loader for it. Install Sunbird (sunbird.tools) and start Discord through it once; Orbek's panel then shows “Install for Phoenix”. Videos, activities and games work there; streams still need the regular Discord, and you claim rewards on Phoenix's Quests page.
 
 <p align="center"><img src="docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>

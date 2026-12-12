@@ -94,7 +94,8 @@ func main() {
 	}
 	os.MkdirAll(dir, 0o700)
 	e := newEngine(dir)
-	srv := &server{e: e, key: randHex(32), port: ln.Addr().(*net.TCPAddr).Port}
+	// the key stays from run to run (bridge-key in the data folder): the Phoenix plugin gets it only when Discord starts
+	srv := &server{e: e, key: bridgeKey(dir), port: ln.Addr().(*net.TCPAddr).Port}
 	if k := os.Getenv("ORBEK_KEY"); k != "" {
 		srv.key = k
 	}

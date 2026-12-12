@@ -54,14 +54,23 @@ jobs:
           GOSUMDB: 'off'
           GOFLAGS: -mod=mod
         run: |
+          # the Phoenix plugin (Sunbird) has the Vencord plugin's version: both must say the same
+          PV=$(grep -oP 'PLUGIN_VERSION = "\K[0-9.]+' plugin/index.tsx)
+          grep -q "^// @version $PV\$" plugin/sunbird/orbek.js || { echo "plugin/sunbird/orbek.js is not version $PV"; exit 1; }
+          grep -q "const PLUGIN_VERSION = \"$PV\"" plugin/sunbird/orbek.js || { echo "orbek.js PLUGIN_VERSION is not $PV"; exit 1; }
           go build -trimpath -ldflags "-H=windowsgui -s -w" -o Orbek.exe .
           SHA=$(sha256sum Orbek.exe | cut -d' ' -f1)
           SIZE=$(stat -c %s Orbek.exe)
           printf '{"version":"%s","sha256":"%s","size":%s}\n' "${{ steps.v.outputs.v }}" "$SHA" "$SIZE" > version.json
           cp Orbek.exe Orbek-update.bin   # the same file for the built-in updater (keeps Orbek.exe's download count honest)
           cat version.json
+          # the Phoenix plugin and Sunbird's index of this repo (Sunbird updates the plugin from the latest release)
+          cp plugin/sunbird/orbek.js orbek.js
+          JS=$(sha256sum orbek.js | cut -d' ' -f1)
+          printf '[{"name":"orbek","description":"Links Discord Quests and Orbs with the Orbek app","url":"orbek.js","sha256":"%s"}]\n' "$JS" > external.json
+          cat external.json
       - name: Publish release
         if: steps.v.outputs.exists != '1'
         run: |
           V="${{ steps.v.outputs.v }}"
-          gh release create "v$V" Orbek.exe Orbek-update.bin version.json --title "Orbek $V" --notes-file notes.md
+          gh release create "v$V" Orbek.exe Orbek-update.bin version.json orbek.js external.json --title "Orbek $V" --notes-file notes.md

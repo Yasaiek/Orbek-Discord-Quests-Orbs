@@ -13,20 +13,22 @@ import (
 	"golang.org/x/sys/windows"
 )
 
-// phoenixRunning: Discord runs as Phoenix, its new app rebuilt in Rust. Phoenix has no Vencord, so the
-// plugin cannot start in it. Phoenix is Discord.exe from the install's phoenix-<version> folder, next to
-// the app-<version> folder of the regular (Electron) Discord.
-func phoenixRunning() bool {
+// phoenixPIDs: the processes of Discord Phoenix, its new app rebuilt in Rust (no Vencord there: Orbek's
+// Phoenix plugin runs through Sunbird). Phoenix is Discord.exe from the install's phoenix-<version> folder,
+// next to the app-<version> folder of the regular (Electron) Discord, or from Sunbird's DiscordPhoenix\app;
+// after Sunbird installs the build it supports, the exe is DiscordDevelopment.exe.
+func phoenixPIDs() []uint32 {
 	snap, err := windows.CreateToolhelp32Snapshot(windows.TH32CS_SNAPPROCESS, 0)
 	if err != nil {
-		return false
+		return nil
 	}
 	defer windows.CloseHandle(snap)
+	var out []uint32
 	var pe windows.ProcessEntry32
 	pe.Size = uint32(unsafe.Sizeof(pe))
 	for err = windows.Process32First(snap, &pe); err == nil; err = windows.Process32Next(snap, &pe) {
 		switch strings.ToLower(windows.UTF16ToString(pe.ExeFile[:])) {
-		case "discord.exe", "discordptb.exe", "discordcanary.exe":
+		case "discord.exe", "discordptb.exe", "discordcanary.exe", "discorddevelopment.exe":
 		default:
 			continue
 		}
@@ -38,11 +40,28 @@ func phoenixRunning() bool {
 		n := uint32(len(buf))
 		err = windows.QueryFullProcessImageName(h, 0, &buf[0], &n)
 		windows.CloseHandle(h)
-		if err == nil && strings.Contains(strings.ToLower(windows.UTF16ToString(buf[:n])), `\phoenix-`) {
-			return true
+		p := strings.ToLower(windows.UTF16ToString(buf[:n]))
+		if err == nil && (strings.Contains(p, `\phoenix-`) || strings.Contains(p, `\discordphoenix\app\`)) {
+			out = append(out, pe.ProcessID)
 		}
 	}
-	return false
+	return out
+}
+
+func phoenixRunning() bool { return len(phoenixPIDs()) > 0 }
+
+// killPhoenix closes Discord Phoenix only (the regular Discord, also Discord.exe, stays).
+func killPhoenix() {
+	pids := phoenixPIDs()
+	for _, pid := range pids {
+		if h, err := windows.OpenProcess(windows.PROCESS_TERMINATE, false, pid); err == nil {
+			windows.TerminateProcess(h, 0)
+			windows.CloseHandle(h)
+		}
+	}
+	if len(pids) > 0 {
+		time.Sleep(2 * time.Second)
+	}
 }
 
 // dialDiscord connects to the Discord client's local pipe number i.

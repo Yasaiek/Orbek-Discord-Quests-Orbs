@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 (plugin 0.5.0)
+- Discord Phoenix: Orbek works in Discord's new app through Sunbird, a plugin loader for Phoenix. Orbek finds Phoenix and Sunbird by itself; the banner on the Quests page and Settings → "Phoenix plugin (Sunbird)" install the plugin, and Phoenix restarts through Sunbird so it loads. Videos, activities and games work; streams still need the regular Discord; rewards are claimed on Phoenix's Quests page (Orbek opens it). A "Orbek" button next to Mute in Phoenix opens the panel.
+- Plugin updates for both: when there's a new version, Orbek asks once, like for the Vencord plugin, and updates the one in Vencord or in Sunbird. Sunbird also takes new versions of the Phoenix plugin from Orbek's releases.
+- The key the plugins use to talk to Orbek stays the same from run to run.
+
 ## 0.4.45 (plugin 0.4.16)
 - Claiming: when Discord answers a claim with an error ("Something went wrong" / "Try again"), Orbek presses "Try again" itself (or the claim button once more), up to 4 times with longer and longer pauses. A reward that still fails goes to the end of the queue once, then it is skipped, so the claim window no longer gets stuck on it. A claim that gets no answer at all is tried again after 20 s. A captcha is never touched: Orbek waits while it is open, and a captcha that was not solved is left for you to click.
 - Claiming: a pause of 5-8 s between claims (and retries), because many claims in a row made Discord ask for a captcha almost every time.

@@ -9,7 +9,7 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">Zgłoś błąd</a> &nbsp;·&nbsp;
   <a href="#support">☕ Wesprzyj</a>
 </p>
-> **🔥 Discord Feniks (Phoenix)** – Discord udostępnia Feniksa – nową aplikację przepisaną w Rust, na razie we wczesnym dostępie dla Nitro. Nie ma w niej Vencorda, więc Orbek jeszcze w niej nie działa. Na razie korzystaj ze zwykłego Discorda: Ustawienia → Feniks i przełącz z powrotem. Wersja Orbka dla Feniksa jest w drodze – przez Vencorda, jeśli pojawi się w Feniksie, albo jako własne pluginy Orbka bez Vencorda.
+> **🔥 Discord Feniks (Phoenix)** – Orbek działa w Feniksie (Phoenix) – nowej aplikacji Discorda napisanej w Rust – przez Sunbirda, loader wtyczek do niej. Zainstaluj Sunbirda (sunbird.tools) i raz uruchom przez niego Discorda; w panelu Orbka pojawi się „Zainstaluj do Feniksa”. Działają filmy, aktywności i gry; streamy wymagają na razie zwykłego Discorda, a nagrody odbierasz na stronie Zadań w Feniksie.
 
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>

@@ -9,7 +9,7 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">Hata bildir</a> &nbsp;·&nbsp;
   <a href="#support">☕ Destekle</a>
 </p>
-> **🔥 Discord Phoenix** – Discord, Rust ile yeniden yazılmış yeni uygulaması Phoenix'i şimdilik Nitro erken erişimiyle sunuyor. İçinde Vencord yok, bu yüzden Orbek onda henüz çalışmıyor. Şimdilik normal Discord'u kullan: Ayarlar → Phoenix ve geri geç. Phoenix için bir Orbek sürümü yolda – Vencord Phoenix'e gelirse onun üzerinden, gelmezse Vencord olmadan Orbek'in kendi eklentileri olarak.
+> **🔥 Discord Phoenix** – Orbek, Discord'un Rust ile yeniden yazılan yeni uygulaması Phoenix'te, onun için bir eklenti yükleyicisi olan Sunbird ile çalışır. Sunbird'ü kur (sunbird.tools) ve Discord'u bir kez onunla aç; Orbek panelinde "Phoenix için kur" görünür. Videolar, aktiviteler ve oyunlar orada çalışır; yayınlar için hâlâ normal Discord gerekir, ödülleri ise Phoenix'in Görevler sayfasından alırsın.
 
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>

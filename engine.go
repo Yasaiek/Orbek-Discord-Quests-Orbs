@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.4.45"
+var version = "0.5.0"
 
 const appName = "Orbek"
 
@@ -144,6 +144,7 @@ type Sync struct {
 	Events     []Event           `json:"events"`
 	Desktop    bool              `json:"desktop"` // the Discord app (not a browser): games can be done
 	Plugin     string            `json:"plugin"`  // the plugin's version
+	Client     string            `json:"client"`  // "phoenix" for the Phoenix plugin (Sunbird); "" for the Vencord one
 	OrbTile    string            `json:"orbTile"` // Discord's Orbs pictures (from Discord's own page), when the plugin saw them
 	OrbGlyph   string            `json:"orbGlyph"`
 	OrbTiles   map[string]string `json:"orbTiles,omitempty"`   // Orbs amount → the tile Discord shows with it
@@ -192,7 +193,9 @@ type Engine struct {
 	// version is not shown as "needs an update" (that made the panel offer the update a second time)
 	plugWait   string
 	plugWaitAt time.Time
-	phoenix    bool // Discord runs as Phoenix (no Vencord there: the plugin cannot start)
+	phoenix    bool // Discord runs as Phoenix (no Vencord there: only the Phoenix plugin, through Sunbird)
+	sunbird     sunbirdState
+	sunbirdBusy bool // the Phoenix plugin is being put into Sunbird
 	cmds       []Cmd
 	fails      map[string]time.Time
 	autoSent   map[string]time.Time // quests handed to the plugin by "do them by themselves"
@@ -517,18 +520,26 @@ func (e *Engine) restartSelf(arg string) error {
 	return nil
 }
 
-// phoenixLoop: looks every 10 s whether Discord runs as Phoenix (the panel then says what to do).
+// phoenixLoop: looks every 10 s whether Discord runs as Phoenix (the panel then says what to do), and keeps
+// the bridge in Orbek's Phoenix plugin storage current. Plugin updates are asked in the panel, like Vencord's.
 func (e *Engine) phoenixLoop() {
 	t := time.NewTicker(10 * time.Second)
 	defer t.Stop()
 	for {
 		on := phoenixRunning()
+		sb := findSunbird()
 		e.mu.Lock()
 		if on && !e.phoenix {
-			e.log.Warn("L.phoenix")
+			if sb.Installed != "" {
+				e.log.Info("L.phoenixSunbird")
+			} else {
+				e.log.Warn("L.phoenix")
+			}
 		}
 		e.phoenix = on
+		e.sunbird = sb
 		e.mu.Unlock()
+		e.sunbirdTick()
 		select {
 		case <-e.quit:
 			return

@@ -519,7 +519,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
       <div class="grow"><h3><i data-ic="alert"></i><span data-i="setup.title"></span></h3><p data-i="setup.text"></p></div>
       <button class="btn pri" id="goSetup"><i data-ic="setup"></i><span data-i="setup.go"></span></button>
     </div>
-    <div class="banner phx" id="phxBanner" hidden><span class="phxic">🔥</span><div class="grow"><b data-i="phx.title"></b><br><span data-i="phx.banner"></span></div></div>
+    <div class="banner phx" id="phxBanner" hidden><span class="phxic">🔥</span><div class="grow"><b id="phxTitle" data-i="phx.title"></b><br><span id="phxText" data-i="phx.banner"></span></div><button class="btn pri sm" id="phxBtn" hidden></button></div>
     <div class="banner" id="plugBanner" hidden><i data-ic="plug"></i><div class="grow" id="plugText"></div><button class="btn pri sm" id="plugBtn" data-i="plug.update"></button></div>
     <div class="tools">
       <div class="trow">
@@ -640,6 +640,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
     <div class="card">
       <h3><i data-ic="plug"></i><span data-i="plug.title"></span></h3>
       <div class="row"><span><span data-i="plug.ver"></span><small id="plugInfo"></small></span><button class="btn sm" id="plugBtn2" data-i="plug.install"></button></div>
+      <div class="row"><span><span data-i="plug.verPhx"></span><small id="plugInfoPhx"></small></span><button class="btn sm" id="plugBtnPhx"></button></div>
     </div>
     <div class="card">
       <h3><i data-ic="refresh"></i><span data-i="upd.title"></span></h3>
@@ -1062,8 +1063,8 @@ function render(force) {
   $('who').hidden = !(S.connected && S.user);
   if (S.user) { $('whoName').textContent = S.user.name; $('whoImg').src = S.user.avatar || 'icon.svg'; }
   $('setupCard').hidden = S.connected || !!S.phoenix; $('navSetup').hidden = S.connected;
-  $('phxBanner').hidden = !S.phoenix; // Discord runs as Phoenix: no Vencord there, the plugin cannot start
-  const old = S.connected && S.plugin && vnum(S.plugin) < vnum(S.pluginLatest) && !S.pluginWait;
+  renderPhoenix();
+  const old = S.connected && S.client !== 'phoenix' && S.plugin && vnum(S.plugin) < vnum(S.pluginLatest) && !S.pluginWait;
   $('plugBanner').hidden = !old && !S.pluginWait;
   $('plugBtn').hidden = !!S.pluginWait;
   if (S.pluginWait) $('plugText').textContent = t('plug.wait', { v: S.pluginWait });
@@ -1124,7 +1125,7 @@ const STEPS = { node: 'inst.s.node', vencord: 'inst.s.vencord', plugin: 'inst.s.
 let setupOkAt = 0;
 function setupFine() {
   const st = S.setup || {};
-  if (S.connected && S.plugin && vnum(S.plugin) >= vnum(S.pluginLatest) && !st.running && !st.err) setupOkAt = Date.now();
+  if (S.connected && S.client !== 'phoenix' && S.plugin && vnum(S.plugin) >= vnum(S.pluginLatest) && !st.running && !st.err) setupOkAt = Date.now();
   return !!setupOkAt && Date.now() - setupOkAt < 60000 && !st.running && !st.err;
 }
 function renderSetup() {
@@ -1135,7 +1136,7 @@ function renderSetup() {
   $('instState').textContent = st.running ? t('inst.running') : st.err ? t('inst.failed', { e: st.err }) : fine ? t('inst.allOk', { v: S.plugin }) : st.done ? t('inst.done') : S.connected ? t('inst.connected', { v: S.plugin || '?' }) : t('inst.intro');
   $('instAll').disabled = $('instPlug').disabled = !!st.running;
   $('instAll').hidden = fine;
-  $('instPlug').hidden = fine || !S.vencord || !!(S.connected && S.plugin && vnum(S.plugin) >= vnum(S.pluginLatest));
+  $('instPlug').hidden = fine || !S.vencord || !!(S.connected && S.client !== 'phoenix' && S.plugin && vnum(S.plugin) >= vnum(S.pluginLatest));
   const box = $('instSteps'), sig = JSON.stringify(steps) + LANG;
   if (box.dataset.sig !== sig) {
     box.dataset.sig = sig; box.textContent = '';
@@ -1336,10 +1337,15 @@ function renderSettings() {
   $('dataInfo').textContent = S.dataDir || '';
   $('dataReset').hidden = !S.dataCustom;
   $('about').textContent = 'Orbek ' + S.version + (S.plugin ? ' · plugin ' + S.plugin : '');
-  const plugOk = S.connected && S.plugin && vnum(S.plugin) >= vnum(S.pluginLatest);
+  const plugOk = S.connected && S.client !== 'phoenix' && S.plugin && vnum(S.plugin) >= vnum(S.pluginLatest);
   $('plugBtn2').disabled = plugOk || !!S.pluginWait || !!(S.setup || {}).running;
   $('plugBtn2').dataset.i = plugOk ? 'plug.current' : 'plug.install'; $('plugBtn2').textContent = t($('plugBtn2').dataset.i);
-  $('plugInfo').textContent = (S.pluginWait ? t('plug.wait', { v: S.pluginWait }) : S.plugin ? t('plug.have', { v: S.plugin }) : t('plug.none')) + ' · ' + t('plug.latest', { v: S.pluginLatest }) + ' · ' + (S.vencord ? t('plug.where', { p: S.vencord }) : t('plug.noVencord'));
+  $('plugInfo').textContent = (S.pluginWait ? t('plug.wait', { v: S.pluginWait }) : S.plugin && S.client !== 'phoenix' ? t('plug.have', { v: S.plugin }) : t('plug.none')) + ' · ' + t('plug.latest', { v: S.pluginLatest }) + ' · ' + (S.vencord ? t('plug.where', { p: S.vencord }) : t('plug.noVencord'));
+  // the Phoenix plugin (Sunbird): installed version, the newest, and one button for what is next
+  { const sb = S.sunbird || {}, b = $('plugBtnPhx'), act = phxAction();
+    $('plugInfoPhx').textContent = (sb.installed ? t('plug.havePhx', { v: sb.installed }) : t('plug.nonePhx')) + ' · ' + t('plug.latest', { v: sb.latest || '?' }) + (sb.launcher ? '' : ' · ' + t('plug.noSb'));
+    b.textContent = t(act === 'current' ? 'plug.current' : act === 'site' ? 'phx.getSb' : act === 'install' ? 'phx.install' : 'plug.update');
+    b.disabled = act === 'current' || !!S.sunbirdBusy; b.dataset.act = act; }
 
   const u = S.update || {};
   $('updInfo').textContent = u.state === 'available' ? t('upd.avail', { v: u.latest }) : u.state === 'downloading' ? t('upd.downloading', { v: u.latest }) : u.state === 'checking' ? t('upd.checking') : u.state === 'failed' ? t('upd.failed') : u.state === 'current' ? t('upd.current') : t('upd.never');
@@ -1364,26 +1370,73 @@ $('vCards').onclick = () => { ui.view = 'cards'; keep(); render(true); };
 $('vMini').onclick = () => { ui.view = 'mini'; keep(); render(true); };
 $('miniWin').onclick = () => op({ op: 'mini' });
 const goPage = (p) => document.querySelector(`nav button[data-p=${p}]`).click();
-// updating the plugin in a window: ask (it restarts Discord), then the same steps and log as the setup, live
+// ---- Discord Phoenix: Orbek's plugin through Sunbird ----
+// what the Phoenix plugin needs next: site (get Sunbird) | install | update | current
+function phxAction() {
+  const sb = S.sunbird || {};
+  if (!sb.launcher) return 'site';
+  if (!sb.installed) return 'install';
+  if (sb.installed === '?' || vnum(sb.installed) < vnum(sb.latest || '0')) return 'update';
+  return 'current';
+}
+function renderPhoenix() {
+  const sb = S.sunbird || {}, act = phxAction(), b = $('phxBtn');
+  const onPhx = S.connected && S.client === 'phoenix';
+  // shown while Phoenix runs without Orbek in it, or when Phoenix is installed and the plugin is missing
+  const show = !onPhx && (S.phoenix || (sb.phoenix && sb.launcher && act === 'install'));
+  $('phxBanner').hidden = !show;
+  if (!show) return;
+  const k = act === 'site' ? 'noSb' : act === 'install' ? 'sbInstall' : 'notLoaded';
+  $('phxTitle').textContent = t(act === 'site' ? 'phx.title' : 'phx.titleSb');
+  $('phxText').textContent = t('phx.' + k);
+  b.hidden = false; b.disabled = !!S.sunbirdBusy;
+  b.textContent = t(S.sunbirdBusy ? 'phx.busy' : act === 'site' ? 'phx.getSb' : act === 'install' ? 'phx.install' : 'phx.restart');
+  b.dataset.act = act === 'current' || act === 'update' ? 'restart' : act;
+}
+function phxGo(act) {
+  if (act === 'site') op({ op: 'sunbirdSite' });
+  else if (act === 'update') plugDialog(false, 'phx');
+  else if (act === 'install' || act === 'restart') op({ op: 'sunbirdInstall' });
+}
+$('phxBtn').onclick = () => phxGo($('phxBtn').dataset.act);
+$('plugBtnPhx').onclick = () => phxGo($('plugBtnPhx').dataset.act);
+
+// updating a plugin in a window: ask (it restarts Discord), then the same steps and log as the setup, live.
+// kind 'phx': the Phoenix plugin – put into Sunbird, then Phoenix restarts through Sunbird
 let plugDlg = null, askT = 0;
-function plugDialog(auto) {
+function plugDialog(auto, kind) {
   if (plugDlg) return;
+  const phx = kind === 'phx', sb = S.sunbird || {};
   const d = el('div', 'dlg plugdlg'), box = el('div', 'box'), h = el('h3');
-  h.append(el('span', 'ic pi'), t('pu.title'));
+  h.append(el('span', 'ic pi'), t(phx ? 'pu.titlePhx' : 'pu.title'));
   h.firstChild.append(icon('plug'));
-  const ver = el('div', 'puver'); ver.append(el('span', '', 'v' + (S.plugin || '?')), icon('chev'), el('b', '', 'v' + (S.pluginLatest || '?')));
-  const text = el('p', '', t(auto ? 'pu.askAuto' : 'pu.ask')), warn = el('p', 'puwarn'); warn.append(icon('alert'), t('pu.restart'));
+  const from = phx ? sb.installed : S.plugin, to = phx ? sb.latest : S.pluginLatest;
+  const ver = el('div', 'puver'); ver.append(el('span', '', 'v' + (from || '?')), icon('chev'), el('b', '', 'v' + (to || '?')));
+  const text = el('p', '', t(phx ? (auto ? 'pu.askAutoPhx' : 'pu.askPhx') : (auto ? 'pu.askAuto' : 'pu.ask'))), warn = el('p', 'puwarn'); warn.append(icon('alert'), t(phx ? 'pu.restartPhx' : 'pu.restart'));
   const steps = el('div', 'pusteps'), log = el('div', 'console pulog'); log.hidden = true; steps.hidden = true;
   const acts = el('div', 'acts'), no = el('button', 'btn', t(auto ? 'pu.later' : 'dlg.cancel')), yes = el('button', 'btn pri', t('pu.yes'));
   yes.prepend(icon('download'));
   const close = () => { d.remove(); plugDlg = null; };
-  no.onclick = () => { if (auto) try { localStorage.setItem('orbek.plugAsk', S.pluginLatest); } catch (e) {} close(); };
-  yes.onclick = () => { op({ op: 'pluginInstall' }); plugDlg.started = Date.now(); text.textContent = t('inst.running'); warn.hidden = true; steps.hidden = false; log.hidden = false; acts.textContent = ''; };
+  no.onclick = () => { if (auto) try { localStorage.setItem(phx ? 'orbek.plugAskPhx' : 'orbek.plugAsk', to); } catch (e) {} close(); };
+  yes.onclick = () => {
+    op({ op: phx ? 'sunbirdInstall' : 'pluginInstall' }); plugDlg.started = Date.now(); text.textContent = t('inst.running'); warn.hidden = true;
+    if (!phx) { steps.hidden = false; log.hidden = false; }
+    acts.textContent = '';
+  };
   acts.append(no, yes); box.append(h, ver, text, warn, steps, log, acts); d.append(box); document.body.append(d);
-  plugDlg = { d, steps, log, text, acts, started: 0, close };
+  plugDlg = { d, steps, log, text, acts, started: 0, close, phx };
 }
 function renderPlugDialog() {
   if (!plugDlg || !plugDlg.started) return;
+  if (plugDlg.phx) { // the Phoenix plugin: done once Orbek is no longer busy putting it in
+    const { text, acts } = plugDlg;
+    if (Date.now() - plugDlg.started > 1500 && !S.sunbirdBusy && !acts.childNodes.length) {
+      const ok = (S.sunbird || {}).installed === (S.sunbird || {}).latest;
+      text.textContent = t(ok ? 'pu.donePhx' : 'pu.failPhx'); text.className = ok ? 'okc' : 'bad';
+      const b = el('button', 'btn pri', 'OK'); b.onclick = plugDlg.close; acts.append(b);
+    }
+    return;
+  }
   const st = S.setup || {}, { steps, log, text, acts } = plugDlg;
   const list = st.steps || [], sig = JSON.stringify(list) + LANG;
   if (steps.dataset.sig !== sig) {
@@ -1404,7 +1457,11 @@ function renderPlugDialog() {
 }
 // once per new plugin version: ask whether to update it now
 function maybeAskPlugin() {
-  if (plugDlg || document.querySelector('.dlg') || !S.connected || !S.plugin || !S.pluginLatest) return;
+  if (plugDlg || document.querySelector('.dlg')) return;
+  // the Phoenix plugin: once per new version, like the Vencord one
+  { const sb = S.sunbird || {};
+    if (phxAction() === 'update' && !S.sunbirdBusy && localStorage.getItem('orbek.plugAskPhx') !== sb.latest) { plugDialog(true, 'phx'); return; } }
+  if (!S.connected || S.client === 'phoenix' || !S.plugin || !S.pluginLatest) return;
   if (vnum(S.plugin) >= vnum(S.pluginLatest) || (S.setup || {}).running || S.pluginWait || S.pluginStuck) return;
   if (localStorage.getItem('orbek.plugAsk') === S.pluginLatest) return;
   plugDialog(true);

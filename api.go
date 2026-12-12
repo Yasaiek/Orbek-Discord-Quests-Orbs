@@ -67,6 +67,7 @@ func (e *Engine) view() map[string]any {
 		"app": appName, "closing": e.closing, "dataDir": e.dir, "dataDefault": dataDirIn(defaultRoot()), "dataCustom": readLocation().Root != "", "version": version, "lang": curLang.Load(), "winGen": e.winGen,
 		"connected": e.connectedLocked(), "lastAt": ms(e.lastAt), "user": s.User, "loaded": s.Loaded, "err": s.Err,
 		"orbs": s.Orbs, "runs": runs, "queue": queue, "desktop": s.Desktop, "plugin": s.Plugin, "pluginWait": e.plugWaitLocked(), "pluginStuck": e.plugStuckLocked(), "phoenix": e.phoenix,
+		"client": s.Client, "sunbird": e.sunbird, "sunbirdBusy": e.sunbirdBusy,
 		"pluginLatest": pluginVersion(), "vencord": vencord, "usage": currentUsage(), "games": e.gameListLocked(), "rpc": map[string]any{"state": e.rpcState, "ready": discordAppID != "", "err": e.rpcErr}, "statsOn": statsURL != "", "alert": e.alert, "orbTile": e.set.OrbTile, "orbTiles": e.set.OrbTiles, "orbGlyph": e.set.OrbGlyph,
 		"setup":    e.setup.view(),
 		"update":   map[string]any{"state": e.upd.State, "latest": e.upd.Latest, "checked": ms(e.upd.Checked), "doneAt": ms(e.upd.Done), "from": e.upd.From, "got": updGot.Load(), "size": updSize.Load()},
@@ -257,6 +258,34 @@ func (s *server) handleOp(r opReq) map[string]any {
 		return map[string]any{"ok": e.startSetup(false)}
 	case "setup":
 		return map[string]any{"ok": e.startSetup(true)}
+	case "sunbirdInstall": // Orbek's Phoenix plugin into Sunbird (install or update), then Phoenix again through Sunbird
+		e.mu.Lock()
+		if e.sunbirdBusy {
+			e.mu.Unlock()
+			return map[string]any{"ok": false, "err": "busy"}
+		}
+		e.sunbirdBusy = true
+		e.mu.Unlock()
+		go func() {
+			defer func() { e.mu.Lock(); e.sunbirdBusy = false; e.mu.Unlock() }()
+			if err := e.installSunbird(); err != nil {
+				e.log.Warn("L.sunbirdFail", err)
+				return
+			}
+			if phoenixRunning() {
+				restartPhoenix()
+			}
+		}()
+		return map[string]any{"ok": true}
+	case "sunbirdRemove":
+		e.removeSunbird()
+		e.mu.Lock()
+		e.sunbird = findSunbird()
+		e.mu.Unlock()
+		return map[string]any{"ok": true}
+	case "sunbirdSite":
+		openURL("https://sunbird.tools/")
+		return map[string]any{"ok": true}
 	case "updCheck":
 		go e.updateCheck(false)
 	case "updInstall":

@@ -13,6 +13,9 @@ import (
 // phoenixRunning: Discord Phoenix is looked for on Windows only.
 func phoenixRunning() bool { return false }
 
+// killPhoenix: Discord Phoenix is looked for on Windows only.
+func killPhoenix() {}
+
 // dialDiscord connects to the Discord client's local socket number i.
 func dialDiscord(i int) (net.Conn, error) {
 	dir := os.Getenv("DROPOMAT_DISCORD") // tests point this at a stand-in

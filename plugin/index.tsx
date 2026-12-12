@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.4.16";
+const PLUGIN_VERSION = "0.5.0";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
