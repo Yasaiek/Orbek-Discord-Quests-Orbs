@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.3 (plugin 0.5.0)
+- Discord Phoenix: Sunbird 0.8.2 keeps its plugins and settings in a new folder for the Phoenix of a regular Discord install (Discord\phoenix\sunbird instead of DiscordPhoenix\sunbird) and doesn't move the old ones over. Orbek now looks in the folder Sunbird really uses, so after that update it offers to install the Phoenix plugin again instead of saying it is up to date, and it installs there.
+
 ## 0.5.2 (plugin 0.5.0)
 - The Setup page has a Discord Phoenix (Sunbird) part: where Orbek stands in Phoenix, one button for what's next (get Sunbird, install, update or restart through Sunbird) and its three steps.
 

@@ -59,8 +59,40 @@ func startSunbird() {
 
 func fileExists(p string) bool { _, err := os.Stat(p); return err == nil }
 
-// sunbirdHomes: the Sunbird homes on this computer; with Sunbird installed but never started yet, the one
-// Sunbird 0.8 will make.
+// activeSunbirdHome: the home Sunbird uses for the Discord its launcher starts, which it saves in
+// %LOCALAPPDATA%\Sunbird\discord.txt (a phoenix-<version> build folder, or the install holding them).
+// Since Sunbird 0.8.2 the Phoenix of a regular Discord install (its folder holds Update.exe) keeps the home in
+// that install's Phoenix data folder, <install>\phoenix\sunbird, and Sunbird does not carry the old
+// %LOCALAPPDATA%\DiscordPhoenix\sunbird over; Phoenix from Sunbird's own mirror keeps the old one.
+// "" when Sunbird has not saved a Discord yet.
+func activeSunbirdHome() string {
+	local := os.Getenv("LOCALAPPDATA")
+	if local == "" {
+		return ""
+	}
+	b, err := os.ReadFile(filepath.Join(local, "Sunbird", "discord.txt"))
+	if err != nil {
+		return ""
+	}
+	p := strings.TrimSpace(string(b))
+	if p == "" {
+		return ""
+	}
+	if fi, err := os.Stat(p); err == nil && !fi.IsDir() {
+		p = filepath.Dir(p) // the Discord.exe itself
+	}
+	root := p
+	if strings.HasPrefix(strings.ToLower(filepath.Base(p)), "phoenix-") {
+		root = filepath.Dir(p)
+	}
+	if fileExists(filepath.Join(root, "Update.exe")) {
+		return filepath.Join(root, "phoenix", "sunbird")
+	}
+	return filepath.Join(local, "DiscordPhoenix", "sunbird")
+}
+
+// sunbirdHomes: the Sunbird homes on this computer, the one Sunbird uses first (even before Sunbird has made
+// it); with Sunbird installed but never started yet, the one Sunbird 0.8 will make.
 func sunbirdHomes() []string {
 	local := os.Getenv("LOCALAPPDATA")
 	if local == "" {
@@ -71,8 +103,12 @@ func sunbirdHomes() []string {
 		cands = append(cands, filepath.Join(local, f, "phoenix", "sunbird"))
 	}
 	var out []string
+	active := activeSunbirdHome()
+	if active != "" {
+		out = append(out, active)
+	}
 	for _, c := range cands {
-		if fileExists(c) {
+		if fileExists(c) && !strings.EqualFold(c, active) {
 			out = append(out, c)
 		}
 	}
@@ -112,7 +148,11 @@ type sunbirdState struct {
 
 func findSunbird() sunbirdState {
 	st := sunbirdState{Launcher: fileExists(sunbirdExe()), Phoenix: phoenixInstalled(), Latest: sunbirdPluginVersion()}
-	for _, h := range sunbirdHomes() {
+	homes := sunbirdHomes()
+	if a := activeSunbirdHome(); a != "" {
+		homes = []string{a} // what Sunbird loads; a copy left in an older home does not count
+	}
+	for _, h := range homes {
 		if b, err := os.ReadFile(filepath.Join(h, "plugins", sunbirdPlugin+".js")); err == nil {
 			if m := reHeaderVer.FindSubmatch(b); m != nil {
 				st.Installed = string(m[1])
