@@ -425,5 +425,15 @@
 "run.phoenixGame": "Phoenix: Discord conta il gioco dai segnali che Orbek invia ogni minuto",
 "L.sunbirdInstalled": "Il plugin di Orbek per Phoenix %s è in Sunbird.",
 "L.sunbirdFail": "Impossibile mettere il plugin in Sunbird: %v",
-"L.phoenixSunbird": "Discord è in esecuzione come Phoenix con Sunbird: il plugin di Orbek per Phoenix si collega da lì."
+"L.phoenixSunbird": "Discord è in esecuzione come Phoenix con Sunbird: il plugin di Orbek per Phoenix si collega da lì.",
+"phx.setupT": "Discord Phoenix (Sunbird)",
+"phx.stOk": "Orbek funziona in Phoenix – plugin {v} tramite Sunbird.",
+"phx.stReady": "Il plugin è in Sunbird. Avvia Discord con il collegamento di Sunbird (o riavvialo da qui) e Orbek si collega.",
+"phx.stUpd": "C'è un nuovo plugin per Phoenix: {a} → {b}.",
+"phx.s1T": "Sunbird",
+"phx.s1": "caricatore di plugin per Phoenix – sunbird.tools",
+"phx.s2T": "Plugin Orbek",
+"phx.s2": "messo in Sunbird",
+"phx.s3T": "Avvio tramite Sunbird",
+"phx.s3": "Phoenix parte con i suoi plugin, Orbek si collega"
 }

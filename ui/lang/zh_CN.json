@@ -425,5 +425,15 @@
 "run.phoenixGame": "Phoenix：Discord 根据 Orbek 每分钟发送的信号计算游戏时间",
 "L.sunbirdInstalled": "Orbek 的 Phoenix 插件 %s 已放入 Sunbird。",
 "L.sunbirdFail": "无法将插件放入 Sunbird：%v",
-"L.phoenixSunbird": "Discord 正以带 Sunbird 的 Phoenix 运行——Orbek 的 Phoenix 插件从那里连接。"
+"L.phoenixSunbird": "Discord 正以带 Sunbird 的 Phoenix 运行——Orbek 的 Phoenix 插件从那里连接。",
+"phx.setupT": "Discord Phoenix（Sunbird）",
+"phx.stOk": "Orbek 正在 Phoenix 中运行——通过 Sunbird 的插件 {v}。",
+"phx.stReady": "插件已在 Sunbird 中。用 Sunbird 快捷方式启动 Discord（或在这里重启），Orbek 就会连接。",
+"phx.stUpd": "有新的 Phoenix 插件：{a} → {b}。",
+"phx.s1T": "Sunbird",
+"phx.s1": "Phoenix 的插件加载器 – sunbird.tools",
+"phx.s2T": "Orbek 插件",
+"phx.s2": "已放入 Sunbird",
+"phx.s3T": "通过 Sunbird 启动",
+"phx.s3": "Phoenix 带着插件启动，Orbek 随即连接"
 }

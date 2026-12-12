@@ -425,5 +425,15 @@
 "run.phoenixGame": "Feniks: Discord liczy grę z sygnałów, które Orbek wysyła co minutę",
 "L.sunbirdInstalled": "Wtyczka Orbka do Feniksa %s jest w Sunbirdzie.",
 "L.sunbirdFail": "Nie udało się wrzucić wtyczki do Sunbirda: %v",
-"L.phoenixSunbird": "Discord działa jako Feniks z Sunbirdem – łączy się stamtąd wtyczka Orbka do Feniksa."
+"L.phoenixSunbird": "Discord działa jako Feniks z Sunbirdem – łączy się stamtąd wtyczka Orbka do Feniksa.",
+"phx.setupT": "Discord Feniks (Phoenix) przez Sunbirda",
+"phx.stOk": "Orbek działa w Feniksie – wtyczka {v} przez Sunbirda.",
+"phx.stReady": "Wtyczka jest w Sunbirdzie. Uruchom Discorda skrótem Sunbird (albo zrestartuj go stąd) i Orbek się połączy.",
+"phx.stUpd": "Jest nowa wtyczka do Feniksa: {a} → {b}.",
+"phx.s1T": "Sunbird",
+"phx.s1": "loader wtyczek do Feniksa – sunbird.tools",
+"phx.s2T": "Wtyczka Orbek",
+"phx.s2": "wgrana do Sunbirda",
+"phx.s3T": "Uruchomienie przez Sunbirda",
+"phx.s3": "Feniks wstaje z wtyczkami, Orbek się łączy"
 }

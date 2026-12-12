@@ -425,5 +425,15 @@
 "run.phoenixGame": "Phoenix: Discord oyunu Orbek'in her dakika gönderdiği sinyallerle sayar",
 "L.sunbirdInstalled": "Orbek'in Phoenix eklentisi %s Sunbird'de.",
 "L.sunbirdFail": "Eklenti Sunbird'e konulamadı: %v",
-"L.phoenixSunbird": "Discord, Sunbird ile Phoenix olarak çalışıyor – Orbek'in Phoenix eklentisi oradan bağlanır."
+"L.phoenixSunbird": "Discord, Sunbird ile Phoenix olarak çalışıyor – Orbek'in Phoenix eklentisi oradan bağlanır.",
+"phx.setupT": "Discord Phoenix (Sunbird)",
+"phx.stOk": "Orbek Phoenix'te çalışıyor – Sunbird ile eklenti {v}.",
+"phx.stReady": "Eklenti Sunbird'de. Discord'u Sunbird kısayoluyla aç (ya da buradan yeniden başlat), Orbek bağlansın.",
+"phx.stUpd": "Yeni bir Phoenix eklentisi var: {a} → {b}.",
+"phx.s1T": "Sunbird",
+"phx.s1": "Phoenix için eklenti yükleyici – sunbird.tools",
+"phx.s2T": "Orbek eklentisi",
+"phx.s2": "Sunbird'e kondu",
+"phx.s3T": "Sunbird ile başlatma",
+"phx.s3": "Phoenix eklentileriyle açılır, Orbek bağlanır"
 }

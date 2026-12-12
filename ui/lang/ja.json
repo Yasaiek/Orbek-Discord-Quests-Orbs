@@ -425,5 +425,15 @@
 "run.phoenixGame": "Phoenix：Orbek が毎分送る信号で Discord がゲーム時間を数えます",
 "L.sunbirdInstalled": "Orbek の Phoenix 用プラグイン %s を Sunbird に入れました。",
 "L.sunbirdFail": "プラグインを Sunbird に入れられませんでした: %v",
-"L.phoenixSunbird": "Discord が Sunbird 付きの Phoenix で動いています。Orbek の Phoenix 用プラグインがそこから接続します。"
+"L.phoenixSunbird": "Discord が Sunbird 付きの Phoenix で動いています。Orbek の Phoenix 用プラグインがそこから接続します。",
+"phx.setupT": "Discord Phoenix（Sunbird）",
+"phx.stOk": "Orbek は Phoenix で動作中です（Sunbird 経由のプラグイン {v}）。",
+"phx.stReady": "プラグインは Sunbird に入っています。Sunbird のショートカットで Discord を起動する（またはここから再起動する）と Orbek が接続します。",
+"phx.stUpd": "新しい Phoenix 用プラグインがあります：{a} → {b}",
+"phx.s1T": "Sunbird",
+"phx.s1": "Phoenix 用プラグインローダー – sunbird.tools",
+"phx.s2T": "Orbek プラグイン",
+"phx.s2": "Sunbird に導入",
+"phx.s3T": "Sunbird から起動",
+"phx.s3": "Phoenix がプラグイン付きで起動し、Orbek が接続"
 }

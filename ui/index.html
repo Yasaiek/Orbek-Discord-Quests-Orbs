@@ -328,6 +328,8 @@ select { background: var(--card2); color: var(--text); border: 1px solid var(--l
 .hero2 .okbig { display: none; width: 46px; height: 46px; border-radius: 14px; place-items: center; color: #d2f9e5; background: linear-gradient(135deg, rgba(62,207,142,.35), rgba(24,160,201,.2)); border: 1px solid rgba(62,207,142,.45); flex-shrink: 0; }
 .hero2 .okbig svg.i { width: 24px; height: 24px; }
 #p-setup.fine .okbig { display: grid; }
+.hero2.phxhero { margin-top: 26px; background: linear-gradient(120deg, rgba(255,120,60,.14), rgba(255,60,120,.06) 60%, transparent); border-color: rgba(255,120,60,.38); }
+.hero2 .okbig.phxbig { display: grid; font-size: 24px; background: linear-gradient(135deg, rgba(255,120,60,.3), rgba(255,60,120,.18)); border-color: rgba(255,120,60,.5); }
 #p-setup.fine .hero2 { border-color: rgba(62,207,142,.35); background: linear-gradient(135deg, rgba(62,207,142,.12), rgba(24,160,201,.05)); }
 #p-setup.fine #instSteps, #p-setup.fine #instLog { display: none; }
 .hero2 .grow { flex: 1; min-width: 280px; } .hero2 h2 { margin: 0 0 6px; } .hero2 p { margin: 0; color: var(--sub); }
@@ -558,6 +560,13 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
     </div>
     <div class="steps" id="instSteps"></div>
     <div class="console" id="instLog" hidden></div>
+    <!-- Discord Phoenix: Orbek's plugin through Sunbird -->
+    <div class="hero2 phxhero">
+      <span class="okbig phxbig">🔥</span>
+      <div class="grow"><h2 data-i="phx.setupT"></h2><p id="phxState"></p></div>
+      <button class="btn pri lg" id="phxSetupBtn"></button>
+    </div>
+    <div class="steps" id="phxSteps"></div>
   </section>
 
   <section class="page" id="p-guide">
@@ -1131,9 +1140,12 @@ function setupFine() {
 function renderSetup() {
   const st = S.setup || {}, steps = st.steps && st.steps.length ? st.steps : Object.keys(STEPS).map((k) => ({ key: k, state: 'wait' }));
   const fine = setupFine(), navB = document.querySelector('nav button[data-p="setup"]');
-  navB.hidden = fine && !navB.classList.contains('on'); // never pulled away while it is open
+  // Phoenix needs nothing when there is no Phoenix here, or when its plugin is in and current
+  const sb = S.sunbird || {}, phxFine = (!sb.phoenix && !S.phoenix) || (phxAction() === 'current' && !(S.phoenix && !(S.connected && S.client === 'phoenix')));
+  navB.hidden = fine && phxFine && !navB.classList.contains('on'); // never pulled away while it is open
+  renderPhxSetup();
   $('p-setup').classList.toggle('fine', fine);
-  $('instState').textContent = st.running ? t('inst.running') : st.err ? t('inst.failed', { e: st.err }) : fine ? t('inst.allOk', { v: S.plugin }) : st.done ? t('inst.done') : S.connected ? t('inst.connected', { v: S.plugin || '?' }) : t('inst.intro');
+  $('instState').textContent = st.running ? t('inst.running') : st.err ? t('inst.failed', { e: st.err }) : fine ? t('inst.allOk', { v: S.plugin }) : st.done ? t('inst.done') : S.connected && S.client !== 'phoenix' ? t('inst.connected', { v: S.plugin || '?' }) : t('inst.intro');
   $('instAll').disabled = $('instPlug').disabled = !!st.running;
   $('instAll').hidden = fine;
   $('instPlug').hidden = fine || !S.vencord || !!(S.connected && S.client !== 'phoenix' && S.plugin && vnum(S.plugin) >= vnum(S.pluginLatest));
@@ -1149,6 +1161,29 @@ function renderSetup() {
   const lines = st.lines || []; $('instLog').hidden = !lines.length;
   if ($('instLog').dataset.n !== String(lines.length) + (lines[lines.length - 1] || '')) { $('instLog').dataset.n = String(lines.length) + (lines[lines.length - 1] || ''); $('instLog').textContent = lines.join('\n'); $('instLog').scrollTop = 1e9; }
 }
+// the Phoenix part of the setup page: where it stands, one button for what is next, and the three steps
+function renderPhxSetup() {
+  const sb = S.sunbird || {}, act = phxAction(), onPhx = S.connected && S.client === 'phoenix', b = $('phxSetupBtn');
+  $('phxState').textContent = S.sunbirdBusy ? t('phx.busy')
+    : act === 'site' ? t('phx.noSb') : act === 'install' ? t('phx.sbInstall')
+    : act === 'update' ? t('phx.stUpd', { a: sb.installed, b: sb.latest })
+    : onPhx ? t('phx.stOk', { v: sb.installed }) : t('phx.stReady');
+  b.hidden = act === 'current' && onPhx;
+  b.disabled = !!S.sunbirdBusy;
+  b.textContent = t(act === 'site' ? 'phx.getSb' : act === 'install' ? 'phx.install' : act === 'update' ? 'plug.update' : 'phx.restart');
+  b.dataset.act = act === 'current' ? 'restart' : act;
+  const steps = [['phx.s1T', 'phx.s1', !!sb.launcher], ['phx.s2T', 'phx.s2', act === 'current'], ['phx.s3T', 'phx.s3', onPhx]];
+  const box = $('phxSteps'), sig = JSON.stringify(steps) + LANG + !!S.sunbirdBusy;
+  if (box.dataset.sig === sig) return;
+  box.dataset.sig = sig; box.textContent = '';
+  steps.forEach(([tt, d, ok], i) => {
+    const run = S.sunbirdBusy && i > 0 && !ok;
+    const c = el('div', 'stp ' + (ok ? 'ok' : run ? 'run' : 'wait')), ic = el('div', 'ic');
+    if (ok) ic.append(icon('check')); else if (run) ic.append(el('div', 'spin')); else ic.textContent = i + 1;
+    const tx = el('div'); tx.append(el('b', '', t(tt)), el('span', '', t(d))); c.append(ic, tx); box.append(c);
+  });
+}
+$('phxSetupBtn').onclick = () => phxGo($('phxSetupBtn').dataset.act);
 const GUIDE_IC = ['download', 'plug', 'refresh', 'quests', 'gift', 'alert', 'mini', 'spark'];
 function renderGuide() {
   const box = $('guide'); if (box.dataset.lang === LANG) return; box.dataset.lang = LANG; box.textContent = '';

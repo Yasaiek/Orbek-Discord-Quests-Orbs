@@ -425,5 +425,15 @@
 "run.phoenixGame": "Phoenix: Discord зараховує гру за сигналами, які Orbek надсилає щохвилини",
 "L.sunbirdInstalled": "Плагін Orbek для Phoenix %s у Sunbird.",
 "L.sunbirdFail": "Не вдалося покласти плагін у Sunbird: %v",
-"L.phoenixSunbird": "Discord працює як Phoenix із Sunbird — плагін Orbek для Phoenix під'єднується звідти."
+"L.phoenixSunbird": "Discord працює як Phoenix із Sunbird — плагін Orbek для Phoenix під'єднується звідти.",
+"phx.setupT": "Discord Phoenix (Sunbird)",
+"phx.stOk": "Orbek працює в Phoenix — плагін {v} через Sunbird.",
+"phx.stReady": "Плагін у Sunbird. Запустіть Discord ярликом Sunbird (або перезапустіть звідси), і Orbek під'єднається.",
+"phx.stUpd": "Вийшов новий плагін для Phoenix: {a} → {b}.",
+"phx.s1T": "Sunbird",
+"phx.s1": "завантажувач плагінів для Phoenix — sunbird.tools",
+"phx.s2T": "Плагін Orbek",
+"phx.s2": "покладено в Sunbird",
+"phx.s3T": "Запуск через Sunbird",
+"phx.s3": "Phoenix запускається з плагінами, Orbek під'єднується"
 }

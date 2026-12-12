@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.2 (plugin 0.5.0)
+- The Setup page has a Discord Phoenix (Sunbird) part: where Orbek stands in Phoenix, one button for what's next (get Sunbird, install, update or restart through Sunbird) and its three steps.
+
 ## 0.5.1 (plugin 0.5.0)
 - The button on the Discord Phoenix banner sits level in the middle of the banner.
 
