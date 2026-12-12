@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.1 (plugin 0.5.0)
+- The button on the Discord Phoenix banner sits level in the middle of the banner.
+
 ## 0.5.0 (plugin 0.5.0)
 - Discord Phoenix: Orbek works in Discord's new app through Sunbird, a plugin loader for Phoenix. Orbek finds Phoenix and Sunbird by itself; the banner on the Quests page and Settings → "Phoenix plugin (Sunbird)" install the plugin, and Phoenix restarts through Sunbird so it loads. Videos, activities and games work; streams still need the regular Discord; rewards are claimed on Phoenix's Quests page (Orbek opens it). A "Orbek" button next to Mute in Phoenix opens the panel.
 - Plugin updates for both: when there's a new version, Orbek asks once, like for the Vencord plugin, and updates the one in Vencord or in Sunbird. Sunbird also takes new versions of the Phoenix plugin from Orbek's releases.
