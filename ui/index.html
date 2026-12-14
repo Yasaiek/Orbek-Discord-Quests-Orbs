@@ -938,11 +938,18 @@ function problemNote(q) {
 // and how many the filters hide – so nothing has to be looked for in the Log
 function renderProblems(list) {
   const box = $('probs'), pbs = S.quests.filter(hasProblem), un = S.unseen || [];
-  box.hidden = !S.connected || !(pbs.length || un.length);
+  const lock = S.enrollBlockedUntil > Date.now() ? S.enrollBlockedUntil : 0; // Discord locked accepting quests
+  box.hidden = !S.connected || !(pbs.length || un.length || lock);
   if (!box.hidden) {
-    const sig = JSON.stringify([pbs.map((q) => [q.id, q.problem.at]), un, LANG]);
+    const sig = JSON.stringify([pbs.map((q) => [q.id, q.problem.at]), un, lock, LANG]);
     if (box.dataset.sig !== sig) {
       box.dataset.sig = sig; box.textContent = '';
+      if (lock) { // one clear line with the exact time (a date too when it is not today)
+        const d = new Date(lock), today = d.toDateString() === new Date().toDateString();
+        const when = today ? hm(lock) : d.toLocaleDateString(LOC, { day: 'numeric', month: 'numeric' }) + ', ' + hm(lock);
+        const h = el('h4'); h.append(icon('clock'), t('eb.title', { t: when })); box.append(h);
+        const row = el('div', 'pr-row'); row.style.cursor = 'default'; row.append(el('span', 'fix', t('eb.text'))); box.append(row);
+      }
       if (pbs.length) {
         const h = el('h4'); h.append(icon('alert'), t('pb.box', { n: pbs.length })); box.append(h);
         for (const q of pbs) {

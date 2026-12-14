@@ -466,7 +466,7 @@
 "pb.rateLong": "Discord hat die Anfragen länger gesperrt.",
 "pbFix.rateLong": "Nichts anklicken – Orbek wartet und versucht es selbst, wenn die Sperre vorbei ist.",
 "pb.enrollLock": "Discord lässt gerade keine neuen Quests annehmen.",
-"pbFix.enrollLock": "Orbek versucht es selbst, wenn die Sperre vorbei ist. Du kannst die Quest auch von Hand in Discord annehmen.",
+"pbFix.enrollLock": "Nichts anklicken – die Sperre gilt fürs ganze Konto, von Hand geht es auch nicht. Orbek nimmt diese Quest selbst an, wenn sie vorbei ist.",
 "pb.enroll": "Discord hat die Anmeldung zu dieser Quest nicht angenommen.",
 "pbFix.enroll": "Nimm sie von Hand auf Discords Quest-Seite an und klick noch einmal auf „Machen“.",
 "pb.noBeat": "Discord zählt für dieses Spiel keine Zeit.",
@@ -484,5 +484,7 @@
 "pb.other": "Discord hat mit einem Fehler geantwortet.",
 "pbFix.other": "Versuch es gleich noch einmal. Passiert es öfter, schick log.txt.",
 "L.runFailWhy": "%s: hat nicht geklappt – %s Was tun: %s",
-"L.unseen": "Discord hat eine Quest, die Orbek nicht lesen kann: %s. Schick log.txt."
+"L.unseen": "Discord hat eine Quest, die Orbek nicht lesen kann: %s. Schick log.txt.",
+"eb.title": "Discord sperrt das Annehmen neuer Quests bis {t}",
+"eb.text": "Die Sperre gilt fürs ganze Konto (zu viele Quests in kurzer Zeit angenommen) – von Hand in Discord geht es jetzt auch nicht. Orbek nimmt bis dahin nichts an, damit sie nicht länger wird, und danach die Quests von selbst. Schon angenommene Quests laufen normal weiter."
 }

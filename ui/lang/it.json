@@ -466,7 +466,7 @@
 "pb.rateLong": "Discord ha bloccato le richieste più a lungo.",
 "pbFix.rateLong": "Non cliccare nulla – Orbek aspetterà e riproverà da solo quando il blocco finisce.",
 "pb.enrollLock": "Discord per ora non fa accettare nuove missioni.",
-"pbFix.enrollLock": "Orbek riproverà da solo quando il blocco finisce. Puoi anche accettare la missione a mano in Discord.",
+"pbFix.enrollLock": "Non cliccare nulla – è un blocco su tutto l'account, nemmeno a mano si può. Orbek accetterà questa missione da solo quando finisce.",
 "pb.enroll": "Discord non ha accettato l'iscrizione a questa missione.",
 "pbFix.enroll": "Accettala a mano nella pagina delle missioni di Discord e clicca di nuovo «Esegui».",
 "pb.noBeat": "Discord non conta il tempo di questo gioco.",
@@ -484,5 +484,7 @@
 "pb.other": "Discord ha risposto con un errore.",
 "pbFix.other": "Riprova tra poco. Se succede spesso, invia log.txt.",
 "L.runFailWhy": "%s: non è andata – %s Cosa fare: %s",
-"L.unseen": "Discord ha una missione che Orbek non sa leggere: %s. Invia log.txt."
+"L.unseen": "Discord ha una missione che Orbek non sa leggere: %s. Invia log.txt.",
+"eb.title": "Discord blocca l'accettazione di nuove missioni fino alle {t}",
+"eb.text": "È un blocco su tutto l'account (troppe missioni accettate in poco tempo) – a mano in Discord ora non si può nemmeno. Orbek non accetta nulla fino ad allora per non allungarlo, poi accetta le missioni da solo. Le missioni già accettate proseguono normalmente."
 }

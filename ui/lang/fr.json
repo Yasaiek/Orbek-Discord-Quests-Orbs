@@ -466,7 +466,7 @@
 "pb.rateLong": "Discord a bloqué les requêtes plus longtemps.",
 "pbFix.rateLong": "Ne clique sur rien – Orbek attendra et réessaiera tout seul à la fin du blocage.",
 "pb.enrollLock": "Discord ne laisse pas accepter de nouvelles quêtes pour un moment.",
-"pbFix.enrollLock": "Orbek réessaiera tout seul à la fin du blocage. Tu peux aussi accepter la quête à la main dans Discord.",
+"pbFix.enrollLock": "Ne clique sur rien – c'est un blocage de tout le compte, à la main non plus. Orbek acceptera cette quête tout seul à la fin.",
 "pb.enroll": "Discord n'a pas accepté l'inscription à cette quête.",
 "pbFix.enroll": "Accepte-la à la main sur la page des quêtes de Discord et clique encore sur « Faire ».",
 "pb.noBeat": "Discord ne compte pas le temps de ce jeu.",
@@ -484,5 +484,7 @@
 "pb.other": "Discord a répondu par une erreur.",
 "pbFix.other": "Réessaie dans un instant. Si ça se répète, envoie log.txt.",
 "L.runFailWhy": "%s : ça n'a pas marché – %s Que faire : %s",
-"L.unseen": "Discord a une quête qu'Orbek ne sait pas lire : %s. Envoie log.txt."
+"L.unseen": "Discord a une quête qu'Orbek ne sait pas lire : %s. Envoie log.txt.",
+"eb.title": "Discord bloque l'acceptation de nouvelles quêtes jusqu'à {t}",
+"eb.text": "C'est un blocage de tout le compte (trop de quêtes acceptées en peu de temps) – à la main dans Discord, ça ne marche pas non plus. Orbek n'accepte rien d'ici là pour ne pas le prolonger, puis accepte les quêtes tout seul. Les quêtes déjà acceptées continuent normalement."
 }

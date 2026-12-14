@@ -1,5 +1,5 @@
 // @description Orbek for Discord Phoenix: links Discord's Quests and Orbs with the Orbek app on this computer
-// @version 0.5.4
+// @version 0.5.5
 // @author Sówka (Yasaiek)
 // @permissions discord http
 
@@ -24,7 +24,7 @@
 (function () {
   "use strict";
 
-  const PLUGIN_VERSION = "0.5.4"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
+  const PLUGIN_VERSION = "0.5.5"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
   const CDN = "https://cdn.discordapp.com/";
   const VIDEO = ["WATCH_VIDEO", "WATCH_VIDEO_ON_MOBILE"];
   const TASK_ORDER = ["WATCH_VIDEO", "PLAY_ON_DESKTOP", "STREAM_ON_DESKTOP", "PLAY_ACTIVITY", "WATCH_VIDEO_ON_MOBILE"];
@@ -171,6 +171,7 @@
     lastLoad = Date.now();
     try {
       const body = await api("GET", "/quests/@me");
+      noteEnrollBlock(body);
       const list = (body && body.quests) || (Array.isArray(body) ? body : null);
       if (list) {
         known.clear();
@@ -198,6 +199,13 @@
   const events = [];
   const say = (k, q, msg, code, until) => events.push({ k, id: (q && q.id) || "", name: (q && q.name) || "", msg: msg || "", code: code || "", until: until || 0 });
   let enrollBlockedUntil = 0; // Discord said "no more accepting for a while": not asked again before this
+  // the quest list says itself until when accepting is locked: the exact time, and no accepting before it
+  function noteEnrollBlock(body) {
+    if (!body || !("quest_enrollment_blocked_until" in body)) return;
+    const raw = body.quest_enrollment_blocked_until, until = raw ? Date.parse(raw) : 0;
+    if (until > Date.now()) enrollBlockedUntil = Math.max(enrollBlockedUntil, until);
+    else if (raw === null && enrollBlockedUntil > Date.now()) enrollBlockedUntil = 0;
+  }
 
   function setProgress(run, id, p) {
     if (p !== run.progress) run.progressAt = Date.now();
@@ -455,6 +463,7 @@
       user, quests: [...known.values()], loaded, err: loadErr, orbs,
       runs: [...runs.values()].map((r) => ({ id: r.id, progress: r.progress, progressAt: r.progressAt, note: r.note, since: r.since })),
       queue: [...queue], events: events.splice(0), desktop: true,
+      enrollBlockedUntil: enrollBlockedUntil > Date.now() ? enrollBlockedUntil : 0,
       unseen: [...unreadable].filter(([id]) => !known.has(id)).map(([id, name]) => ({ id, name })),
     });
     const raw = await sync(body);
@@ -489,6 +498,7 @@
       try {
         if (res.status < 200 || res.status >= 300) return;
         const data = res.json();
+        noteEnrollBlock(data);
         const list = (data && data.quests) || (Array.isArray(data) ? data : null);
         if (!list) return;
         for (const q of readAll(list)) { const old = known.get(q.id); if (!old || !runs.has(q.id)) known.set(q.id, q); }

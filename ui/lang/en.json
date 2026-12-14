@@ -466,7 +466,7 @@
 "pb.rateLong": "Discord blocked the requests for a longer while.",
 "pbFix.rateLong": "Don't click anything – Orbek waits and tries again by itself when the block is over.",
 "pb.enrollLock": "Discord doesn't let you accept new quests for a while.",
-"pbFix.enrollLock": "Orbek tries again by itself when the block is over. You can also accept the quest by hand in Discord.",
+"pbFix.enrollLock": "Don't click anything – it is a lock on the whole account, by hand doesn't work either. Orbek accepts this quest by itself when it's over.",
 "pb.enroll": "Discord didn't accept the enrollment in this quest.",
 "pbFix.enroll": "Accept it by hand on Discord's Quests page and click “Do it” again.",
 "pb.noBeat": "Discord doesn't count time for this game.",
@@ -484,5 +484,7 @@
 "pb.other": "Discord answered with an error.",
 "pbFix.other": "Try again in a moment. If it keeps happening, send log.txt.",
 "L.runFailWhy": "%s: didn't work – %s What to do: %s",
-"L.unseen": "Discord has a quest Orbek can't read: %s. Send log.txt."
+"L.unseen": "Discord has a quest Orbek can't read: %s. Send log.txt.",
+"eb.title": "Discord locks accepting new quests until {t}",
+"eb.text": "It is a lock on the whole account (too many quests accepted in a short time) – accepting by hand in Discord doesn't work now either. Orbek accepts nothing until then, so as not to make it longer, and then accepts the quests by itself. Quests already accepted go on as usual."
 }

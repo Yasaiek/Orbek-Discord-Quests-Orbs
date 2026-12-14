@@ -466,7 +466,7 @@
 "pb.rateLong": "Discord 较长时间地阻止了请求。",
 "pbFix.rateLong": "什么都别点 – 阻止结束后 Orbek 会等待并自动重试。",
 "pb.enrollLock": "Discord 暂时不允许接受新任务。",
-"pbFix.enrollLock": "阻止结束后 Orbek 会自动重试。你也可以在 Discord 中手动接受任务。",
+"pbFix.enrollLock": "什么都别点 – 这是对整个账号的限制，手动也不行。限制结束后 Orbek 会自动接受这个任务。",
 "pb.enroll": "Discord 没有接受这个任务的报名。",
 "pbFix.enroll": "请在 Discord 的任务页面手动接受，然后再点一次“执行”。",
 "pb.noBeat": "Discord 没有统计这个游戏的时间。",
@@ -484,5 +484,7 @@
 "pb.other": "Discord 返回了错误。",
 "pbFix.other": "请稍后重试。如果反复出现，请发送 log.txt。",
 "L.runFailWhy": "%s：失败 – %s 怎么办：%s",
-"L.unseen": "Discord 中有 Orbek 无法读取的任务：%s。请发送 log.txt。"
+"L.unseen": "Discord 中有 Orbek 无法读取的任务：%s。请发送 log.txt。",
+"eb.title": "Discord 在 {t} 之前禁止接受新任务",
+"eb.text": "这是对整个账号的限制（短时间内接受了太多任务）– 现在在 Discord 里手动接受也不行。为了不延长限制，Orbek 在此之前不会接受任何任务，之后会自动接受。已接受的任务照常进行。"
 }

@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.5.4";
+const PLUGIN_VERSION = "0.5.5";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -238,6 +238,7 @@ async function load() {
     for (const q of fromStore()) known.set(q.id, q);
     try {
         const res = await RestAPI.get({ url: "/quests/@me" });
+        noteEnrollBlock(res?.body);
         const list = res?.body?.quests ?? (Array.isArray(res?.body) ? res.body : null);
         if (list) {
             known.clear();
@@ -278,6 +279,15 @@ const say = (k: string, q?: Quest, msg = "", code = "", until = 0) => events.pus
 const oops = (code: string, msg: string, until = 0) => Object.assign(new Error(msg), { code, until });
 const codeOf = (e: any) => e?.code ?? (e?.status === 429 ? "rate" : "other");
 let enrollBlockedUntil = 0; // Discord said "no more accepting for a while": not asked again before this
+// Discord's quest list says itself until when accepting is locked (too many accepted in a short time): the
+// exact time, for Orbek's panel, and no accepting is tried before it (a try would only make it longer)
+function noteEnrollBlock(body: any) {
+    const raw = body?.quest_enrollment_blocked_until ?? body?.questEnrollmentBlockedUntil;
+    if (raw === undefined) return;
+    const until = time(raw);
+    if (until > Date.now()) enrollBlockedUntil = Math.max(enrollBlockedUntil, until);
+    else if (raw === null && enrollBlockedUntil > Date.now()) enrollBlockedUntil = 0; // Discord says: not locked
+}
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const isDesktop = () => typeof (window as any).DiscordNative !== "undefined";
@@ -1231,6 +1241,7 @@ async function tick() {
             loaded, err: loadErr, orbs,
             runs: [...runs.values()].map(r => ({ id: r.id, progress: r.progress, progressAt: r.progressAt, note: r.note, since: r.since })),
             queue: [...queue],
+            enrollBlockedUntil: enrollBlockedUntil > Date.now() ? enrollBlockedUntil : 0,
             unseen: [...unreadable].filter(([id]) => !known.has(id)).map(([id, name]) => ({ id, name })),
             events: events.splice(0),
             desktop: isDesktop(),

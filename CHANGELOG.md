@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.8 (plugin 0.5.5)
+- Discord locks accepting quests for a while when too many are accepted in a short time, on the whole account. Both plugins now read until when from Discord's quest list itself, and the Quests page says it in one line with the exact time ("Discord locks accepting new quests until …"). Until then Orbek tries to accept nothing (a try only makes the lock longer), then accepts by itself; quests already accepted go on. The advice no longer says to accept by hand, since that does not work during the lock either.
+
 ## 0.5.7 (plugin 0.5.4)
 - A quest that did not work says why, and what to do, where you look: on its card and in a box at the top of the Quests page ("Didn't work – why, and what to do"), with "Try again" and a click that takes you to its card. The Log says it in words too. The reasons: Discord slowed or blocked the requests, accepting quests locked for a while, the enrollment refused, the game's time not counted, a game Discord does not know, desktop app only, no conversation for an activity, a kind of quest Orbek cannot do, a stream in Phoenix.
 - When Discord says when to try again (a rate limit or a lock on accepting quests), Orbek waits until then and tries by itself, instead of hammering or giving up for 3 hours; accepting is not asked for again until the lock is over.

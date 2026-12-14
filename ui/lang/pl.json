@@ -466,7 +466,7 @@
 "pb.rateLong": "Discord zablokował zapytania na dłużej.",
 "pbFix.rateLong": "Nic nie klikaj – Orbek poczeka i spróbuje sam, gdy blokada minie.",
 "pb.enrollLock": "Discord chwilowo nie pozwala przyjmować nowych zadań.",
-"pbFix.enrollLock": "Orbek spróbuje sam, gdy blokada minie. Możesz też przyjąć zadanie ręcznie w Discordzie.",
+"pbFix.enrollLock": "Nic nie klikaj – to blokada na całe konto, ręcznie też się nie da. Orbek przyjmie to zadanie sam, gdy minie.",
 "pb.enroll": "Discord nie przyjął zapisu na to zadanie.",
 "pbFix.enroll": "Przyjmij je ręcznie na stronie zadań w Discordzie i kliknij „Wykonaj” jeszcze raz.",
 "pb.noBeat": "Discord nie liczy czasu tej gry.",
@@ -484,5 +484,7 @@
 "pb.other": "Discord odpowiedział błędem.",
 "pbFix.other": "Spróbuj ponownie za chwilę. Jeśli się powtarza, wyślij plik log.txt.",
 "L.runFailWhy": "%s: nie wyszło – %s Co zrobić: %s",
-"L.unseen": "Discord ma zadanie, którego Orbek nie umie odczytać: %s. Wyślij plik log.txt."
+"L.unseen": "Discord ma zadanie, którego Orbek nie umie odczytać: %s. Wyślij plik log.txt.",
+"eb.title": "Discord blokuje przyjmowanie nowych zadań do {t}",
+"eb.text": "To blokada na całe konto (za dużo zadań przyjętych w krótkim czasie) – ręcznie w Discordzie też się teraz nie da. Orbek nic nie przyjmuje do tej pory, żeby jej nie przedłużać, a potem przyjmie zadania sam. Zadania już przyjęte lecą normalnie."
 }

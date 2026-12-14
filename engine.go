@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.5.7"
+var version = "0.5.8"
 
 const appName = "Orbek"
 
@@ -152,6 +152,7 @@ type Sync struct {
 	ClaimDebug json.RawMessage   `json:"claimDebug,omitempty"` // how Discord claims (learnt from a claim by hand) and the last try
 	OrbDebug   json.RawMessage   `json:"orbDebug,omitempty"`   // what the plugin saw around "Orbs" on Discord's page
 	Unseen     []Unseen          `json:"unseen"`                // quests Discord has that the plugin could not read
+	EnrollLock int64             `json:"enrollBlockedUntil"`    // Discord locked accepting quests until then (ms), 0: not
 }
 
 // Unseen: a quest on Discord's list (or on its Quests page) that the plugin could not read.
@@ -559,6 +560,9 @@ func (e *Engine) autoQueueLocked() {
 	for i := range e.last.Quests {
 		q := &e.last.Quests[i]
 		if !q.open(now) || !q.Auto || running[q.ID] || (desktopTask(q.Task) && !e.last.Desktop) {
+			continue
+		}
+		if q.Enrolled == 0 && e.last.EnrollLock > now { // accepting is locked: not tried (it only makes the lock longer)
 			continue
 		}
 		if at, ok := e.autoSent[q.ID]; ok && time.Since(at) < 2*time.Minute {

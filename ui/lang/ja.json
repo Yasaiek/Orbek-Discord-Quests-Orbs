@@ -466,7 +466,7 @@
 "pb.rateLong": "Discord がリクエストを長めにブロックしました。",
 "pbFix.rateLong": "何も押さないでください – ブロックが解けたら Orbek が自動で再試行します。",
 "pb.enrollLock": "Discord がしばらく新しいクエストの受注を許可していません。",
-"pbFix.enrollLock": "ブロックが解けたら Orbek が自動で再試行します。Discord で手動で受注することもできます。",
+"pbFix.enrollLock": "何も押さないでください – アカウント全体のブロックで、手動でも受注できません。終わったら Orbek が自動で受注します。",
 "pb.enroll": "Discord がこのクエストの受注を受け付けませんでした。",
 "pbFix.enroll": "Discord のクエストページで手動で受注し、もう一度「実行」を押してください。",
 "pb.noBeat": "Discord がこのゲームの時間を数えていません。",
@@ -484,5 +484,7 @@
 "pb.other": "Discord がエラーを返しました。",
 "pbFix.other": "少ししてから再試行してください。繰り返す場合は log.txt を送ってください。",
 "L.runFailWhy": "%s: 失敗 – %s 対処: %s",
-"L.unseen": "Orbek が読み取れないクエストがあります: %s。log.txt を送ってください。"
+"L.unseen": "Orbek が読み取れないクエストがあります: %s。log.txt を送ってください。",
+"eb.title": "Discord が {t} まで新しいクエストの受注をブロックしています",
+"eb.text": "アカウント全体へのブロックです（短時間に受注しすぎ）– 今は Discord で手動でも受注できません。延長させないよう Orbek はそれまで何も受注せず、その後自動で受注します。受注済みのクエストは通常どおり進みます。"
 }
