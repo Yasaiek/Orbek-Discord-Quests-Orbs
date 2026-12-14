@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.6.0"
+var version = "0.6.1"
 
 const appName = "Orbek"
 
@@ -82,6 +82,11 @@ type Settings struct {
 type badgeLedger struct {
 	Games  []string `json:"games"`  // game ids reported as played (Game Variety)
 	TimeMs int64    `json:"timeMs"` // Game Time reported (ms)
+	// where the account was on Discord the last time the plugin could read it (-1: not known)
+	DiscordTime   float64 `json:"discordTime"`
+	DiscordGames  float64 `json:"discordGames"`
+	DiscordStream float64 `json:"discordStream"`
+	DiscordAt     int64   `json:"discordAt"`
 }
 
 // BadgeReport: the plugin's part of a report about the badges.
@@ -92,6 +97,13 @@ type BadgeReport struct {
 	NewGames []string `json:"newGames"` // reported as played since the last report
 	TimeMs   int64    `json:"timeMs"`   // Game Time reported since the last report
 	Discord  string   `json:"discord"`  // what Discord says about the badges, when the plugin could read it
+	Since    int64    `json:"since"`    // Game Time: since when the game is shown
+	// the account's own numbers from Discord's badge window (-1: not found): hours, games, hours streamed
+	// (nil: the plugin did not say, as older plugins and Phoenix's, which cannot read that window)
+	DiscordTime   *float64        `json:"discordTime"`
+	DiscordGames  *float64        `json:"discordGames"`
+	DiscordStream *float64        `json:"discordStream"`
+	Debug         json.RawMessage `json:"debug,omitempty"` // a sample of what the plugin read there, once
 }
 
 // Quest is what the plugin reports (already in a plain shape).
@@ -278,6 +290,7 @@ func newEngine(dir string) *Engine {
 	e := &Engine{dir: dir, log: newLogger(dir), fails: map[string]time.Time{}, problems: map[string]Problem{}, unseenLog: map[string]bool{}, autoSent: map[string]time.Time{}, quit: make(chan struct{})}
 	e.set = Settings{OpenOnStart: true, AutoUpdate: true}
 	readJSON(filepath.Join(dir, "settings.json"), &e.set)
+	e.badges.DiscordTime, e.badges.DiscordGames, e.badges.DiscordStream = -1, -1, -1
 	readJSON(filepath.Join(dir, "badges.json"), &e.badges)
 	if !e.set.BadgeInit {
 		e.set.BadgeVariety, e.set.BadgeGames, e.set.BadgeTime, e.set.BadgeHours, e.set.BadgeInit = true, 100, true, 20, true
@@ -632,15 +645,18 @@ func (e *Engine) autoQueueLocked() bool {
 // anything to do; Game Variety until BadgeGames games, Game Time until BadgeHours hours.
 func (e *Engine) badgeReplyLocked() map[string]any {
 	on := e.set.BadgesOn && e.badgeIdle && e.connectedLocked()
-	r := map[string]any{"go": on}
+	r := map[string]any{"go": on, "on": e.set.BadgesOn}
 	if !on {
 		return r
 	}
-	if left := e.set.BadgeGames - len(e.badges.Games); e.set.BadgeVariety && left > 0 {
+	// the goal counts what the account already has on Discord too (what Orbek added may already be in it:
+	// then Orbek stops a little early, never late)
+	have := float64(len(e.badges.Games)) + max(0, e.badges.DiscordGames)
+	if left := e.set.BadgeGames - int(have); e.set.BadgeVariety && left > 0 {
 		r["variety"] = min(left, 20) // a batch at a time; the next once Orbek has it
 		r["done"] = e.badges.Games   // not reported twice
 	}
-	if e.set.BadgeTime && e.badges.TimeMs < int64(e.set.BadgeHours)*3_600_000 {
+	if e.set.BadgeTime && float64(e.badges.TimeMs)/3_600_000+max(0, e.badges.DiscordTime) < float64(e.set.BadgeHours) {
 		r["time"] = true
 	}
 	return r
@@ -675,6 +691,19 @@ func (e *Engine) noteBadgeLocked(b *BadgeReport) {
 		e.badges.TimeMs += b.TimeMs
 		changed = true
 	}
+	for _, f := range []struct {
+		got  *float64
+		have *float64
+	}{{b.DiscordTime, &e.badges.DiscordTime}, {b.DiscordGames, &e.badges.DiscordGames}, {b.DiscordStream, &e.badges.DiscordStream}} {
+		if f.got != nil && *f.got >= 0 && *f.got != *f.have { // a number read now (a miss keeps the last one)
+			*f.have = *f.got
+			e.badges.DiscordAt = time.Now().UnixMilli()
+			changed = true
+		}
+	}
+	if len(b.Debug) > 2 {
+		os.WriteFile(filepath.Join(e.dir, "badge-debug.json"), b.Debug, 0o644)
+	}
 	if b.Err != "" && b.Err != e.badge.Err {
 		e.log.Warn("L.badgeErr", b.Err)
 	}
@@ -683,7 +712,7 @@ func (e *Engine) noteBadgeLocked(b *BadgeReport) {
 	}
 	discord := e.badge.Discord
 	e.badge = *b
-	e.badge.NewGames, e.badge.TimeMs = nil, 0
+	e.badge.NewGames, e.badge.TimeMs, e.badge.Debug = nil, 0, nil
 	if e.badge.Discord == "" {
 		e.badge.Discord = discord
 	}
@@ -696,7 +725,8 @@ func (e *Engine) noteBadgeLocked(b *BadgeReport) {
 func (e *Engine) badgeViewLocked() map[string]any {
 	return map[string]any{
 		"games": len(e.badges.Games), "timeMs": e.badges.TimeMs, "idle": e.badgeIdle,
-		"state": e.badge.State, "game": e.badge.Game, "err": e.badge.Err, "discord": e.badge.Discord,
+		"state": e.badge.State, "game": e.badge.Game, "since": e.badge.Since, "err": e.badge.Err, "discord": e.badge.Discord,
+		"discordTime": e.badges.DiscordTime, "discordGames": e.badges.DiscordGames, "discordStream": e.badges.DiscordStream, "discordAt": e.badges.DiscordAt,
 	}
 }
 

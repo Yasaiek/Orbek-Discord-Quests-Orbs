@@ -518,7 +518,7 @@
 "bd.stDone": "Ziele erreicht – nichts zu tun.",
 "bd.stStart": "Startet gleich…",
 "bd.phx": "Phoenix: nur Ereignisse, kein „Spielt…“",
-"bd.varGoal": "Spiele gemeldet · Ziel {n}",
+"bd.varGoal": "Spiele · Ziel {n}",
 "bd.timeGoal": "Stunden · Ziel {n}",
 "bd.games": "Spiele",
 "bd.hours": "Stunden",
@@ -529,5 +529,16 @@
 "L.badgeErr": "Abzeichen: %s",
 "L.badgeTime": "Abzeichen: Game Time – %s.",
 "L.badgesOn": "Abzeichen an.",
-"L.badgesOff": "Abzeichen aus."
+"L.badgesOff": "Abzeichen aus.",
+"bd.srcDiscord": "Discord: {n}",
+"bd.srcNone": "Discord: noch nicht gelesen – öffne einmal „Deine Abzeichen“ in Discord",
+"bd.srcOrbek": "Orbek: {n}",
+"bd.srcLag": "Discord rechnet es nach 24–48 h dazu",
+"bd.liveOff": "Aus",
+"bd.liveGoal": "Ziel erreicht",
+"bd.liveVar": "Jetzt: melde Spiele…",
+"bd.liveTime": "Läuft gerade:",
+"bd.liveFor": "seit {m}",
+"bd.liveNext": "Startet, wenn keine Quests da sind",
+"bd.liveAfterVar": "Startet nach Game Variety"
 }

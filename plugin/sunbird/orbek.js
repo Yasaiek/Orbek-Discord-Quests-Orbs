@@ -1,5 +1,5 @@
 // @description Orbek for Discord Phoenix: links Discord's Quests and Orbs with the Orbek app on this computer
-// @version 0.6.0
+// @version 0.6.1
 // @author Sówka (Yasaiek)
 // @permissions discord http
 
@@ -24,7 +24,7 @@
 (function () {
   "use strict";
 
-  const PLUGIN_VERSION = "0.6.0"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
+  const PLUGIN_VERSION = "0.6.1"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
   const CDN = "https://cdn.discordapp.com/";
   const VIDEO = ["WATCH_VIDEO", "WATCH_VIDEO_ON_MOBILE"];
   const TASK_ORDER = ["WATCH_VIDEO", "PLAY_ON_DESKTOP", "STREAM_ON_DESKTOP", "PLAY_ACTIVITY", "WATCH_VIDEO_ON_MOBILE"];
@@ -532,7 +532,7 @@
       const pool = await badgeGames();
       const g = pool[Math.floor(Math.random() * pool.length)] || (catalogue && catalogue[0]);
       if (!g) throw new Error("no game to show");
-      liveGame = Object.assign({}, g, { session: uuid(), lastBeat: now, counted: now });
+      liveGame = Object.assign({}, g, { session: uuid(), lastBeat: now, counted: now, since: now });
       await science([launchEvent(g, now), beatEvent(g, liveGame.session, 0, true, false, now)]);
       return;
     }
@@ -565,7 +565,7 @@
     }
   }
   function badgeReport() {
-    const r = { state: badgeState, game: liveGame ? liveGame.name : "", err: badgeErr, newGames: badgeNewGames, timeMs: badgeTimeMs, discord: "" };
+    const r = { state: badgeState, game: liveGame ? liveGame.name : "", since: liveGame ? liveGame.since : 0, err: badgeErr, newGames: badgeNewGames, timeMs: badgeTimeMs, discord: "" };
     badgeNewGames = []; badgeTimeMs = 0;
     return r;
   }

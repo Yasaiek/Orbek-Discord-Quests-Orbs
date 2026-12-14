@@ -518,7 +518,7 @@
 "bd.stDone": "目標達成 – やることはありません。",
 "bd.stStart": "まもなく開始…",
 "bd.phx": "Phoenix: イベントのみ、「プレイ中」表示なし",
-"bd.varGoal": "本報告済み · 目標 {n}",
+"bd.varGoal": "本 · 目標 {n}",
 "bd.timeGoal": "時間 · 目標 {n}",
 "bd.games": "本",
 "bd.hours": "時間",
@@ -529,5 +529,16 @@
 "L.badgeErr": "バッジ: %s",
 "L.badgeTime": "バッジ: Game Time – %s。",
 "L.badgesOn": "バッジ有効。",
-"L.badgesOff": "バッジ無効。"
+"L.badgesOff": "バッジ無効。",
+"bd.srcDiscord": "Discord: {n}",
+"bd.srcNone": "Discord: 未読込 – Discord で一度「あなたのバッジ」を開いてください",
+"bd.srcOrbek": "Orbek: {n}",
+"bd.srcLag": "Discord への反映は 24〜48 時間後",
+"bd.liveOff": "無効",
+"bd.liveGoal": "目標達成",
+"bd.liveVar": "実行中: ゲームを報告中…",
+"bd.liveTime": "プレイ中:",
+"bd.liveFor": "{m} 経過",
+"bd.liveNext": "クエストがなくなると開始",
+"bd.liveAfterVar": "Game Variety の後に開始"
 }

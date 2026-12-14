@@ -518,7 +518,7 @@
 "bd.stDone": "Objetivos alcanzados: nada que hacer.",
 "bd.stStart": "Arrancando…",
 "bd.phx": "Phoenix: solo eventos, sin «Jugando…»",
-"bd.varGoal": "juegos informados · objetivo {n}",
+"bd.varGoal": "juegos · objetivo {n}",
 "bd.timeGoal": "horas · objetivo {n}",
 "bd.games": "juegos",
 "bd.hours": "horas",
@@ -529,5 +529,16 @@
 "L.badgeErr": "Insignias: %s",
 "L.badgeTime": "Insignias: Game Time – %s.",
 "L.badgesOn": "Insignias activadas.",
-"L.badgesOff": "Insignias desactivadas."
+"L.badgesOff": "Insignias desactivadas.",
+"bd.srcDiscord": "Discord: {n}",
+"bd.srcNone": "Discord: aún sin leer; abre una vez «Tus insignias» en Discord",
+"bd.srcOrbek": "Orbek: {n}",
+"bd.srcLag": "Discord lo suma tras 24–48 h",
+"bd.liveOff": "Desactivado",
+"bd.liveGoal": "Objetivo alcanzado",
+"bd.liveVar": "Ahora: informando juegos…",
+"bd.liveTime": "Jugando ahora:",
+"bd.liveFor": "desde hace {m}",
+"bd.liveNext": "Empieza cuando no haya misiones",
+"bd.liveAfterVar": "Empieza tras Game Variety"
 }

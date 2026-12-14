@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1 (plugin 0.6.1)
+- Badges: the cards show where your account really is. The Vencord plugin reads the hours and games from Discord's own badge window ("Your badges") now and then; a card shows the sum with what Orbek has added since (Discord adds that 24–48 h later), the tiers you have light up from it, and the goal counts it too. Before, a card showed only what Orbek itself had added (0.0 h at first even with 300 h on the account).
+- Each badge card says in one line whether it is going: "Now playing: Teeworlds · for 12 min", "Now: reporting games…", "Goal reached", or why it waits (quests first, off, an error).
+- A sample of what was read there is saved once as badge-debug.json, to check the numbers against Discord if they look wrong. Discord Phoenix cannot read that window, so there the cards still count Orbek's part only.
+
 ## 0.6.0 (plugin 0.6.0)
 - New Badges tab: Discord's Game Variety and Game Time profile badges, **off by default** and behind a warning. Once on, quests always come first: the badges go only while no quest runs, waits or is about to be handed out, and stop as soon as one is.
   - Game Variety: games Discord can detect (and has not seen on this PC) are reported as played, 20 a batch, each a short session in the past. The goal is a tier you click (Sampler 2 … Universalist 100).

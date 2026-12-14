@@ -518,7 +518,7 @@
 "bd.stDone": "目标已达成 – 无事可做。",
 "bd.stStart": "即将开始…",
 "bd.phx": "Phoenix：仅事件，没有“正在玩…”",
-"bd.varGoal": "个游戏已报告 · 目标 {n}",
+"bd.varGoal": "个游戏 · 目标 {n}",
 "bd.timeGoal": "小时 · 目标 {n}",
 "bd.games": "个游戏",
 "bd.hours": "小时",
@@ -529,5 +529,16 @@
 "L.badgeErr": "徽章：%s",
 "L.badgeTime": "徽章：Game Time – %s。",
 "L.badgesOn": "徽章已开启。",
-"L.badgesOff": "徽章已关闭。"
+"L.badgesOff": "徽章已关闭。",
+"bd.srcDiscord": "Discord：{n}",
+"bd.srcNone": "Discord：尚未读取 – 请在 Discord 中打开一次“你的徽章”",
+"bd.srcOrbek": "Orbek：{n}",
+"bd.srcLag": "Discord 会在 24–48 小时后计入",
+"bd.liveOff": "已关闭",
+"bd.liveGoal": "已达目标",
+"bd.liveVar": "正在：报告游戏…",
+"bd.liveTime": "正在玩：",
+"bd.liveFor": "已 {m}",
+"bd.liveNext": "没有任务时开始",
+"bd.liveAfterVar": "Game Variety 之后开始"
 }

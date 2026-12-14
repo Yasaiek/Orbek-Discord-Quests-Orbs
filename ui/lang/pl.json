@@ -518,7 +518,7 @@
 "bd.stDone": "Cele osiągnięte – nic do roboty.",
 "bd.stStart": "Zaraz rusza…",
 "bd.phx": "Feniks: tylko zdarzenia, bez „Gra w…”",
-"bd.varGoal": "zgłoszonych gier · cel {n}",
+"bd.varGoal": "gier · cel {n}",
 "bd.timeGoal": "godzin · cel {n}",
 "bd.games": "gier",
 "bd.hours": "godzin",
@@ -529,5 +529,16 @@
 "L.badgeErr": "Odznaki: %s",
 "L.badgeTime": "Odznaki: Game Time – gra %s.",
 "L.badgesOn": "Odznaki włączone.",
-"L.badgesOff": "Odznaki wyłączone."
+"L.badgesOff": "Odznaki wyłączone.",
+"bd.srcDiscord": "Discord: {n}",
+"bd.srcNone": "Discord: jeszcze nieodczytane – otwórz raz w Discordzie „Twoje odznaki”",
+"bd.srcOrbek": "Orbek: {n}",
+"bd.srcLag": "Discord dolicza po 24–48 h",
+"bd.liveOff": "Wyłączone",
+"bd.liveGoal": "Cel osiągnięty",
+"bd.liveVar": "Teraz: zgłaszam gry…",
+"bd.liveTime": "Teraz gra:",
+"bd.liveFor": "od {m}",
+"bd.liveNext": "Ruszy, gdy nie będzie zadań",
+"bd.liveAfterVar": "Ruszy po Game Variety"
 }

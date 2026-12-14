@@ -518,7 +518,7 @@
 "bd.stDone": "Hedeflere ulaşıldı – yapılacak bir şey yok.",
 "bd.stStart": "Başlıyor…",
 "bd.phx": "Phoenix: yalnızca olaylar, “Oynuyor…” yok",
-"bd.varGoal": "oyun bildirildi · hedef {n}",
+"bd.varGoal": "oyun · hedef {n}",
 "bd.timeGoal": "saat · hedef {n}",
 "bd.games": "oyun",
 "bd.hours": "saat",
@@ -529,5 +529,16 @@
 "L.badgeErr": "Rozetler: %s",
 "L.badgeTime": "Rozetler: Game Time – %s.",
 "L.badgesOn": "Rozetler açık.",
-"L.badgesOff": "Rozetler kapalı."
+"L.badgesOff": "Rozetler kapalı.",
+"bd.srcDiscord": "Discord: {n}",
+"bd.srcNone": "Discord: henüz okunmadı – Discord'da bir kez “Rozetlerin”i aç",
+"bd.srcOrbek": "Orbek: {n}",
+"bd.srcLag": "Discord bunu 24–48 saat sonra ekler",
+"bd.liveOff": "Kapalı",
+"bd.liveGoal": "Hedefe ulaşıldı",
+"bd.liveVar": "Şimdi: oyunlar bildiriliyor…",
+"bd.liveTime": "Şu an:",
+"bd.liveFor": "{m} süredir",
+"bd.liveNext": "Görev kalmayınca başlar",
+"bd.liveAfterVar": "Game Variety'den sonra başlar"
 }

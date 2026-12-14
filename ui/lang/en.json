@@ -518,7 +518,7 @@
 "bd.stDone": "Goals reached – nothing to do.",
 "bd.stStart": "Starting…",
 "bd.phx": "Phoenix: events only, no “Playing…”",
-"bd.varGoal": "games reported · goal {n}",
+"bd.varGoal": "games · goal {n}",
 "bd.timeGoal": "hours · goal {n}",
 "bd.games": "games",
 "bd.hours": "hours",
@@ -529,5 +529,16 @@
 "L.badgeErr": "Badges: %s",
 "L.badgeTime": "Badges: Game Time – %s.",
 "L.badgesOn": "Badges on.",
-"L.badgesOff": "Badges off."
+"L.badgesOff": "Badges off.",
+"bd.srcDiscord": "Discord: {n}",
+"bd.srcNone": "Discord: not read yet – open “Your badges” in Discord once",
+"bd.srcOrbek": "Orbek: {n}",
+"bd.srcLag": "Discord adds it after 24–48 h",
+"bd.liveOff": "Off",
+"bd.liveGoal": "Goal reached",
+"bd.liveVar": "Now: reporting games…",
+"bd.liveTime": "Now playing:",
+"bd.liveFor": "for {m}",
+"bd.liveNext": "Starts when there are no quests",
+"bd.liveAfterVar": "Starts after Game Variety"
 }

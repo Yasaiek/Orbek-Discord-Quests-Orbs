@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.6.0";
+const PLUGIN_VERSION = "0.6.1";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -1316,28 +1316,90 @@ async function liveTick() {
     }
 }
 
-// what Discord says about the two badges (its text), now and then
+// Where the account really is, as Discord's "Your badges" window shows it (BadgeDirectoryStore): hours of Game Time,
+// games of Game Variety, hours of Streaming. Read now and then while the badges are on; a number not found is -1.
+// A short sample of what was read goes to Orbek once (badge-debug.json), to check it against what Discord shows.
+let badgeNums = { time: -1, games: -1, stream: -1 }, badgeDebugSent = false, badgeDebug: any = null;
+const TRACKS: [keyof typeof badgeNums, RegExp][] = [["games", /variety|unique_game|games_played/i], ["stream", /stream|go_live/i], ["time", /game_time|gametime|play_?time/i]];
+function firstNumber(text: string): number {
+    const m = String(text ?? "").match(/\d[\d\s.,'\u00a0\u202f]*/);
+    if (!m) return -1;
+    let t = m[0].replace(/[\s'\u00a0\u202f]/g, "").replace(/[.,]$/, "");
+    if (/^\d{1,3}([.,]\d{3})+$/.test(t)) t = t.replace(/[.,]/g, ""); // 1,234 / 1.234: thousands
+    else t = t.replace(",", ".");
+    const n = Number(t);
+    return Number.isFinite(n) ? n : -1;
+}
+function badgeValue(b: any, tier: any): number {
+    for (const o of [b, tier, b?.progress, b?.user_progress, b?.userProgress]) {
+        if (!o || typeof o !== "object") continue;
+        for (const k of ["progress", "progress_value", "progressValue", "current_value", "currentValue", "current", "value", "count", "amount", "hours"]) {
+            const v = o[k];
+            if (typeof v === "number" && Number.isFinite(v) && v >= 0) return v;
+            if (typeof v === "string" && /^\d+(\.\d+)?$/.test(v)) return Number(v);
+        }
+    }
+    for (const t of [b?.info_label, b?.infoLabel, b?.progress_label, b?.progressLabel, tier?.info_label, tier?.description, b?.description]) {
+        const n = firstNumber(t);
+        if (n >= 0) return n;
+    }
+    return -1;
+}
 async function readDiscordBadges() {
     discordBadgesAt = Date.now();
+    const id = UserStore.getCurrentUser()?.id;
+    if (!id) return;
+    const items: { b: any; tier: any; }[] = [];
     try {
-        const id = UserStore.getCurrentUser()?.id;
-        const res = await RestAPI.get({ url: `/users/${id}/profile`, query: { with_mutual_guilds: false } } as any);
-        const out: string[] = [];
-        for (const b of res?.body?.badges ?? []) {
-            const bid = String(b?.id ?? "");
-            if (/game_variety|variety|game_time|playtime/i.test(bid)) out.push(String(b?.description ?? bid));
+        const st: any = findStore("BadgeDirectoryStore");
+        const seen = new Set<string>();
+        const add = (b: any) => {
+            if (!b || typeof b !== "object") return;
+            const k = String(b.badge_id ?? b.id ?? "");
+            if (k && seen.has(k)) return;
+            if (k) seen.add(k);
+            let tier: any = b.current_tier ?? b.currentTier ?? null;
+            try { tier ??= st?.getCurrentTier?.(k, id); } catch { }
+            items.push({ b, tier });
+        };
+        for (const fn of ["getBadges", "getEarnableBadges", "getUnownedBadges", "getAllBadges"]) {
+            try { const l = st?.[fn]?.(id); if (Array.isArray(l)) l.forEach(add); } catch { }
         }
-        if (out.length) badgeDiscord = out.join(" · ");
+        for (const k of ["game_time", "game_variety", "streaming", "evolving_badge_game_time", "evolving_badge_game_variety", "evolving_badge_streaming"]) {
+            try { add(st?.getBadgeById?.(k, id)); } catch { }
+        }
     } catch { }
+    if (!items.length) { // the store is filled once Discord's badge window was opened: the profile's own list then
+        try {
+            const res = await RestAPI.get({ url: `/users/${id}/profile`, query: { with_mutual_guilds: false } } as any);
+            for (const b of res?.body?.badges ?? []) items.push({ b, tier: null });
+        } catch { }
+    }
+    const nums = { time: -1, games: -1, stream: -1 };
+    const names: string[] = [];
+    for (const { b, tier } of items) {
+        const key = `${b?.badge_id ?? b?.id ?? ""} ${b?.name ?? ""}`;
+        const tr = TRACKS.find(([, re]) => re.test(key));
+        if (!tr) continue;
+        const v = badgeValue(b, tier);
+        if (v >= 0) nums[tr[0]] = Math.max(nums[tr[0]], v);
+        names.push(String(b?.description ?? b?.name ?? key).slice(0, 80));
+    }
+    badgeNums = nums;
+    if (names.length) badgeDiscord = names.join(" · ");
+    if (!badgeDebugSent) {
+        badgeDebugSent = true;
+        try { badgeDebug = JSON.parse(JSON.stringify(items.filter(({ b }) => TRACKS.some(([, re]) => re.test(`${b?.badge_id ?? b?.id ?? ""} ${b?.name ?? ""}`))).slice(0, 6), (_k, v) => typeof v === "string" && v.length > 200 ? v.slice(0, 200) : v)); } catch { }
+    }
 }
 
 async function badgeStep(cmd: any) {
     const wasGo = badgeGo;
     badgeGo = !!cmd?.go; badgeVariety = Number(cmd?.variety) || 0; badgeTime = !!cmd?.time;
     for (const id of cmd?.done ?? []) badgeDone.add(String(id));
+    if (cmd?.on && Date.now() - discordBadgesAt > 15 * 60_000) readDiscordBadges(); // where the account is, also while waiting
     if (!badgeGo) { stopLive(); if (wasGo || badgeState !== "idle") badgeState = badgeState === "error" ? "error" : "wait"; return; }
     if (Date.now() < badgeHoldUntil) return;
-    if (Date.now() - discordBadgesAt > 15 * 60_000) readDiscordBadges();
     try {
         if (badgeVariety > 0) { // Game Variety first: a minute's work
             stopLive();
@@ -1352,8 +1414,8 @@ async function badgeStep(cmd: any) {
     }
 }
 function badgeReport() {
-    const r = { state: badgeState, game: liveGame?.name ?? "", err: badgeErr, newGames: badgeNewGames, timeMs: badgeTimeMs, discord: badgeDiscord };
-    badgeNewGames = []; badgeTimeMs = 0;
+    const r = { state: badgeState, game: liveGame?.name ?? "", since: liveGame?.since ?? 0, err: badgeErr, newGames: badgeNewGames, timeMs: badgeTimeMs, discord: badgeDiscord, discordTime: badgeNums.time, discordGames: badgeNums.games, discordStream: badgeNums.stream, debug: badgeDebug ?? undefined };
+    badgeNewGames = []; badgeTimeMs = 0; badgeDebug = null;
     return r;
 }
 

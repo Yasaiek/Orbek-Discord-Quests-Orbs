@@ -518,7 +518,7 @@
 "bd.stDone": "Цели достигнуты – делать нечего.",
 "bd.stStart": "Сейчас начнётся…",
 "bd.phx": "Phoenix: только события, без «Играет в…»",
-"bd.varGoal": "игр отправлено · цель {n}",
+"bd.varGoal": "игр · цель {n}",
 "bd.timeGoal": "часов · цель {n}",
 "bd.games": "игр",
 "bd.hours": "часов",
@@ -529,5 +529,16 @@
 "L.badgeErr": "Значки: %s",
 "L.badgeTime": "Значки: Game Time – %s.",
 "L.badgesOn": "Значки включены.",
-"L.badgesOff": "Значки выключены."
+"L.badgesOff": "Значки выключены.",
+"bd.srcDiscord": "Discord: {n}",
+"bd.srcNone": "Discord: ещё не прочитано – открой один раз «Твои значки» в Discord",
+"bd.srcOrbek": "Orbek: {n}",
+"bd.srcLag": "Discord добавит через 24–48 ч",
+"bd.liveOff": "Выключено",
+"bd.liveGoal": "Цель достигнута",
+"bd.liveVar": "Сейчас: отправляю игры…",
+"bd.liveTime": "Сейчас идёт:",
+"bd.liveFor": "уже {m}",
+"bd.liveNext": "Начнётся, когда не будет заданий",
+"bd.liveAfterVar": "Начнётся после Game Variety"
 }

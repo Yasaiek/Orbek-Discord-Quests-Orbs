@@ -518,7 +518,7 @@
 "bd.stDone": "Obiettivi raggiunti – niente da fare.",
 "bd.stStart": "Sta partendo…",
 "bd.phx": "Phoenix: solo eventi, niente «Sta giocando a…»",
-"bd.varGoal": "giochi segnalati · obiettivo {n}",
+"bd.varGoal": "giochi · obiettivo {n}",
 "bd.timeGoal": "ore · obiettivo {n}",
 "bd.games": "giochi",
 "bd.hours": "ore",
@@ -529,5 +529,16 @@
 "L.badgeErr": "Badge: %s",
 "L.badgeTime": "Badge: Game Time – %s.",
 "L.badgesOn": "Badge attivati.",
-"L.badgesOff": "Badge disattivati."
+"L.badgesOff": "Badge disattivati.",
+"bd.srcDiscord": "Discord: {n}",
+"bd.srcNone": "Discord: non ancora letto – apri una volta «I tuoi badge» in Discord",
+"bd.srcOrbek": "Orbek: {n}",
+"bd.srcLag": "Discord lo aggiunge dopo 24–48 h",
+"bd.liveOff": "Disattivato",
+"bd.liveGoal": "Obiettivo raggiunto",
+"bd.liveVar": "Ora: segnalo giochi…",
+"bd.liveTime": "In corso:",
+"bd.liveFor": "da {m}",
+"bd.liveNext": "Parte quando non ci sono missioni",
+"bd.liveAfterVar": "Parte dopo Game Variety"
 }

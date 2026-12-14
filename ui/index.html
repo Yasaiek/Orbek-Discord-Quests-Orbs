@@ -278,6 +278,10 @@ body.still .q, body.still .mt { animation: none; }
 .bdgrid.off { opacity: .45; pointer-events: none; filter: saturate(.6); }
 .bdnum { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 10px; color: var(--sub); font-size: 12.5px; } .bdnum b { font: 750 26px var(--display); color: var(--text); }
 .bdnum .bar { flex: 1; height: 8px; border-radius: 6px; background: var(--card3); overflow: hidden; align-self: center; } .bdnum .bar i { display: block; height: 100%; background: var(--grad); border-radius: inherit; transition: width .5s var(--ease); }
+.bdsrc { margin: -4px 0 8px; color: var(--dim); font-size: 12px; } .bdsrc b { color: var(--sub); font-weight: 600; }
+.bdlive { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 7px 10px; border-radius: 10px; background: var(--card2); color: var(--sub); font-size: 12.5px; }
+.bdlive b { color: var(--text); } .bdlive.run { background: linear-gradient(90deg, rgba(var(--a1-rgb),.18), rgba(var(--a2-rgb),.06)); color: var(--text); }
+.bdlive.ok { background: rgba(67,209,124,.1); color: #bff3d4; } .bdlive .pulse { flex-shrink: 0; }
 .tiers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .tier { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 2px; border-radius: 10px; background: var(--card2); border: 1px solid var(--line); font-size: 10.5px; color: var(--sub); text-align: center; transition: background .2s, border-color .2s, transform .15s; }
 .tier b { font: 700 12.5px var(--display); color: var(--text); } .tier:hover { transform: translateY(-1px); background: var(--card3); }
@@ -624,12 +628,16 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
         <h3><i data-ic="grid"></i><span data-i="bd.var"></span></h3>
         <label class="row"><span><span data-i="bd.varOn"></span><small data-i="bd.varHint"></small></span><input type="checkbox" class="sw" data-set="badgeVariety"></label>
         <div class="bdnum" id="bdVarNum"></div>
+        <div class="bdsrc" id="bdVarSrc"></div>
+        <div class="bdlive" id="bdVarLive"></div>
         <div class="tiers" id="bdVarTiers"></div>
       </div>
       <div class="card bdc">
         <h3><i data-ic="clock"></i><span data-i="bd.time"></span></h3>
         <label class="row"><span><span data-i="bd.timeOn"></span><small data-i="bd.timeHint"></small></span><input type="checkbox" class="sw" data-set="badgeTime"></label>
         <div class="bdnum" id="bdTimeNum"></div>
+        <div class="bdsrc" id="bdTimeSrc"></div>
+        <div class="bdlive" id="bdTimeLive"></div>
         <div class="tiers" id="bdTimeTiers"></div>
       </div>
     </div>
@@ -1022,12 +1030,33 @@ function renderBadges() {
   else txt = t('bd.stStart');
   if (txt != null) box.append(dot, el('span', '', txt));
   if (S.client === 'phoenix' && on) box.append(el('span', '', ' · ' + t('bd.phx')));
-  // the numbers Orbek has reported, against the goal (tier)
-  const hours = (b.timeMs || 0) / 3600000, gp = Math.min(100, (b.games || 0) / Math.max(1, st.badgeGames) * 100), hp = Math.min(100, hours / Math.max(1, st.badgeHours) * 100);
+  // where the account is: Discord's own numbers (from its badge window, when the plugin could read them) plus what
+  // Orbek has added since (Discord adds it 24–48 h later, so the sum is an estimate)
+  const addH = (b.timeMs || 0) / 3600000, dT = b.discordTime >= 0 ? b.discordTime : -1, dG = b.discordGames >= 0 ? b.discordGames : -1;
+  const hours = (dT >= 0 ? dT : 0) + addH, games = (dG >= 0 ? dG : 0) + (b.games || 0);
+  const gp = Math.min(100, games / Math.max(1, st.badgeGames) * 100), hp = Math.min(100, hours / Math.max(1, st.badgeHours) * 100);
   const num = (id, big, goal, p) => { const n = $(id); n.textContent = ''; const bar = el('span', 'bar'), f = el('i'); f.style.width = p + '%'; bar.append(f); n.append(el('b', '', big), el('span', '', goal), bar); };
-  num('bdVarNum', (b.games || 0).toLocaleString(LOC), t('bd.varGoal', { n: st.badgeGames }), gp);
-  num('bdTimeNum', hours < 10 ? hours.toFixed(1) : Math.floor(hours).toLocaleString(LOC), t('bd.timeGoal', { n: st.badgeHours.toLocaleString(LOC) }), hp);
-  tierBar($('bdVarTiers'), VAR_TIERS, b.games || 0, st.badgeGames, 'badgeGames', t('bd.games'));
+  const fmtH = (h) => h < 10 ? h.toFixed(1) : Math.floor(h).toLocaleString(LOC);
+  num('bdVarNum', games.toLocaleString(LOC), t('bd.varGoal', { n: st.badgeGames }), gp);
+  num('bdTimeNum', fmtH(hours), t('bd.timeGoal', { n: st.badgeHours.toLocaleString(LOC) }), hp);
+  const src = (id, d, add, unit) => { const n = $(id); n.textContent = ''; n.append(d >= 0 ? t('bd.srcDiscord', { n: unit(d) }) : t('bd.srcNone'), ' · ', el('b', '', t('bd.srcOrbek', { n: add })), ' · ' + t('bd.srcLag')); };
+  src('bdVarSrc', dG, '+' + (b.games || 0), (v) => v.toLocaleString(LOC));
+  src('bdTimeSrc', dT, '+' + (addH < 10 ? addH.toFixed(2) : Math.floor(addH)) + ' h', (v) => fmtH(v) + ' h');
+  // is it going: one line on each card
+  const live = (id, cls, parts) => { const n = $(id); n.className = 'bdlive' + (cls ? ' ' + cls : ''); n.textContent = ''; n.append(...parts); };
+  const waitWhy = !on ? t('bd.stOff') : !S.connected ? t('bd.stNoDiscord') : !b.idle ? t('bd.stQuests') : b.state === 'error' ? t('bd.stErr', { e: b.err || '?' }) : null;
+  const varGoal = games >= st.badgeGames, timeGoal = hours >= st.badgeHours;
+  if (!st.badgeVariety) live('bdVarLive', '', [t('bd.liveOff')]);
+  else if (varGoal) live('bdVarLive', 'ok', ['✓ ' + t('bd.liveGoal')]);
+  else if (on && b.idle && b.state === 'variety') live('bdVarLive', 'run', [el('span', 'pulse'), t('bd.liveVar')]);
+  else live('bdVarLive', '', [waitWhy || t('bd.liveNext')]);
+  if (!st.badgeTime) live('bdTimeLive', '', [t('bd.liveOff')]);
+  else if (timeGoal) live('bdTimeLive', 'ok', ['✓ ' + t('bd.liveGoal')]);
+  else if (on && b.idle && b.state === 'time' && b.game) {
+    const mins = b.since ? Math.max(0, Math.round((Date.now() - b.since) / 60000)) : 0;
+    live('bdTimeLive', 'run', [el('span', 'pulse'), t('bd.liveTime') + ' ', el('b', '', b.game), ' · ' + t('bd.liveFor', { m: mins < 60 ? mins + ' min' : Math.floor(mins / 60) + ' h ' + (mins % 60) + ' min' })]);
+  } else live('bdTimeLive', '', [waitWhy || (st.badgeVariety && !varGoal ? t('bd.liveAfterVar') : t('bd.liveNext'))]);
+  tierBar($('bdVarTiers'), VAR_TIERS, games, st.badgeGames, 'badgeGames', t('bd.games'));
   tierBar($('bdTimeTiers'), TIME_TIERS, hours, st.badgeHours, 'badgeHours', t('bd.hours'));
   const dc = $('bdDiscord'); dc.hidden = !b.discord; if (b.discord) dc.textContent = t('bd.discordSays', { d: b.discord });
 }
