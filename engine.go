@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.5.6"
+var version = "0.5.7"
 
 const appName = "Orbek"
 
@@ -151,6 +151,22 @@ type Sync struct {
 	OrbTiles   map[string]string `json:"orbTiles,omitempty"`   // Orbs amount → the tile Discord shows with it
 	ClaimDebug json.RawMessage   `json:"claimDebug,omitempty"` // how Discord claims (learnt from a claim by hand) and the last try
 	OrbDebug   json.RawMessage   `json:"orbDebug,omitempty"`   // what the plugin saw around "Orbs" on Discord's page
+	Unseen     []Unseen          `json:"unseen"`                // quests Discord has that the plugin could not read
+}
+
+// Unseen: a quest on Discord's list (or on its Quests page) that the plugin could not read.
+type Unseen struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+// Problem: why a quest did not work the last time (Code: see the plugins' oops), shown on its card and at the
+// top of the Quests page with what to do; Until: when Orbek tries it again by itself (0: in 3 hours).
+type Problem struct {
+	Code  string `json:"code"`
+	Msg   string `json:"msg"`
+	At    int64  `json:"at"`
+	Until int64  `json:"until"`
 }
 
 type BUser struct {
@@ -169,10 +185,12 @@ type RunState struct {
 
 // Event: something the plugin did, for the journal.
 type Event struct {
-	K    string `json:"k"` // start | done | fail | stop | enrolled | enrollFail
-	ID   string `json:"id"`
-	Name string `json:"name"`
-	Msg  string `json:"msg"`
+	K     string `json:"k"` // start | done | fail | stop | enrolled | enrollFail
+	ID    string `json:"id"`
+	Name  string `json:"name"`
+	Msg   string `json:"msg"`
+	Code  string `json:"code"`  // fail: why (see Problem)
+	Until int64  `json:"until"` // fail: try again from then (ms), when Discord said
 }
 
 // Cmd: something the user asked for, waiting to be picked up by the plugin.
@@ -204,7 +222,9 @@ type Engine struct {
 	active    string
 	want      string    // the client that should become active ...
 	wantSince time.Time // ... since when (a switch waits a few seconds, so it does not flap)
-	fails      map[string]time.Time
+	fails      map[string]time.Time // quest → not handed out by the automat before this time
+	problems   map[string]Problem   // quest → why it did not work the last time
+	unseenLog  map[string]bool      // unreadable quests already written to the log
 	autoSent   map[string]time.Time // quests handed to the plugin by "do them by themselves"
 	upd        updState
 	setup      setupState
@@ -226,7 +246,7 @@ type Engine struct {
 }
 
 func newEngine(dir string) *Engine {
-	e := &Engine{dir: dir, log: newLogger(dir), fails: map[string]time.Time{}, autoSent: map[string]time.Time{}, quit: make(chan struct{})}
+	e := &Engine{dir: dir, log: newLogger(dir), fails: map[string]time.Time{}, problems: map[string]Problem{}, unseenLog: map[string]bool{}, autoSent: map[string]time.Time{}, quit: make(chan struct{})}
 	e.set = Settings{OpenOnStart: true, AutoUpdate: true}
 	readJSON(filepath.Join(dir, "settings.json"), &e.set)
 	if !e.set.RpcInit {
@@ -398,6 +418,16 @@ func (e *Engine) onSync(s Sync) map[string]any {
 		}
 	}
 	e.noteEventsLocked(s.Events)
+	for _, u := range s.Unseen {
+		if !e.unseenLog[u.ID] {
+			e.unseenLog[u.ID] = true
+			name := u.Name
+			if name == "" {
+				name = u.ID
+			}
+			e.log.Warn("L.unseen", name)
+		}
+	}
 	e.autoQueueLocked()
 	cmds := e.cmds
 	e.cmds = nil
@@ -427,14 +457,25 @@ func (e *Engine) noteEventsLocked(evs []Event) {
 	for _, ev := range evs {
 		switch ev.K {
 		case "start":
+			delete(e.problems, ev.ID)
 			e.log.Info("L.runStart", ev.Name)
 		case "done":
+			delete(e.problems, ev.ID)
 			e.log.OK("L.done", ev.Name)
 		case "fail":
-			e.fails[ev.ID] = time.Now()
-			e.log.Warn("L.runFail", ev.Name, ev.Msg)
+			hold := time.Now().Add(3 * time.Hour)
+			if ev.Until > 0 { // Discord said when: tried again then (a little after), not in 3 hours
+				hold = time.UnixMilli(ev.Until).Add(30 * time.Second)
+			}
+			e.fails[ev.ID] = hold
+			e.problems[ev.ID] = Problem{Code: ev.Code, Msg: ev.Msg, At: time.Now().UnixMilli(), Until: hold.UnixMilli()}
+			if ev.Code != "" && ev.Code != "other" { // the reason in words, and what to do, not only Discord's message
+				e.log.Warn("L.runFailWhy", ev.Name, tr("pb."+ev.Code), tr("pbFix."+ev.Code))
+			} else {
+				e.log.Warn("L.runFail", ev.Name, ev.Msg)
+			}
 		case "stop":
-			e.fails[ev.ID] = time.Now() // stopped by hand: "do them by themselves" must not restart it at once
+			e.fails[ev.ID] = time.Now().Add(3 * time.Hour) // stopped by hand: "do them by themselves" must not restart it at once
 			e.log.Info("L.runStopped", ev.Name)
 		case "enrolled":
 			e.log.OK("L.enrolled", ev.Name)
@@ -472,20 +513,20 @@ func maxRuns(setting int) int {
 // stopAllLocked: "Stop all" – what runs and waits now is not handed out again by the automat for a while
 // (before, the queued ones came back after 2 minutes).
 func (e *Engine) stopAllLocked() {
-	now := time.Now()
+	hold := time.Now().Add(3 * time.Hour)
 	for _, c := range e.clients {
 		for _, r := range c.s.Runs {
-			e.fails[r.ID] = now
+			e.fails[r.ID] = hold
 		}
 		for _, id := range c.s.Queue {
-			e.fails[id] = now
+			e.fails[id] = hold
 		}
 	}
 	for _, r := range e.last.Runs {
-		e.fails[r.ID] = now
+		e.fails[r.ID] = hold
 	}
 	for _, id := range e.last.Queue {
-		e.fails[id] = now
+		e.fails[id] = hold
 	}
 	e.last.Runs, e.last.Queue = nil, nil // the panel shows them stopped at once; the plugin confirms in a second
 	e.cmds = append(e.cmds, Cmd{Op: "stopAll"})
@@ -523,7 +564,7 @@ func (e *Engine) autoQueueLocked() {
 		if at, ok := e.autoSent[q.ID]; ok && time.Since(at) < 2*time.Minute {
 			continue
 		}
-		if at, ok := e.fails[q.ID]; ok && time.Since(at) < 3*time.Hour {
+		if until, ok := e.fails[q.ID]; ok && time.Now().Before(until) {
 			continue
 		}
 		if !e.set.autoWants(q) {

@@ -255,6 +255,18 @@ body.still .q, body.still .mt { animation: none; }
 .note.manual .mtx b { color: var(--text); font-size: 12.5px; }
 .note.manual .mtx .goal { color: var(--text); opacity: .85; }
 .note.manual .mtx .btn { margin-top: 4px; }
+/* why a quest did not work and what to do: on its card and gathered at the top of the Quests page */
+.note.pb { color: #ffd9d9; background: rgba(242,91,91,.08); border: 1px solid rgba(242,91,91,.35); border-radius: 10px; padding: 8px 10px; line-height: 1.45; }
+.note.pb svg { color: var(--bad); flex-shrink: 0; margin-top: 1px; }
+.note.pb .mtx { display: flex; flex-direction: column; gap: 3px; }
+.note.pb .mtx b { color: #fff; font-size: 12.5px; } .note.pb .mtx .fix { color: var(--text); } .note.pb .mtx small { color: var(--dim); }
+.probs { margin-bottom: 12px; padding: 10px 12px 10px 14px; border-radius: 14px; border: 1px solid rgba(242,91,91,.4); background: linear-gradient(135deg, rgba(242,91,91,.12), rgba(240,178,50,.05)); display: flex; flex-direction: column; gap: 8px; }
+.probs h4 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #ffe1e1; } .probs h4 svg { color: var(--bad); }
+.probs .pr-row { display: flex; align-items: flex-start; gap: 10px; padding: 7px 9px; border-radius: 10px; background: rgba(0,0,0,.18); cursor: pointer; font-size: 12.5px; } .probs .pr-row:hover { background: rgba(255,255,255,.06); }
+.probs .pr-row b { color: #fff; } .probs .pr-row span { color: var(--sub); } .probs .pr-row .fix { color: var(--text); display: block; margin-top: 2px; }
+.probs .pr-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.hidnote { display: flex; align-items: center; gap: 10px; margin: -2px 0 12px; font-size: 12.5px; color: var(--sub); } .hidnote svg { color: var(--warn); }
+.q.flash { outline: 2px solid var(--bad); outline-offset: 3px; }
 .note.manual .mtx .btn svg { color: inherit; margin: 0; }
 .empty { text-align: center; color: var(--sub); padding: 56px 20px; background: var(--card); border: 1px dashed var(--line2); border-radius: 16px; }
 .empty.big { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 48px 20px; border-style: solid; background: radial-gradient(ellipse at 50% 0%, rgba(120,90,255,.14), transparent 60%), var(--card); }
@@ -557,6 +569,8 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
       <button class="btn pri sm" id="runShown"></button>
       <button class="btn bad sm" id="stopAll"><i data-ic="stop"></i><span data-i="q.stopAll"></span></button>
     </div>
+    <div class="probs" id="probs" hidden></div>
+    <div class="hidnote" id="hidNote" hidden></div>
     <div id="list"></div>
   </section>
 
@@ -905,6 +919,65 @@ function manualNote(q) {
   n.append(icon('alert'), tx);
   return n;
 }
+// the last failure of a quest, while it still matters (open, not done, not running now)
+const hasProblem = (q) => !!(q.problem && open(q) && !q.completedAt && !runOf(q) && !S.queue.includes(q.id));
+const pbWhy = (p) => DICT['pb.' + p.code] ? t('pb.' + p.code) : t('pb.other');
+const pbFix = (p) => DICT['pbFix.' + p.code] ? t('pbFix.' + p.code) : t('pbFix.other');
+const hm = (ms) => new Date(ms).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' });
+function problemNote(q) {
+  const p = q.problem, n = el('div', 'note pb'), tx = el('div', 'mtx');
+  tx.append(el('b', '', t('pb.title') + ' ' + pbWhy(p)), el('span', 'fix', t('pb.what') + ' ' + pbFix(p)));
+  const more = [];
+  if (p.msg) more.push(t('pb.discord', { m: p.msg }));
+  if (p.until > Date.now() && S.settings.autoMode && S.settings.autoAll) more.push(t('pb.retryAt', { t: hm(p.until) }));
+  if (more.length) tx.append(el('small', '', more.join(' · ')));
+  n.append(icon('alert'), tx);
+  return n;
+}
+// the top of the Quests page: every quest that did not work (why, what to do), quests Orbek could not read,
+// and how many the filters hide – so nothing has to be looked for in the Log
+function renderProblems(list) {
+  const box = $('probs'), pbs = S.quests.filter(hasProblem), un = S.unseen || [];
+  box.hidden = !S.connected || !(pbs.length || un.length);
+  if (!box.hidden) {
+    const sig = JSON.stringify([pbs.map((q) => [q.id, q.problem.at]), un, LANG]);
+    if (box.dataset.sig !== sig) {
+      box.dataset.sig = sig; box.textContent = '';
+      if (pbs.length) {
+        const h = el('h4'); h.append(icon('alert'), t('pb.box', { n: pbs.length })); box.append(h);
+        for (const q of pbs) {
+          const row = el('div', 'pr-row'), tx = el('div');
+          tx.append(el('b', '', q.name), el('span', '', ' – ' + pbWhy(q.problem)), el('span', 'fix', t('pb.what') + ' ' + pbFix(q.problem)));
+          row.append(tx);
+          row.onclick = () => { // to its card (shown if a filter hid it)
+            let c = document.querySelector(`#list [data-id="${q.id}"]`);
+            if (!c) { ui.tab = 'all'; ui.cos = false; ui.q = ''; $('search').value = ''; render(true); c = document.querySelector(`#list [data-id="${q.id}"]`); }
+            if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 1600); }
+          };
+          box.append(row);
+        }
+        const again = pbs.filter((q) => q.auto && S.settings.autoMode);
+        if (again.length) { const a = el('div', 'pr-acts'), b = el('button', 'btn sm'); b.append(icon('play'), t('pb.retryAll', { n: again.length })); b.onclick = () => op({ op: 'run', ids: again.map((q) => q.id) }); a.append(b); box.append(a); }
+      }
+      if (un.length) {
+        const h = el('h4'); h.append(icon('alert'), t('un.title', { n: un.length })); box.append(h);
+        const row = el('div', 'pr-row'), tx = el('div');
+        tx.append(el('b', '', un.map((u) => u.name || u.id).join(', ')), el('span', 'fix', t('un.text')));
+        row.append(tx); row.style.cursor = 'default'; box.append(row);
+        const a = el('div', 'pr-acts'), b = el('button', 'btn sm'); b.append(icon('refresh'), t('un.refresh')); b.onclick = () => op({ op: 'refresh' }); a.append(b); box.append(a);
+      }
+    }
+  }
+  // quests the filters or the search hide: said, with a way to see all
+  const nb = $('hidNote'), all = S.quests.filter((q) => !q.claimedAt && !(q.expiresAt && q.expiresAt <= now()));
+  const hid = MINI ? 0 : all.filter((q) => !list.includes(q)).length;
+  nb.hidden = !hid;
+  if (hid) {
+    nb.textContent = ''; const b = el('button', 'btn sm', t('hid.all'));
+    b.onclick = () => { ui.tab = 'all'; ui.cos = false; ui.q = ''; $('search').value = ''; keep(); render(true); };
+    nb.append(icon('eyeoff'), el('span', '', t('hid.text', { n: hid })), b);
+  }
+}
 function card(q, i) {
   const [stc, stl] = status(q), r = runOf(q);
   const c = el('div', 'q' + (r ? ' live' : '') + (q.claimedAt || (q.expiresAt && q.expiresAt <= now()) ? ' dim' : ''));
@@ -928,6 +1001,7 @@ function card(q, i) {
     if (r && r.note) { const n = el('div', 'note'); n.append(icon('alert'), t(r.note)); b.append(n); }
   }
   if (!q.auto && open(q) && !q.completedAt) b.append(manualNote(q)); // Orbek cannot do this one: it has to be done by hand
+  if (hasProblem(q)) b.append(problemNote(q)); // it did not work the last time: why, and what to do
   for (const rw of q.rewards || []) b.append(rewardEl(rw));
   const acts = actions(q); if (acts.childNodes.length) b.append(acts);
   c.append(hero, b);
@@ -1101,9 +1175,10 @@ function render(force) {
   $('runShown').textContent = ''; $('runShown').append(icon('play'), t('q.runShown', { n: runnable.length })); $('runShown').disabled = !runnable.length;
   $('runShown').onclick = () => op({ op: 'run', ids: runnable.map((q) => q.id) });
   $('stopAll').hidden = !(runs.length || S.queue.length);
+  renderProblems(list);
   const live = runs.length > 0;
   // progress of running quests is updated in place (updateLive); only real changes redraw the list
-  const sig = JSON.stringify([list.map((q) => [q.id, runOf(q) ? 0 : Math.floor(q.progress / 30), q.enrolledAt, q.completedAt, q.claimedAt, (q.rewards || []).map((r) => r.deco || '')]), runs.map((r) => r.id + r.note), S.queue, S.connected, S.settings.autoMode, S.desktop, ui, LANG, img]);
+  const sig = JSON.stringify([list.map((q) => [q.id, runOf(q) ? 0 : Math.floor(q.progress / 30), q.enrolledAt, q.completedAt, q.claimedAt, (q.rewards || []).map((r) => r.deco || ''), q.problem ? q.problem.at : 0]), runs.map((r) => r.id + r.note), S.queue, S.connected, S.settings.autoMode, S.desktop, ui, LANG, img]);
   if (!force && sig === lastSig) { if (live) updateLive(); return; }
   const animate = force || !lastSig;
   lastSig = sig;

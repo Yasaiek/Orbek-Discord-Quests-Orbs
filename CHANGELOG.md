@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.7 (plugin 0.5.4)
+- A quest that did not work says why, and what to do, where you look: on its card and in a box at the top of the Quests page ("Didn't work – why, and what to do"), with "Try again" and a click that takes you to its card. The Log says it in words too. The reasons: Discord slowed or blocked the requests, accepting quests locked for a while, the enrollment refused, the game's time not counted, a game Discord does not know, desktop app only, no conversation for an activity, a kind of quest Orbek cannot do, a stream in Phoenix.
+- When Discord says when to try again (a rate limit or a lock on accepting quests), Orbek waits until then and tries by itself, instead of hammering or giving up for 3 hours; accepting is not asked for again until the lock is over.
+- A game Discord does not count time for no longer runs forever: after about 7.5 minutes without a heartbeat (8 minutes without progress in Phoenix) it stops with that reason.
+- Quests Discord has that Orbek cannot read are no longer left out silently: the Quests page lists them, with "Refresh the list", and the Log names them. Quests hidden by the filters or the search are counted under the filters, with "Show all".
+- Discord Phoenix, as other Sunbird quest plugins do it: game heartbeats every ~20 s; a claim sends the reward's platform and the quest's traffic metadata like Discord's own Claim; Discord's own reads of the quest list are taken in at once; an "Orbek" button in the chat header opens Orbek's panel, and while quests run a panel above your account shows the progress with Orbek and Stop buttons.
+
 ## 0.5.6 (plugin 0.5.3)
 - Two Discords at once (the regular one with Vencord and Phoenix): Orbek no longer jumps between them every second. It works with one: the regular Discord while its window is active, otherwise Phoenix. The other one only has its log lines written, and nothing it still does is started twice. The Log says when Orbek switches.
 - The panel takes on the Discord it works with by itself: its icon (Vencord or Sunbird) sits on Orbek's logo, its name stands up by "Orbek" (Vencord / Phoenix (Sunbird)), and each has its own theme, chosen in Settings → Themes ("Theme for: Vencord / Phoenix"; Phoenix starts with a new fire theme). A note says when the other Discord runs too. Vencord plugin updates are not offered while Orbek works with Phoenix.

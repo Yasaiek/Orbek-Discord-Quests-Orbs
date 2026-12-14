@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.5.3";
+const PLUGIN_VERSION = "0.5.4";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -149,10 +149,26 @@ const questsStore = () => {
     try { return findStore("QuestsStore") as any; } catch { return null; }
 };
 
+// Quests Discord has (on its list or in its own memory, the one its Quests page shows) that Orbek cannot read:
+// sent to Orbek as "unseen", so the panel says so instead of the quest silently missing.
+const unreadable = new Map<string, string>(); // quest id → its name, as far as it can be read
+function readAll(list: any[]): Quest[] {
+    const out: Quest[] = [];
+    for (const raw of list) {
+        let q: Quest | null = null;
+        try { q = normalize(raw); } catch (e) { console.warn(TAG, "quest not readable", raw?.id, e); }
+        if (q) { out.push(q); unreadable.delete(q.id); continue; }
+        const id = String(raw?.id ?? "");
+        if (id && !unreadable.has(id)) console.warn(TAG, "quest not readable", id, Object.keys(raw?.config ?? raw ?? {}));
+        if (id) unreadable.set(id, String(raw?.config?.messages?.questName ?? raw?.config?.messages?.quest_name ?? raw?.config?.messages?.gameTitle ?? raw?.config?.messages?.game_title ?? ""));
+    }
+    return out;
+}
+
 function fromStore(): Quest[] {
     const m = questsStore()?.quests;
     const list: any[] = m instanceof Map ? [...m.values()] : m ? Object.values(m) : [];
-    return list.map(normalize).filter(Boolean) as Quest[];
+    return readAll(list);
 }
 
 const known = new Map<string, Quest>();
@@ -225,10 +241,7 @@ async function load() {
         const list = res?.body?.quests ?? (Array.isArray(res?.body) ? res.body : null);
         if (list) {
             known.clear();
-            for (const raw of list) {
-                const q = normalize(raw);
-                if (q) known.set(q.id, q);
-            }
+            for (const q of readAll(list)) known.set(q.id, q);
             loaded = true;
             loadErr = "";
         }
@@ -259,7 +272,12 @@ const runs = new Map<string, Run>();
 const queue: string[] = [];
 let autoAllowed = false, maxParallel = 1; // 0 = bez limitu
 const events: any[] = [];
-const say = (k: string, q?: Quest, msg = "") => events.push({ k, id: q?.id ?? "", name: q?.name ?? "", msg });
+const say = (k: string, q?: Quest, msg = "", code = "", until = 0) => events.push({ k, id: q?.id ?? "", name: q?.name ?? "", msg, code, until });
+// An error with a reason Orbek explains in the panel (why it did not work and what to do): rate | rateLong |
+// enrollLock | enroll | noBeat | noGame | needApp | noChannel | unsupported | other. "until": when to try again.
+const oops = (code: string, msg: string, until = 0) => Object.assign(new Error(msg), { code, until });
+const codeOf = (e: any) => e?.code ?? (e?.status === 429 ? "rate" : "other");
+let enrollBlockedUntil = 0; // Discord said "no more accepting for a while": not asked again before this
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const isDesktop = () => typeof (window as any).DiscordNative !== "undefined";
@@ -272,8 +290,10 @@ async function api<T>(send: () => Promise<T>, stopped: () => boolean = () => fal
         try {
             return await send();
         } catch (e: any) {
-            if (e?.status !== 429 || i >= 6 || stopped()) throw e;
+            if (e?.status !== 429 || stopped()) throw e;
             const s = Number(e?.body?.retry_after ?? 0);
+            // a long lock (minutes or more) is not waited out here: the quest says so and Orbek tries it later
+            if (s > 120 || i >= 6) throw oops(s > 120 ? "rateLong" : "rate", errText(e), Date.now() + Math.max(s, 60) * 1000);
             const until = Date.now() + Math.min(60, s > 0 ? s : 2 ** (i + 1)) * 1000 + 500 + Math.random() * 1500;
             while (Date.now() < until && !stopped()) await sleep(Math.min(500, until - Date.now())); // "Stop" ends the wait
             if (stopped()) throw e;
@@ -283,7 +303,14 @@ async function api<T>(send: () => Promise<T>, stopped: () => boolean = () => fal
 
 async function enroll(q: Quest): Promise<Quest> {
     if (q.enrolledAt) return q;
-    const res = await api(() => RestAPI.post({ url: `/quests/${q.id}/enroll`, body: { location: 11, is_targeted: false, metadata_raw: null } }));
+    if (Date.now() < enrollBlockedUntil) throw oops("enrollLock", "Discord: accepting quests is locked for a while", enrollBlockedUntil);
+    let res: any;
+    try {
+        res = await api(() => RestAPI.post({ url: `/quests/${q.id}/enroll`, body: { location: 11, is_targeted: false, metadata_raw: null } }));
+    } catch (e: any) {
+        if (e?.code === "rateLong" || e?.code === "rate") { enrollBlockedUntil = e.until || Date.now() + 600_000; throw oops("enrollLock", errText(e), enrollBlockedUntil); }
+        throw e?.code ? e : oops("enroll", errText(e));
+    }
     const us = camel(res?.body ?? {});
     const out = { ...q, enrolledAt: time(us.enrolledAt) || Date.now() };
     known.set(q.id, out);
@@ -992,11 +1019,11 @@ function setFake(questId: string, fake: any | null) {
 }
 
 async function runDesktop(q: Quest, run: Run, stopped: () => boolean, stream: boolean) {
-    if (!isDesktop()) throw new Error("tylko w aplikacji Discord na komputerze");
+    if (!isDesktop()) throw oops("needApp", "tylko w aplikacji Discord na komputerze");
     const streaming = findStore("ApplicationStreamingStore") as any;
     const res = await api(() => RestAPI.get({ url: `/applications/public?application_ids=${q.appId}` }), stopped);
     const app = res?.body?.[0];
-    if (!app) throw new Error("Discord nie zna tej gry");
+    if (!app) throw oops("noGame", "Discord nie zna tej gry");
     const exe = (app.executables?.find((x: any) => x.os === "win32")?.name ?? `${app.name}.exe`).replace(">", "");
     const name = String(app.name).replace(/[\\/:*?"<>|]/g, "");
     // an odd number: Windows process ids are multiples of 4, so this can never be a real program (a game you play)
@@ -1012,11 +1039,11 @@ async function runDesktop(q: Quest, run: Run, stopped: () => boolean, stream: bo
     } else {
         setFake(q.id, fake);
     }
-    let done = false, beatAt = Date.now();
+    let done = false, beatAt = Date.now(), nudges = 0;
     const onBeat = (data: any) => {
         const qid = data?.questId ?? data?.userStatus?.questId ?? data?.user_status?.quest_id;
         if (qid && qid !== q.id) return;
-        beatAt = Date.now();
+        beatAt = Date.now(); nudges = 0;
         const us = camel(data?.userStatus ?? data?.user_status ?? {});
         const p = q.configVersion === 1 ? Number(us.streamProgressSeconds ?? 0) : Number(us.progress?.[q.task]?.value ?? 0);
         if (p) setProgress(run, q.id, p);
@@ -1029,6 +1056,9 @@ async function runDesktop(q: Quest, run: Run, stopped: () => boolean, stream: bo
             // Discord counts game time with heartbeats about every minute; none for 75 s means it does not
             // count this quest yet: reload its quest list and show the game to it again
             if (Date.now() - beatAt > 75_000) {
+                // still nothing after six nudges (about 7.5 minutes): Discord does not count this game, say so
+                // instead of running forever
+                if (++nudges > 6) throw oops("noBeat", "Discord nie wysłał żadnego heartbeatu dla tej gry od 7 min");
                 beatAt = Date.now();
                 discordReload();
                 if (!stream) { setFake(q.id, null); await sleep(500); setFake(q.id, { ...fake, start: Date.now() }); }
@@ -1050,7 +1080,7 @@ async function runActivity(q: Quest, run: Run, stopped: () => boolean) {
     const dm = ChannelStore.getSortedPrivateChannels()[0]?.id;
     const vc = (Object.values(GuildChannelStore.getAllGuilds()) as any[]).find(g => g?.VOCAL?.length)?.VOCAL[0]?.channel?.id;
     const channelId = dm ?? vc;
-    if (!channelId) throw new Error("potrzebny jest jakikolwiek kanał (DM albo głosowy)");
+    if (!channelId) throw oops("noChannel", "potrzebny jest jakikolwiek kanał (DM albo głosowy)");
     const key = `call:${channelId}:1`;
     while (!stopped()) {
         const res = await api(() => RestAPI.post({ url: `/quests/${q.id}/heartbeat`, body: { stream_key: key, terminal: false } }), stopped);
@@ -1088,7 +1118,7 @@ async function runOne(q0: Quest) {
         else if (q.task === "PLAY_ON_DESKTOP") await runDesktop(q, run, () => stop, false);
         else if (q.task === "STREAM_ON_DESKTOP") await runDesktop(q, run, () => stop, true);
         else if (q.task === "PLAY_ACTIVITY") await runActivity(q, run, () => stop);
-        else throw new Error("tego rodzaju zadania plugin nie umie wykonać");
+        else throw oops("unsupported", "tego rodzaju zadania plugin nie umie wykonać");
         if (stop) {
             if (!run.ended) say("stop", q);
         } else {
@@ -1101,7 +1131,7 @@ async function runOne(q0: Quest) {
         }
     } catch (e: any) {
         if (!stop) console.error(TAG, q0.name, e);
-        if (!run.ended) say(stop ? "stop" : "fail", q0, errText(e));
+        if (!run.ended) say(stop ? "stop" : "fail", q0, errText(e), stop ? "" : codeOf(e), e?.until ?? 0);
     } finally {
         if (runs.get(q0.id) === run) runs.delete(q0.id);
         if (run.ended) ending.delete(q0.id);
@@ -1201,6 +1231,7 @@ async function tick() {
             loaded, err: loadErr, orbs,
             runs: [...runs.values()].map(r => ({ id: r.id, progress: r.progress, progressAt: r.progressAt, note: r.note, since: r.since })),
             queue: [...queue],
+            unseen: [...unreadable].filter(([id]) => !known.has(id)).map(([id, name]) => ({ id, name })),
             events: events.splice(0),
             desktop: isDesktop(),
             orbTile, orbGlyph, orbTiles,

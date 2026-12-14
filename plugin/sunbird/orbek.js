@@ -1,5 +1,5 @@
 // @description Orbek for Discord Phoenix: links Discord's Quests and Orbs with the Orbek app on this computer
-// @version 0.5.3
+// @version 0.5.4
 // @author Sówka (Yasaiek)
 // @permissions discord http
 
@@ -24,7 +24,7 @@
 (function () {
   "use strict";
 
-  const PLUGIN_VERSION = "0.5.3"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
+  const PLUGIN_VERSION = "0.5.4"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
   const CDN = "https://cdn.discordapp.com/";
   const VIDEO = ["WATCH_VIDEO", "WATCH_VIDEO_ON_MOBILE"];
   const TASK_ORDER = ["WATCH_VIDEO", "PLAY_ON_DESKTOP", "STREAM_ON_DESKTOP", "PLAY_ACTIVITY", "WATCH_VIDEO_ON_MOBILE"];
@@ -37,16 +37,26 @@
   const sleep = (ms) => phoenix.sleep(Math.max(0, Math.min(ms, 3_600_000)));
 
   // ---- Discord's API through Phoenix ----
-  async function api(method, path, body) {
-    const res = method === "GET" ? await phoenix.discord.get(path) : await phoenix.discord.post(path, body || {});
-    let json = null;
-    try { json = res.json(); } catch (_) {}
-    if (!res.ok) {
+  // An error with a reason Orbek explains in the panel (why, and what to do): rate | rateLong | enrollLock |
+  // enroll | noBeat | noGame | noChannel | unsupported | stream | other. "until": when to try again.
+  const oops = (code, msg, until) => Object.assign(new Error(msg), { code, until: until || 0 });
+  const codeOf = (e) => (e && e.code) || (e && e.status === 429 ? "rate" : "other");
+
+  // Discord's "rate limited" (429): a short wait is waited out (and ended by Stop), a long lock is not
+  async function api(method, path, body, stopped) {
+    for (let i = 0; ; i++) {
+      const res = method === "GET" ? await phoenix.discord.get(path) : await phoenix.discord.post(path, body || {});
+      let json = null;
+      try { json = res.json(); } catch (_) {}
+      if (res.ok) return json;
       const e = new Error((json && json.message) || `HTTP ${res.status}`);
       e.status = res.status; e.body = json;
-      throw e;
+      if (res.status !== 429 || (stopped && stopped())) throw e;
+      const wait = Number(json && json.retry_after) || 5;
+      if (wait > 120 || i >= 5) throw oops(wait > 120 ? "rateLong" : "rate", e.message, Date.now() + Math.max(wait, 60) * 1000);
+      const until = Date.now() + wait * 1000 + 500 + Math.random() * 1500;
+      while (Date.now() < until && !(stopped && stopped())) await sleep(Math.min(500, until - Date.now()));
     }
-    return json;
   }
 
   // ---- quests, in the same plain shape the Vencord plugin sends ----
@@ -74,9 +84,35 @@
     if (/^https?:/.test(a)) return a;
     return a.startsWith("quests/") ? CDN + a : `${CDN}quests/${questId}/${a}`;
   }
+  // what a claim sends besides the id, as Discord's own Claim does: the reward's platform and the quest's
+  // traffic metadata (sent back as Discord gave them)
+  const claimExtra = new Map();
+  // quests on Discord's list Orbek cannot read: told to Orbek ("unseen"), not silently left out
+  const unreadable = new Map();
+  function readAll(list) {
+    const out = [];
+    for (const raw of list || []) {
+      let q = null;
+      try { q = normalize(raw); } catch (e) { warn("quest not readable", raw && raw.id, errText(e)); }
+      if (q) { out.push(q); unreadable.delete(q.id); continue; }
+      const id = String((raw && raw.id) || "");
+      if (!id) continue;
+      if (!unreadable.has(id)) warn("quest not readable", id, Object.keys((raw && raw.config) || raw || {}).join(","));
+      const m = (raw && raw.config && raw.config.messages) || {};
+      unreadable.set(id, String(m.quest_name || m.questName || m.game_title || m.gameTitle || ""));
+    }
+    return out;
+  }
+
   function normalize(raw) {
     const q = camel(raw);
     if (!q || !q.id || !q.config) return null;
+    const rc = q.config.rewardsConfig || {};
+    claimExtra.set(q.id, {
+      platform: Array.isArray(rc.platforms) && rc.platforms.length ? rc.platforms[0] : 0,
+      traffic_metadata_raw: raw.traffic_metadata_raw == null ? null : raw.traffic_metadata_raw,
+      traffic_metadata_sealed: raw.traffic_metadata_sealed == null ? null : raw.traffic_metadata_sealed,
+    });
     const c = q.config;
     const tasks = (c.taskConfigV2 && c.taskConfigV2.tasks) || (c.taskConfig && c.taskConfig.tasks) || {};
     const task = TASK_ORDER.find((t) => tasks[t]) || Object.keys(tasks)[0] || "";
@@ -138,7 +174,7 @@
       const list = (body && body.quests) || (Array.isArray(body) ? body : null);
       if (list) {
         known.clear();
-        for (const raw of list) { const q = normalize(raw); if (q) known.set(q.id, q); }
+        for (const q of readAll(list)) known.set(q.id, q);
         loaded = true; loadErr = "";
       }
     } catch (e) {
@@ -160,7 +196,8 @@
   const queue = [];
   let autoAllowed = false, maxParallel = 1;
   const events = [];
-  const say = (k, q, msg) => events.push({ k, id: (q && q.id) || "", name: (q && q.name) || "", msg: msg || "" });
+  const say = (k, q, msg, code, until) => events.push({ k, id: (q && q.id) || "", name: (q && q.name) || "", msg: msg || "", code: code || "", until: until || 0 });
+  let enrollBlockedUntil = 0; // Discord said "no more accepting for a while": not asked again before this
 
   function setProgress(run, id, p) {
     if (p !== run.progress) run.progressAt = Date.now();
@@ -171,7 +208,15 @@
 
   async function enroll(q) {
     if (q.enrolledAt) return q;
-    const us = camel(await api("POST", `/quests/${q.id}/enroll`, { location: 11, is_targeted: false, metadata_raw: null }) || {});
+    if (Date.now() < enrollBlockedUntil) throw oops("enrollLock", "Discord: accepting quests is locked for a while", enrollBlockedUntil);
+    let res;
+    try {
+      res = await api("POST", `/quests/${q.id}/enroll`, { location: 11, is_targeted: false, metadata_raw: null });
+    } catch (e) {
+      if (e.code === "rate" || e.code === "rateLong") { enrollBlockedUntil = e.until || Date.now() + 600_000; throw oops("enrollLock", e.message, enrollBlockedUntil); }
+      throw e.code ? e : oops("enroll", errText(e));
+    }
+    const us = camel(res || {});
     const out = Object.assign({}, q, { enrolledAt: time(us.enrolledAt) || Date.now() });
     known.set(q.id, out);
     return out;
@@ -185,7 +230,7 @@
       const allowed = Math.floor((Date.now() - q.enrolledAt) / 1000) + ahead;
       const next = done + speed;
       if (allowed - done >= speed) {
-        const res = await api("POST", `/quests/${q.id}/video-progress`, { timestamp: Math.min(q.target, next + Math.random()) });
+        const res = await api("POST", `/quests/${q.id}/video-progress`, { timestamp: Math.min(q.target, next + Math.random()) }, stopped);
         completed = !!(res && res.completed_at);
         done = Math.min(q.target, next);
         setProgress(run, q.id, done);
@@ -201,20 +246,25 @@
     return Number((us.progress && us.progress[q.task] && us.progress[q.task].value) || 0);
   };
 
-  // a game: the heartbeat Discord's desktop app sends for a running game, about once a minute
+  // a game: the heartbeat Discord's desktop app sends for a running game, every ~20 s (Discord adds up the time
+  // between them). No progress for 8 minutes: Discord does not count it, said so instead of running forever.
   async function runDesktop(q, run, stopped) {
-    if (!q.appId) throw new Error("no game id in this quest");
+    if (!q.appId) throw oops("noGame", "no game id in this quest");
     run.note = "run.phoenixGame";
+    let best = q.progress, movedAt = Date.now();
     for (;;) {
       if (stopped()) return;
-      const res = await api("POST", `/quests/${q.id}/heartbeat`, { application_id: q.appId, terminal: false });
+      const res = await api("POST", `/quests/${q.id}/heartbeat`, { application_id: q.appId, terminal: false }, stopped);
       const p = progressOf(q, res);
       if (p) setProgress(run, q.id, p);
+      if (p > best) { best = p; movedAt = Date.now(); }
       if (p >= q.target || (res && res.completed_at)) {
         try { await api("POST", `/quests/${q.id}/heartbeat`, { application_id: q.appId, terminal: true }); } catch (_) {}
         return;
       }
-      for (let i = 0; i < 60 && !stopped(); i++) await sleep(1000);
+      if (Date.now() - movedAt > 8 * 60_000) throw oops("noBeat", "Discord counted no time for this game in 8 min");
+      const wait = 18 + Math.floor(Math.random() * 6);
+      for (let i = 0; i < wait && !stopped(); i++) await sleep(1000);
     }
   }
 
@@ -226,10 +276,10 @@
       const dm = (list || []).find((c) => c.type === 1) || (list || [])[0];
       dmId = dm ? dm.id : "";
     }
-    if (!dmId) throw new Error("a DM is needed (any)");
+    if (!dmId) throw oops("noChannel", "a DM is needed (any)");
     const key = `call:${dmId}:1`;
     while (!stopped()) {
-      const res = await api("POST", `/quests/${q.id}/heartbeat`, { stream_key: key, terminal: false });
+      const res = await api("POST", `/quests/${q.id}/heartbeat`, { stream_key: key, terminal: false }, stopped);
       const p = Number((res && res.progress && res.progress.PLAY_ACTIVITY && res.progress.PLAY_ACTIVITY.value) || 0);
       setProgress(run, q.id, p);
       if (p >= q.target) { await api("POST", `/quests/${q.id}/heartbeat`, { stream_key: key, terminal: true }); return; }
@@ -255,7 +305,7 @@
     say("start", q0);
     try {
       // what Phoenix cannot do is not accepted on the account either
-      if (!CAN.includes(q0.task)) throw new Error(q0.task === "STREAM_ON_DESKTOP" ? "Discord Phoenix: streams are not supported yet – use the regular Discord for this one" : "this kind of task is not supported");
+      if (!CAN.includes(q0.task)) throw q0.task === "STREAM_ON_DESKTOP" ? oops("stream", "Discord Phoenix: streams are not supported yet") : oops("unsupported", "this kind of task is not supported");
       const q = await enroll(q0);
       if (!q0.enrolledAt) await sleep(3000);
       if (VIDEO.includes(q.task)) await runVideo(q, run, () => stop);
@@ -269,7 +319,7 @@
       }
     } catch (e) {
       if (!stop) warn(q0.name, errText(e));
-      if (!run.ended) say(stop ? "stop" : "fail", q0, errText(e));
+      if (!run.ended) say(stop ? "stop" : "fail", q0, errText(e), stop ? "" : codeOf(e), e && e.until);
     } finally {
       if (runs.get(q0.id) === run) runs.delete(q0.id);
       if (run.ended) ending.delete(q0.id);
@@ -318,7 +368,7 @@
         const q = list[i];
         if (i) await sleep(5000 + Math.random() * 3000);
         try {
-          await api("POST", `/quests/${q.id}/claim-reward`, CLAIM_BODY);
+          await api("POST", `/quests/${q.id}/claim-reward`, Object.assign({}, CLAIM_BODY, claimExtra.get(q.id) || {}));
           known.set(q.id, Object.assign({}, known.get(q.id) || q, { claimedAt: Date.now() }));
           say("claimed", q);
           got++;
@@ -405,6 +455,7 @@
       user, quests: [...known.values()], loaded, err: loadErr, orbs,
       runs: [...runs.values()].map((r) => ({ id: r.id, progress: r.progress, progressAt: r.progressAt, note: r.note, since: r.since })),
       queue: [...queue], events: events.splice(0), desktop: true,
+      unseen: [...unreadable].filter(([id]) => !known.has(id)).map(([id, name]) => ({ id, name })),
     });
     const raw = await sync(body);
     if (raw) {
@@ -427,10 +478,57 @@
     await sleep(3000); // Phoenix's API answers once the app made a request of its own
     while (alive) {
       try { await tick(); } catch (e) { warn(errText(e)); }
+      try { paintPanel(); } catch (_) {} // QuickJS has no setInterval: the panel follows this loop
       await sleep(Date.now() - lastOk > 15_000 ? 8000 : runs.size ? 1000 : 2000);
     }
   })();
 
-  phoenix.onUnload(() => { alive = false; stopAll(); });
+  // Discord's own reads of the quest list (its Quests page): taken in as they come, no extra request
+  try {
+    phoenix.discord.onResponse({ method: "GET", pathPrefix: "/quests/@me" }, (res) => {
+      try {
+        if (res.status < 200 || res.status >= 300) return;
+        const data = res.json();
+        const list = (data && data.quests) || (Array.isArray(data) ? data : null);
+        if (!list) return;
+        for (const q of readAll(list)) { const old = known.get(q.id); if (!old || !runs.has(q.id)) known.set(q.id, q); }
+        loaded = true;
+      } catch (e) { warn("quest list (Discord's):", errText(e)); }
+    });
+  } catch (e) { warn("no response hook on this build:", errText(e)); }
+
+  // ---- in Phoenix itself: a button to open Orbek, and while quests run a panel above your account ----
+  async function openOrbek() {
+    const b = bridge();
+    if (!b.key) { try { phoenix.ui.toast("Orbek is not running"); } catch (_) {} return; }
+    try { await phoenix.fetch(`http://127.0.0.1:${b.port}/api/show`, { method: "POST", headers: { "X-Orbek-Key": b.key } }); }
+    catch (_) { try { phoenix.ui.toast("Orbek is not running"); } catch (__) {} }
+  }
+  let headerBtn = null, panel = null, panelSig = "";
+  try { headerBtn = phoenix.ui.addHeaderButton({ icon: "res://ic_mana_quests_missions", label: "Orbek", onPress: () => { openOrbek(); } }); }
+  catch (e) { warn("no header button on this build:", errText(e)); }
+  const clock = (s) => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+  function paintPanel() {
+    if (!phoenix.ui.addUserPanel) return;
+    const list = [...runs.values()];
+    const r = list[0], q = r && known.get(r.id);
+    const sig = r ? [r.id, Math.floor(r.progress), list.length, queue.length].join("|") : "";
+    if (sig === panelSig) return;
+    panelSig = sig;
+    try {
+      if (!r || !q) { if (panel) panel.update(null); return; }
+      const timed = q.task !== "ACHIEVEMENT_IN_ACTIVITY", more = list.length - 1 + queue.length;
+      const orbsN = q.rewards.reduce((a, x) => a + (x.orbs || 0), 0);
+      const p = {
+        title: q.name,
+        subtitle: [orbsN ? `${orbsN} Orbs` : (q.rewards[0] && q.rewards[0].name) || "", more ? `+${more} more` : ""].filter(Boolean).join("  ·  "),
+        progress: { value: q.target ? Math.min(1, r.progress / q.target) : 0, start: timed ? clock(r.progress) : String(r.progress), end: timed ? clock(q.target) : String(q.target) },
+        buttons: [{ label: "Orbek", onPress: () => { openOrbek(); } }, { label: "Stop", onPress: () => { stopAll(); paintPanel(); } }],
+      };
+      if (panel) panel.update(p); else panel = phoenix.ui.addUserPanel(p);
+    } catch (e) { warn("no panel on this build:", errText(e)); panel = null; }
+  }
+
+  phoenix.onUnload(() => { alive = false; stopAll(); try { panel && panel(); } catch (_) {} try { headerBtn && headerBtn(); } catch (_) {} });
   log("Orbek " + PLUGIN_VERSION + " for Phoenix on");
 })();
