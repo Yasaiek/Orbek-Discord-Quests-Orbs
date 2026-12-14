@@ -550,5 +550,6 @@
 "bd.delay": "Discord doesn't update profile badges right away – it does so every 24–48 h (as BadgeFarmer's author says). Orbek counts live; a new tier shows on Discord only later.",
 "bd.noTier": "No tier yet",
 "bd.next": "Next: {name}",
-"bd.maxTier": "Top tier"
+"bd.maxTier": "Top tier",
+"mini.back": "Full window"
 }

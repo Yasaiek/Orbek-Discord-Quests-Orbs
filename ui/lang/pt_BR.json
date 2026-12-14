@@ -550,5 +550,6 @@
 "bd.delay": "O Discord não atualiza as insígnias do perfil na hora – faz isso a cada 24–48 h (segundo o autor do BadgeFarmer). O Orbek conta em tempo real; um nível novo só aparece no Discord depois.",
 "bd.noTier": "Ainda sem nível",
 "bd.next": "Próximo: {name}",
-"bd.maxTier": "Nível máximo"
+"bd.maxTier": "Nível máximo",
+"mini.back": "Janela completa"
 }

@@ -550,5 +550,6 @@
 "bd.delay": "Discord non aggiorna subito i badge del profilo – lo fa ogni 24–48 h (secondo l'autore di BadgeFarmer). Orbek conta in tempo reale; un nuovo livello appare su Discord solo più tardi.",
 "bd.noTier": "Ancora nessun livello",
 "bd.next": "Prossimo: {name}",
-"bd.maxTier": "Livello massimo"
+"bd.maxTier": "Livello massimo",
+"mini.back": "Finestra completa"
 }

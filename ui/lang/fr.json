@@ -550,5 +550,6 @@
 "bd.delay": "Discord ne met pas à jour les badges du profil tout de suite – il le fait toutes les 24–48 h (d'après l'auteur de BadgeFarmer). Orbek compte en direct ; un nouveau palier n'apparaît sur Discord que plus tard.",
 "bd.noTier": "Pas encore de palier",
 "bd.next": "Suivant : {name}",
-"bd.maxTier": "Palier maximal"
+"bd.maxTier": "Palier maximal",
+"mini.back": "Fenêtre complète"
 }

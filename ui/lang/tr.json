@@ -550,5 +550,6 @@
 "bd.delay": "Discord profil rozetlerini hemen güncellemez – bunu 24–48 saatte bir yapar (BadgeFarmer'ın yazarına göre). Orbek anlık sayar; yeni seviye Discord'da ancak sonra görünür.",
 "bd.noTier": "Henüz seviye yok",
 "bd.next": "Sonraki: {name}",
-"bd.maxTier": "En yüksek seviye"
+"bd.maxTier": "En yüksek seviye",
+"mini.back": "Tam pencere"
 }

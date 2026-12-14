@@ -550,5 +550,6 @@
 "bd.delay": "Discord nie aktualizuje odznak na profilu od razu – robi to co 24–48 h (tak podaje autor BadgeFarmera). Orbek liczy na bieżąco, a na Discordzie nowy poziom pokaże się dopiero później.",
 "bd.noTier": "Jeszcze bez poziomu",
 "bd.next": "Następny: {name}",
-"bd.maxTier": "Najwyższy poziom"
+"bd.maxTier": "Najwyższy poziom",
+"mini.back": "Pełne okno"
 }

@@ -550,5 +550,6 @@
 "bd.delay": "Discord はプロフィールのバッジをすぐには更新せず、24〜48 時間ごとに更新します（BadgeFarmer の作者による）。Orbek はリアルタイムで数えますが、新しい段階が Discord に出るのは後になります。",
 "bd.noTier": "まだ段階なし",
 "bd.next": "次: {name}",
-"bd.maxTier": "最高段階"
+"bd.maxTier": "最高段階",
+"mini.back": "通常ウィンドウ"
 }

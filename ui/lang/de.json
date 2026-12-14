@@ -550,5 +550,6 @@
 "bd.delay": "Discord aktualisiert Profilabzeichen nicht sofort – sondern alle 24–48 h (laut dem Autor von BadgeFarmer). Orbek zählt live; eine neue Stufe zeigt Discord erst später.",
 "bd.noTier": "Noch keine Stufe",
 "bd.next": "Nächste: {name}",
-"bd.maxTier": "Höchste Stufe"
+"bd.maxTier": "Höchste Stufe",
+"mini.back": "Großes Fenster"
 }

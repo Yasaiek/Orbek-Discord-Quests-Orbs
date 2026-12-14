@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.4 (plugin 0.6.4)
+- The small window shows its quests again: an old mini-mode style (for a part of the panel that is long gone) stretched the Orbs picture across the whole window, so it covered the list and the window looked empty.
+- One small window at a time, in place of the panel: opening it closes the panel and any older small window; its new "Full window" button opens the panel again and the small window closes itself.
+- A narrow panel: the quest tabs wrap instead of running off the window.
+- The plugins only take the new version number.
+
 ## 0.6.3 (plugin 0.6.3)
 - After a plugin update Discord comes to the front: it started again into the tray before (its own "start minimized"); now, once it is back with the new plugin, Orbek brings its window up.
 - Badges look like Discord's and like Orbek's quest cards: each badge's card opens with the tier you are at – its picture from Discord, floating with a shine – the badge's and the tier's names in your language as Discord gives them, Discord's own words ("300 hours of games played") and a bar to the next tier. The tiers below are tiles with their pictures and names: the ones you have in colour, the rest greyed, the goal ringed, tilting under the pointer. The names, thresholds and pictures come from Discord's badge window (Phoenix keeps the English list without pictures).

@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.6.3"
+var version = "0.6.4"
 
 const appName = "Orbek"
 
@@ -285,6 +285,7 @@ type Engine struct {
 	gamesSaved time.Time
 	onQuit     func()
 	winGen     int
+	miniGen    int // the small window's generation: a new one (or the panel opening) closes the older
 	apiKey     string
 	port       int
 }

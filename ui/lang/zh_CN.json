@@ -550,5 +550,6 @@
 "bd.delay": "Discord 不会立即更新个人资料徽章，而是每 24–48 小时更新一次（据 BadgeFarmer 作者所说）。Orbek 实时计数，新等级要稍后才会在 Discord 上显示。",
 "bd.noTier": "尚无等级",
 "bd.next": "下一级：{name}",
-"bd.maxTier": "最高等级"
+"bd.maxTier": "最高等级",
+"mini.back": "完整窗口"
 }

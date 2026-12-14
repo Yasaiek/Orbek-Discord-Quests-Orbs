@@ -65,7 +65,7 @@ func (e *Engine) view() map[string]any {
 		runs = []RunState{}
 	}
 	return map[string]any{
-		"app": appName, "closing": e.closing, "dataDir": e.dir, "dataDefault": dataDirIn(defaultRoot()), "dataCustom": readLocation().Root != "", "version": version, "lang": curLang.Load(), "winGen": e.winGen,
+		"app": appName, "closing": e.closing, "dataDir": e.dir, "dataDefault": dataDirIn(defaultRoot()), "dataCustom": readLocation().Root != "", "version": version, "lang": curLang.Load(), "winGen": e.winGen, "miniGen": e.miniGen,
 		"connected": e.connectedLocked(), "lastAt": ms(e.lastAt), "user": s.User, "loaded": s.Loaded, "err": s.Err,
 		"orbs": s.Orbs, "runs": runs, "queue": queue, "desktop": s.Desktop, "plugin": s.Plugin, "pluginWait": e.plugWaitLocked(), "pluginStuck": e.plugStuckLocked(), "phoenix": e.phoenix,
 		"client": s.Client, "clients": e.clientsLocked(), "unseen": unseenOf(s.Unseen), "enrollBlockedUntil": s.EnrollLock, "badges": e.badgeViewLocked(), "sunbird": e.sunbird, "sunbirdBusy": e.sunbirdBusy,
@@ -326,6 +326,8 @@ func (s *server) handleOp(r opReq) map[string]any {
 		go e.updateCheck(true)
 	case "mini":
 		go s.showMini()
+	case "panel": // the small window's way back to the full panel
+		go s.show()
 	case "quit":
 		go e.quitApp()
 	case "openLink": // a donation page from the Support banner
@@ -451,17 +453,25 @@ func (s *server) routes() http.Handler {
 	return mux
 }
 
-// showMini opens the small window with just the quests' rewards and progress rings.
+// showMini opens the small window with just the quests' rewards and progress rings. It takes the panel's place:
+// the open panel and an older small window close themselves when they see the new generations.
 func (s *server) showMini() {
-	if err := openMini(fmt.Sprintf("http://127.0.0.1:%d/panel?mini=1", s.port), s.e.dir); err != nil {
+	s.e.mu.Lock()
+	s.e.winGen++
+	s.e.miniGen++
+	gen := s.e.miniGen
+	s.e.mu.Unlock()
+	if err := openMini(fmt.Sprintf("http://127.0.0.1:%d/panel?mini=1&g=%d", s.port, gen), s.e.dir); err != nil {
 		s.e.log.Err("L.panelFail", err)
 	}
 }
 
-// show opens the panel window; an open panel closes itself when it sees the new generation.
+// show opens the panel window; an open panel, and the small window, close themselves when they see the new
+// generations (the small window's "Full window" comes back here).
 func (s *server) show() {
 	s.e.mu.Lock()
 	s.e.winGen++
+	s.e.miniGen++
 	gen := s.e.winGen
 	s.e.mu.Unlock()
 	if err := openPanel(fmt.Sprintf("http://127.0.0.1:%d/panel?g=%d", s.port, gen), s.e.dir); err != nil {
