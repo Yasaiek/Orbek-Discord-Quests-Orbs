@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.6.1"
+var version = "0.6.2"
 
 const appName = "Orbek"
 
@@ -858,7 +858,8 @@ func (e *Engine) restartSelf(arg string) error {
 }
 
 // phoenixLoop: looks every 10 s whether Discord runs as Phoenix (the panel then says what to do), and keeps
-// the bridge in Orbek's Phoenix plugin storage current. Plugin updates are asked in the panel, like Vencord's.
+// the bridge in Orbek's Phoenix plugin storage current. Plugin updates: by themselves while Phoenix is not running,
+// asked in the panel while it is (together with Vencord's when both need one).
 func (e *Engine) phoenixLoop() {
 	t := time.NewTicker(10 * time.Second)
 	defer t.Stop()
@@ -875,7 +876,21 @@ func (e *Engine) phoenixLoop() {
 		}
 		e.phoenix = on
 		e.sunbird = sb
+		// Phoenix not running: an older Phoenix plugin is brought up to date at once, without asking – Sunbird
+		// loads it at Phoenix's next start, nothing has to restart. While Phoenix runs, the panel asks (it restarts).
+		auto := !on && !e.sunbirdBusy && sb.Installed != "" && sb.Installed != "?" && newer(sb.Latest, sb.Installed)
+		if auto {
+			e.sunbirdBusy = true
+		}
 		e.mu.Unlock()
+		if auto {
+			if err := e.installSunbird(); err != nil {
+				e.log.Warn("L.sunbirdFail", err)
+			}
+			e.mu.Lock()
+			e.sunbirdBusy = false
+			e.mu.Unlock()
+		}
 		e.sunbirdTick()
 		select {
 		case <-e.quit:

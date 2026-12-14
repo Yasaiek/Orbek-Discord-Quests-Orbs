@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.2 (plugin 0.6.2)
+- Plugin updates: one window instead of two. Orbek asks only about the Discord you use – the Vencord plugin while the regular Discord is connected, the Phoenix plugin while Phoenix runs – and when both need it, one window updates both at once. While Phoenix is not running, its plugin is brought up to date by itself (it loads at Phoenix's next start, nothing restarts), and the window no longer says "Phoenix is starting" when it was not running.
+- Badges: the account's hours and games are now read from Discord in any language. Discord names the badges in your language and gives them number ids, so only "Streaming" was found before; they are now told apart by their tiers' keys, which are the same everywhere.
+- The Badges page says plainly that Discord updates profile badges only every 24–48 hours, so a new tier shows there later than in Orbek.
+
 ## 0.6.1 (plugin 0.6.1)
 - Badges: the cards show where your account really is. The Vencord plugin reads the hours and games from Discord's own badge window ("Your badges") now and then; a card shows the sum with what Orbek has added since (Discord adds that 24–48 h later), the tiers you have light up from it, and the goal counts it too. Before, a card showed only what Orbek itself had added (0.0 h at first even with 300 h on the account).
 - Each badge card says in one line whether it is going: "Now playing: Teeworlds · for 12 min", "Now: reporting games…", "Goal reached", or why it waits (quests first, off, an error).

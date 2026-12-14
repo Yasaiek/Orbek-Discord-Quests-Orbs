@@ -540,5 +540,12 @@
 "bd.liveTime": "Läuft gerade:",
 "bd.liveFor": "seit {m}",
 "bd.liveNext": "Startet, wenn keine Quests da sind",
-"bd.liveAfterVar": "Startet nach Game Variety"
+"bd.liveAfterVar": "Startet nach Game Variety",
+"pu.titleBoth": "Plugin-Update",
+"pu.askBoth": "Es gibt neue Versionen beider Orbek-Plugins – für Discord mit Vencord und für Phoenix. Beide auf einmal aktualisieren?",
+"pu.restartBoth": "Beide Discords schließen sich kurz und starten neu – bist du in einem Sprachkanal, wirst du getrennt.",
+"pu.doneBoth": "Fertig! Beide Discords starten neu – Orbek verbindet sich gleich.",
+"pu.laterPhx": "Phoenix läuft nicht – das Plugin lädt beim nächsten Start, nichts muss neu starten.",
+"pu.donePhxLater": "Fertig! Das Plugin ist in Sunbird – es läuft ab dem nächsten Start von Phoenix.",
+"bd.delay": "Discord aktualisiert Profilabzeichen nicht sofort – sondern alle 24–48 h (laut dem Autor von BadgeFarmer). Orbek zählt live; eine neue Stufe zeigt Discord erst später."
 }

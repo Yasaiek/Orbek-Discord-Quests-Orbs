@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.6.1";
+const PLUGIN_VERSION = "0.6.2";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -1320,7 +1320,12 @@ async function liveTick() {
 // games of Game Variety, hours of Streaming. Read now and then while the badges are on; a number not found is -1.
 // A short sample of what was read goes to Orbek once (badge-debug.json), to check it against what Discord shows.
 let badgeNums = { time: -1, games: -1, stream: -1 }, badgeDebugSent = false, badgeDebug: any = null;
-const TRACKS: [keyof typeof badgeNums, RegExp][] = [["games", /variety|unique_game|games_played/i], ["stream", /stream|go_live/i], ["time", /game_time|gametime|play_?time/i]];
+// a badge is told by its tiers' keys, the same in every language (its name is translated, its id a number)
+const TRACKS: [keyof typeof badgeNums, RegExp][] = [
+    ["games", /\b(sampler|dabbler|enthusiast|ranger|explorer|adventurer|voyager|maverick|polymath|universalist)\b|variety|unique_game|games_played/i],
+    ["time", /\b(casual|recreational|dedicated|committed|serious|devoted|seasoned|ironclad|unshakeable|eternal)\b|game_time|gametime|play_?time/i],
+    ["stream", /\b(newcomer|fledgling|breakout|standout|trendsetter|headliner|sensation|visionary|phenomenon)\b|stream|go_live/i]];
+const badgeKey = (b: any) => [b?.badge_id, b?.id, b?.current_tier, b?.next_tier, ...(Array.isArray(b?.tiers) ? b.tiers.map((t: any) => t?.key) : [])].filter(Boolean).join(" ");
 function firstNumber(text: string): number {
     const m = String(text ?? "").match(/\d[\d\s.,'\u00a0\u202f]*/);
     if (!m) return -1;
@@ -1378,7 +1383,7 @@ async function readDiscordBadges() {
     const nums = { time: -1, games: -1, stream: -1 };
     const names: string[] = [];
     for (const { b, tier } of items) {
-        const key = `${b?.badge_id ?? b?.id ?? ""} ${b?.name ?? ""}`;
+        const key = badgeKey(b);
         const tr = TRACKS.find(([, re]) => re.test(key));
         if (!tr) continue;
         const v = badgeValue(b, tier);
@@ -1387,9 +1392,9 @@ async function readDiscordBadges() {
     }
     badgeNums = nums;
     if (names.length) badgeDiscord = names.join(" · ");
-    if (!badgeDebugSent) {
+    if (!badgeDebugSent && (nums.time >= 0 || nums.games >= 0)) { // once, when the two badges were found
         badgeDebugSent = true;
-        try { badgeDebug = JSON.parse(JSON.stringify(items.filter(({ b }) => TRACKS.some(([, re]) => re.test(`${b?.badge_id ?? b?.id ?? ""} ${b?.name ?? ""}`))).slice(0, 6), (_k, v) => typeof v === "string" && v.length > 200 ? v.slice(0, 200) : v)); } catch { }
+        try { badgeDebug = JSON.parse(JSON.stringify(items.filter(({ b }) => TRACKS.some(([, re]) => re.test(badgeKey(b)))).slice(0, 6), (_k, v) => typeof v === "string" && v.length > 200 ? v.slice(0, 200) : v)); } catch { }
     }
 }
 

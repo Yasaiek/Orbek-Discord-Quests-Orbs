@@ -540,5 +540,12 @@
 "bd.liveTime": "In corso:",
 "bd.liveFor": "da {m}",
 "bd.liveNext": "Parte quando non ci sono missioni",
-"bd.liveAfterVar": "Parte dopo Game Variety"
+"bd.liveAfterVar": "Parte dopo Game Variety",
+"pu.titleBoth": "Aggiornamento dei plugin",
+"pu.askBoth": "Ci sono nuove versioni di entrambi i plugin di Orbek – per Discord con Vencord e per Phoenix. Aggiornarli insieme?",
+"pu.restartBoth": "Entrambi i Discord si chiuderanno un attimo e ripartiranno – se sei in un canale vocale verrai disconnesso.",
+"pu.doneBoth": "Fatto! Entrambi i Discord stanno ripartendo – Orbek si collega tra poco.",
+"pu.laterPhx": "Phoenix non è avviato – il plugin si carica al prossimo avvio, niente da riavviare.",
+"pu.donePhxLater": "Fatto! Il plugin è in Sunbird – funziona dal prossimo avvio di Phoenix.",
+"bd.delay": "Discord non aggiorna subito i badge del profilo – lo fa ogni 24–48 h (secondo l'autore di BadgeFarmer). Orbek conta in tempo reale; un nuovo livello appare su Discord solo più tardi."
 }

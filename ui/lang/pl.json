@@ -540,5 +540,12 @@
 "bd.liveTime": "Teraz gra:",
 "bd.liveFor": "od {m}",
 "bd.liveNext": "Ruszy, gdy nie będzie zadań",
-"bd.liveAfterVar": "Ruszy po Game Variety"
+"bd.liveAfterVar": "Ruszy po Game Variety",
+"pu.titleBoth": "Aktualizacja wtyczek",
+"pu.askBoth": "Są nowe wersje obu wtyczek Orbka – do Discorda z Vencordem i do Feniksa. Zaktualizować obie naraz?",
+"pu.restartBoth": "Oba Discordy na chwilę się zamkną i uruchomią ponownie – jeśli jesteś na kanale głosowym, zostaniesz rozłączony.",
+"pu.doneBoth": "Gotowe! Oba Discordy uruchamiają się ponownie – za chwilę Orbek się połączy.",
+"pu.laterPhx": "Feniks nie działa – wtyczka wczyta się przy jego następnym uruchomieniu, nic nie trzeba restartować.",
+"pu.donePhxLater": "Gotowe! Wtyczka jest w Sunbirdzie – zadziała przy następnym uruchomieniu Feniksa.",
+"bd.delay": "Discord nie aktualizuje odznak na profilu od razu – robi to co 24–48 h (tak podaje autor BadgeFarmera). Orbek liczy na bieżąco, a na Discordzie nowy poziom pokaże się dopiero później."
 }
