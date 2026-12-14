@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.5.1";
+const PLUGIN_VERSION = "0.5.2";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -257,9 +257,24 @@ const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const isDesktop = () => typeof (window as any).DiscordNative !== "undefined";
 const errText = (e: any) => e?.body?.message ?? e?.message ?? String(e);
 
+// Discord's "You are being rate limited" (429): wait as long as it says and send it again, instead of the
+// quest failing (it then waited 3 hours for the automat). A few times, then the error goes on as before.
+async function api<T>(send: () => Promise<T>, stopped: () => boolean = () => false): Promise<T> {
+    for (let i = 0; ; i++) {
+        try {
+            return await send();
+        } catch (e: any) {
+            if (e?.status !== 429 || i >= 6 || stopped()) throw e;
+            const s = Number(e?.body?.retry_after ?? 0);
+            await sleep(Math.min(60, s > 0 ? s : 2 ** (i + 1)) * 1000 + 500 + Math.random() * 1500);
+            if (stopped()) throw e;
+        }
+    }
+}
+
 async function enroll(q: Quest): Promise<Quest> {
     if (q.enrolledAt) return q;
-    const res = await RestAPI.post({ url: `/quests/${q.id}/enroll`, body: { location: 11, is_targeted: false, metadata_raw: null } });
+    const res = await api(() => RestAPI.post({ url: `/quests/${q.id}/enroll`, body: { location: 11, is_targeted: false, metadata_raw: null } }));
     const us = camel(res?.body ?? {});
     const out = { ...q, enrolledAt: time(us.enrolledAt) || Date.now() };
     known.set(q.id, out);
@@ -584,8 +599,20 @@ function claimShow() {
             }
             // the card is there, its claim button not yet (it renders a moment later): look again
         }
+        // no card or no claim button yet: Discord's quest list may not know the quest is done (a video done
+        // through the API): have it reloaded, after 3 s and once more after 12 s
+        if (tries === 6 || tries === 24) discordReload();
         if (++tries < 40) { claimFindT = setTimeout(find, 500); return; } // strona zadań jeszcze się ładuje
-        // not found in 20 s: say so instead of a spinner forever (a claim by hand still moves on, see onClaimed)
+        // not found in 20 s: to the end of the queue once (the others are not held up), then say so instead
+        // of a spinner forever (a claim by hand still moves on, see onClaimed)
+        if (!claimRequeued.has(id0) && claimQueue.length > 0) {
+            claimBar(`⚠️ Nie widzę <b>${esc(known.get(id0)?.name ?? "tej nagrody")}</b> na stronie zadań – wrócę do niej na końcu`);
+            claimFindT = setTimeout(() => {
+                if (claimCur !== id0) return;
+                claimRequeued.add(id0); clicked.delete(id0); claimQueue.push(id0); claimNext();
+            }, 2000);
+            return;
+        }
         claimBar(`⚠️ Nie widzę <b>${esc(known.get(id0)?.name ?? "tej nagrody")}</b> na stronie zadań – odbierz ją sam w Discordzie albo kliknij „Pomiń”`);
     };
     find();
@@ -918,14 +945,14 @@ async function runVideo(q: Quest, run: Run, stopped: () => boolean) {
         const allowed = Math.floor((Date.now() - q.enrolledAt) / 1000) + ahead;
         const next = done + speed;
         if (allowed - done >= speed) {
-            const res = await RestAPI.post({ url: `/quests/${q.id}/video-progress`, body: { timestamp: Math.min(q.target, next + Math.random()) } });
+            const res = await api(() => RestAPI.post({ url: `/quests/${q.id}/video-progress`, body: { timestamp: Math.min(q.target, next + Math.random()) } }), stopped);
             completed = res?.body?.completed_at != null;
             done = Math.min(q.target, next);
             setProgress(run, q.id, done);
         }
         await sleep(1000);
     }
-    if (!stopped() && !completed) await RestAPI.post({ url: `/quests/${q.id}/video-progress`, body: { timestamp: q.target } });
+    if (!stopped() && !completed) await api(() => RestAPI.post({ url: `/quests/${q.id}/video-progress`, body: { timestamp: q.target } }), stopped);
 }
 
 // Udawane gry: kilka naraz. Discord widzi je wszystkie jako włączone i sam wysyła heartbeaty dla każdej.
@@ -958,7 +985,7 @@ function setFake(questId: string, fake: any | null) {
 async function runDesktop(q: Quest, run: Run, stopped: () => boolean, stream: boolean) {
     if (!isDesktop()) throw new Error("tylko w aplikacji Discord na komputerze");
     const streaming = findStore("ApplicationStreamingStore") as any;
-    const res = await RestAPI.get({ url: `/applications/public?application_ids=${q.appId}` });
+    const res = await api(() => RestAPI.get({ url: `/applications/public?application_ids=${q.appId}` }), stopped);
     const app = res?.body?.[0];
     if (!app) throw new Error("Discord nie zna tej gry");
     const exe = (app.executables?.find((x: any) => x.os === "win32")?.name ?? `${app.name}.exe`).replace(">", "");
@@ -1017,11 +1044,11 @@ async function runActivity(q: Quest, run: Run, stopped: () => boolean) {
     if (!channelId) throw new Error("potrzebny jest jakikolwiek kanał (DM albo głosowy)");
     const key = `call:${channelId}:1`;
     while (!stopped()) {
-        const res = await RestAPI.post({ url: `/quests/${q.id}/heartbeat`, body: { stream_key: key, terminal: false } });
+        const res = await api(() => RestAPI.post({ url: `/quests/${q.id}/heartbeat`, body: { stream_key: key, terminal: false } }), stopped);
         const p = Number(res?.body?.progress?.PLAY_ACTIVITY?.value ?? 0);
         setProgress(run, q.id, p);
         if (p >= q.target) {
-            await RestAPI.post({ url: `/quests/${q.id}/heartbeat`, body: { stream_key: key, terminal: true } });
+            await api(() => RestAPI.post({ url: `/quests/${q.id}/heartbeat`, body: { stream_key: key, terminal: true } }));
             return;
         }
         for (let i = 0; i < 20 && !stopped(); i++) await sleep(1000);
@@ -1046,6 +1073,9 @@ async function runOne(q0: Quest) {
         } else {
             known.set(q.id, { ...(known.get(q.id) ?? q), progress: q.target, completedAt: Date.now() });
             say("done", q);
+            // Discord's own quest list must learn it too: a video is done through the API, so its card on the
+            // Quests page still says "Watch video" (no "Claim reward" button) until that list is reloaded
+            discordReload();
             setTimeout(load, 5000); // potwierdź na liście Discorda
         }
     } catch (e: any) {
@@ -1058,7 +1088,11 @@ async function runOne(q0: Quest) {
 }
 
 // uruchamia z kolejki tyle zadań naraz, ile pozwala ustawienie (stream zawsze jeden)
+// One start every few seconds: 30 quests started in one second made Discord answer "rate limited" to most of them.
+const START_GAP = 3000;
+let lastStart = 0, pumpT: any = 0;
 function pump() {
+    clearTimeout(pumpT); pumpT = 0;
     if (!autoAllowed) return;
     for (let i = 0; i < queue.length;) {
         if (maxParallel > 0 && runs.size >= maxParallel) return;
@@ -1071,6 +1105,9 @@ function pump() {
             i++;
             continue;
         }
+        const wait = lastStart + START_GAP - Date.now();
+        if (wait > 0) { pumpT = setTimeout(pump, wait); return; }
+        lastStart = Date.now();
         queue.splice(i, 1);
         runOne(q);
     }

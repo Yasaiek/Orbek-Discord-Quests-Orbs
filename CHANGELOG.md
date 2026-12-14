@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.5 (plugin 0.5.2)
+- Claiming no longer gets stuck on a video quest: a video is done through Discord's API, so Discord's own Quests page still showed it as "Watch video", with no "Claim reward" button, and Orbek waited there until you pressed Skip. Discord now reloads its quest list as soon as a video is done, and again while Orbek looks for the claim button; a reward it still cannot find goes to the end of the round instead of holding up the others.
+- Discord's "You are being rate limited" no longer fails a quest (the automat then left it alone for 3 hours): Orbek waits as long as Discord says and tries again. Quests from the queue start a few seconds apart instead of all in the same second, also with "Quests at once" set to no limit.
+- Discord Phoenix: no change, the plugin only takes the new version number.
+
 ## 0.5.4 (plugin 0.5.1)
 - Discord Phoenix: the plugin no longer puts an Orbek button next to Mute; Orbek opens from its tray icon as before.
 
