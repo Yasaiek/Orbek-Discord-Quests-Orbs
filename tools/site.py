@@ -75,8 +75,11 @@ def readme(code, root):
     flags = " ".join('<a href="%s" title="%s"><img src="%sdocs/flags/%s.svg" width="24" alt="%s"></a>' % (me(c), n, up, FLAG(c), n) for c, n in LANGS)
     feats = "\n".join("- **%s** – %s" % (d["f%dt" % i], d["f%d" % i]) for i in range(1, 8))
     tut = "\n".join("%d. **%s** – %s" % (i + 1, h, p) for i, (h, p) in enumerate(tutorial(code)))
-    cell = lambda sym, note: (sym + " " + d[note]) if note else sym
-    cmp = "\n".join("| %s | %s | %s |" % (d[r], cell(v, vn), cell(p, pn)) for r, v, vn, p, pn in texts.CMP_ROWS)
+    ico = lambda st: '<img src="%sdocs/img/st-%s.svg" width="18" height="18" align="top" alt="">' % (up, st)
+    lab = {"yes": "sYes", "part": "sPart", "no": "sNo"}
+    cell = lambda st, note: ico(st) + " " + " – ".join(x for x in (("**%s**" % d[lab[st]]) if st in lab else "", d[note] if note else "") if x)
+    cmp = "\n".join("| **%s** | %s | %s |" % (d[r], cell(v, vn), cell(p, pn)) for r, v, vn, p, pn in texts.CMP_ROWS)
+    legend = " &nbsp; ".join("%s %s" % (ico(st), d[lab[st]]) for st in ("yes", "part", "no"))
     faq = "\n\n".join("**%s**  \n%s" % (d["q%d" % i], d["a%d" % i]) for i in range(1, 5))
     return f"""<p align="center"><img src="{up}docs/img/icon.png" width="104" alt=""></p>
 <h1 align="center">Orbek – Discord Quests &amp; Orbs</h1>
@@ -104,9 +107,9 @@ def readme(code, root):
 
 ## {d["cmpT"]}
 
-{d["cmpLead"]}
+{d["cmpLead"]} &nbsp; {legend}
 
-| {d["cmpWhat"]} | Vencord | Phoenix (Sunbird) |
+| {d["cmpWhat"]} | <img src="{up}docs/img/vencord.png" width="18" height="18" align="top" alt=""> Vencord | <img src="{up}docs/img/sunbird.svg" width="18" height="18" align="top" alt=""> Phoenix (Sunbird) |
 | --- | --- | --- |
 {cmp}
 

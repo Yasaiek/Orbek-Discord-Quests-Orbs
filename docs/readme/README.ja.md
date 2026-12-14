@@ -28,24 +28,24 @@
 - **自動でアップデート** – 新しいバージョンはGitHubのリリースから取得し、SHA-256で確認します。12言語対応。
 - **Discord バッジ（任意）** – Game Variety と Game Time。rico (aboveproof) の BadgeFarmer を参考にしています。既定で無効、クエストがないときだけ動作 – Discord の規約違反、自己責任で。
 
-## Phoenix と Vencord の比較
+## Phoenix と Vencord – どこで何が動くか
 
-Orbek が今それぞれの Discord でできること。✅ 動作 · ⚠️ 動作が異なる／一部のみ · ❌ なし。
+今日 Orbek がそれぞれの Discord でできること。 &nbsp; <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> 動作 &nbsp; <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> 異なる &nbsp; <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> なし
 
-| 項目 | Vencord | Phoenix (Sunbird) |
+| 機能 | <img src="../../docs/img/vencord.png" width="18" height="18" align="top" alt=""> Vencord | <img src="../../docs/img/sunbird.svg" width="18" height="18" align="top" alt=""> Phoenix (Sunbird) |
 | --- | --- | --- |
-| 動画クエスト | ✅ | ✅ |
-| ゲームクエスト | ✅ Discord 自身がゲームの起動を認識 | ⚠️ Orbek 独自のハートビートを約 20 秒ごと – 一部のゲームが数えられないことがあります |
-| アクティビティクエスト | ✅ | ✅ |
-| 配信クエスト | ✅ 1 人以上いるボイスチャンネルで | ❌ |
-| ゲーム／アクティビティ内の実績 | ❌ 手動のみ | ❌ 手動のみ |
-| 報酬の受け取り | ✅ Discord の受け取りボタンを押します。CAPTCHA はあなたが解きます | ⚠️ Discord の API 経由。CAPTCHA のときはクエストページを開きます |
-| ラウンド全体とまとめを表示する受け取りウィンドウ | ✅ | ❌ 通知のみ |
-| Discord 内の報酬ポップアップ（クエストバーの代わり） | ✅ | ⚠️ 通知のみ |
-| バッジ – Game Variety | ✅ | ⚠️ Discord が Phoenix からのイベントを別扱いする可能性 |
-| バッジ – Game Time | ✅ 「プレイ中」を表示 | ⚠️ イベントのみ、「プレイ中」表示なし |
-| Discord 内の進捗パネルとボタン | ➖ Orbek のウィンドウと Vencord のツールボックス | ✅ アカウントの上の進捗パネルとチャットヘッダーの「Orbek」ボタン |
-| 導入 | ✅ ワンクリック – Orbek が Vencord をビルドしてプラグインを追加 | ⚠️ 先に Sunbird を導入し、その後ワンクリック |
+| **動画クエスト** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **動作** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **動作** |
+| **ゲームクエスト** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **動作** – Discord がゲーム起動中と認識し、自分で時間を数えます | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **異なる** – Orbek が 20 秒ごとに「プレイ中」と Discord に伝えます – 一部のゲームは数えられないことがあります |
+| **アクティビティクエスト（Discord 内のゲーム）** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **動作** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **動作** |
+| **配信クエスト** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **動作** – 誰かが見ているボイスチャンネルで | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **なし** |
+| **ゲーム・アクティビティの実績** | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **なし** – 自分で行います | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **なし** – 自分で行います |
+| **報酬の受け取り** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **動作** – Orbek が代わりに「受け取る」を押し、CAPTCHA はあなたが解きます | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **異なる** – Orbek が自動で受け取り、CAPTCHA が必要ならクエストページを開きます |
+| **まとめ付きの受け取りウィンドウ** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **動作** | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **なし** – 通知のみ |
+| **Discord 内の報酬ポップアップ** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **動作** | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **異なる** – 通知のみ |
+| **Game Variety バッジ** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **動作** | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **異なる** – 通常のアプリとは数え方が違う可能性があります |
+| **Game Time バッジ** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **動作** – プロフィールに「プレイ中」が表示されます | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **異なる** – 数えられますが、プロフィールに「プレイ中」は出ません |
+| **Discord 内の進捗とボタン** | <img src="../../docs/img/st-na.svg" width="18" height="18" align="top" alt=""> すべて Orbek のウィンドウで | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **動作** – アカウントの上の進捗バーとチャット横の「Orbek」ボタン |
+| **導入** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **動作** – ワンクリック – Orbek がすべて導入 | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **異なる** – 先に Sunbird、その後ワンクリック |
 
 ## チュートリアル
 

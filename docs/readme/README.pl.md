@@ -28,24 +28,24 @@
 - **Sam się aktualizuje** – Nowe wersje pobiera z wydań na GitHubie i sprawdza ich SHA-256. 12 języków.
 - **Odznaki Discorda (opcjonalnie)** – Game Variety i Game Time, na podstawie BadgeFarmera autorstwa rico (aboveproof). Domyślnie wyłączone i tylko wtedy, gdy nie ma zadań – wbrew zasadom Discorda, na własne ryzyko.
 
-## Feniks i Vencord – porównanie
+## Feniks i Vencord – co gdzie działa
 
-Co Orbek potrafi teraz w każdym z Discordów. ✅ działa · ⚠️ działa inaczej albo częściowo · ❌ nie ma.
+Co Orbek potrafi dziś w każdym z Discordów. &nbsp; <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> działa &nbsp; <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> inaczej &nbsp; <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> nie ma
 
-| Co | Vencord | Phoenix (Sunbird) |
+| Funkcja | <img src="../../docs/img/vencord.png" width="18" height="18" align="top" alt=""> Vencord | <img src="../../docs/img/sunbird.svg" width="18" height="18" align="top" alt=""> Phoenix (Sunbird) |
 | --- | --- | --- |
-| Zadania z filmami | ✅ | ✅ |
-| Zadania z grami | ✅ Discord sam widzi uruchomioną grę | ⚠️ własne heartbeaty Orbka co ~20 s – Discord może nie liczyć niektórych gier |
-| Zadania z aktywnościami | ✅ | ✅ |
-| Zadania ze streamem | ✅ na kanale głosowym z co najmniej jedną osobą | ❌ |
-| Osiągnięcia w grach / aktywnościach | ❌ tylko ręcznie | ❌ tylko ręcznie |
-| Odbieranie nagród | ✅ naciska przycisk „Odbierz” Discorda; captcha należy do Ciebie | ⚠️ przez API Discorda; przy captchy otwiera się strona zadań |
-| Okno odbierania z całą rundą i podsumowaniem | ✅ | ❌ tylko powiadomienia |
-| Okienko nagród w Discordzie (zamiast paska zadań) | ✅ | ⚠️ tylko powiadomienia |
-| Odznaki – Game Variety | ✅ | ⚠️ Discord może inaczej liczyć zdarzenia z Feniksa |
-| Odznaki – Game Time | ✅ pokazuje „Gra w…” | ⚠️ tylko zdarzenia, bez „Gra w…” |
-| Panel postępu i przycisk w samym Discordzie | ➖ własne okno Orbka i przybornik Vencorda | ✅ panel postępu nad Twoim kontem i przycisk „Orbek” w nagłówku czatu |
-| Instalacja | ✅ jedno kliknięcie – Orbek buduje Vencorda i dodaje wtyczkę | ⚠️ najpierw instalacja Sunbirda, potem jedno kliknięcie |
+| **Zadania z filmami** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **działa** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **działa** |
+| **Zadania z grami** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **działa** – Discord myśli, że gra jest włączona, i sam liczy czas | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **inaczej** – Orbek co 20 s daje znać Discordowi, że grasz – niektórych gier Discord może nie zaliczyć |
+| **Zadania z aktywnościami (gry w Discordzie)** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **działa** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **działa** |
+| **Zadania ze streamem** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **działa** – na kanale głosowym, gdzie ktoś ogląda | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **nie ma** |
+| **Osiągnięcia w grach i aktywnościach** | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **nie ma** – trzeba zrobić samemu | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **nie ma** – trzeba zrobić samemu |
+| **Odbieranie nagród** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **działa** – Orbek klika „Odbierz” za Ciebie, captchę rozwiązujesz Ty | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **inaczej** – Orbek odbiera sam; gdy Discord chce captchy, otwiera stronę zadań |
+| **Okno odbierania z podsumowaniem** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **działa** | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **nie ma** – tylko powiadomienie |
+| **Okienko z nagrodami w Discordzie** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **działa** | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **inaczej** – tylko powiadomienie |
+| **Odznaka Game Variety** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **działa** | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **inaczej** – Discord może to liczyć inaczej niż w zwykłej aplikacji |
+| **Odznaka Game Time** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **działa** – na profilu widać „Gra w…” | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **inaczej** – liczy się, ale bez „Gra w…” na profilu |
+| **Postęp i przycisk w samym Discordzie** | <img src="../../docs/img/st-na.svg" width="18" height="18" align="top" alt=""> wszystko w oknie Orbka | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **działa** – pasek postępu nad Twoim kontem i przycisk „Orbek” przy czacie |
+| **Instalacja** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **działa** – jedno kliknięcie – Orbek wszystko instaluje | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **inaczej** – najpierw Sunbird, potem jedno kliknięcie |
 
 ## Poradnik
 

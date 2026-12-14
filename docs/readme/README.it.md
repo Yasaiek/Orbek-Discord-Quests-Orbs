@@ -28,24 +28,24 @@
 - **Si aggiorna da solo** – Le nuove versioni arrivano dalle release di GitHub, verificate con SHA-256. 12 lingue.
 - **Badge di Discord (opzionale)** – Game Variety e Game Time, sul modello di BadgeFarmer di rico (aboveproof). Disattivato di default e solo quando non ci sono missioni – contro le regole di Discord, a tuo rischio.
 
-## Phoenix e Vencord a confronto
+## Phoenix e Vencord – cosa funziona dove
 
-Cosa sa fare Orbek ora in ciascun Discord. ✅ funziona · ⚠️ funziona diversamente o in parte · ❌ non c'è.
+Cosa sa fare Orbek oggi in ciascun Discord. &nbsp; <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> funziona &nbsp; <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> diverso &nbsp; <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> manca
 
-| Cosa | Vencord | Phoenix (Sunbird) |
+| Funzione | <img src="../../docs/img/vencord.png" width="18" height="18" align="top" alt=""> Vencord | <img src="../../docs/img/sunbird.svg" width="18" height="18" align="top" alt=""> Phoenix (Sunbird) |
 | --- | --- | --- |
-| Missioni video | ✅ | ✅ |
-| Missioni di gioco | ✅ Discord stesso vede il gioco avviato | ⚠️ heartbeat di Orbek ogni ~20 s – Discord potrebbe non contare alcuni giochi |
-| Missioni di attività | ✅ | ✅ |
-| Missioni di stream | ✅ in un canale vocale con almeno una persona | ❌ |
-| Obiettivi in giochi / attività | ❌ solo a mano | ❌ solo a mano |
-| Riscattare le ricompense | ✅ preme il pulsante Riscatta di Discord; il captcha è tuo | ⚠️ tramite l'API di Discord; con un captcha si apre la pagina delle missioni |
-| Finestra di riscatto con tutto il giro e un riepilogo | ✅ | ❌ solo notifiche |
-| Popup delle ricompense in Discord (al posto della barra missioni) | ✅ | ⚠️ solo notifiche |
-| Badge – Game Variety | ✅ | ⚠️ Discord potrebbe contare diversamente gli eventi da Phoenix |
-| Badge – Game Time | ✅ mostra «Sta giocando a…» | ⚠️ solo eventi, niente «Sta giocando a…» |
-| Pannello di avanzamento e pulsante dentro Discord | ➖ la finestra di Orbek e la toolbox di Vencord | ✅ un pannello di avanzamento sopra il tuo account e un pulsante «Orbek» nell'intestazione della chat |
-| Installazione | ✅ un clic – Orbek compila Vencord e aggiunge il suo plugin | ⚠️ prima installare Sunbird, poi un clic |
+| **Missioni video** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **funziona** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **funziona** |
+| **Missioni di gioco** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **funziona** – Discord crede che il gioco sia avviato e conta il tempo da sé | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **diverso** – ogni 20 s Orbek dice a Discord che stai giocando – Discord potrebbe non contare alcuni giochi |
+| **Missioni di attività (giochi dentro Discord)** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **funziona** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **funziona** |
+| **Missioni di stream** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **funziona** – in un canale vocale dove qualcuno guarda | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **manca** |
+| **Obiettivi in giochi e attività** | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **manca** – li fai tu | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **manca** – li fai tu |
+| **Riscattare le ricompense** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **funziona** – Orbek clicca «Riscatta» per te, il captcha lo risolvi tu | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **diverso** – Orbek riscatta da solo; se Discord vuole un captcha, apre la pagina delle missioni |
+| **Finestra di riscatto con riepilogo** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **funziona** | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **manca** – solo una notifica |
+| **Popup delle ricompense in Discord** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **funziona** | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **diverso** – solo una notifica |
+| **Badge Game Variety** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **funziona** | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **diverso** – Discord potrebbe contarlo diversamente dall'app normale |
+| **Badge Game Time** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **funziona** – il profilo mostra «Sta giocando a…» | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **diverso** – conta, ma senza «Sta giocando a…» sul profilo |
+| **Avanzamento e pulsante dentro Discord** | <img src="../../docs/img/st-na.svg" width="18" height="18" align="top" alt=""> tutto nella finestra di Orbek | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **funziona** – una barra di avanzamento sopra il tuo account e un pulsante «Orbek» vicino alla chat |
+| **Installazione** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **funziona** – un clic – Orbek installa tutto | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **diverso** – prima Sunbird, poi un clic |
 
 ## Guida
 

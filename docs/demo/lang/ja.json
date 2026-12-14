@@ -422,7 +422,7 @@
 "pu.restartPhx": "Discord Phoenix が一度閉じて Sunbird 経由で再起動します。ボイスチャンネルにいる場合は切断されます。",
 "pu.donePhx": "完了！Phoenix が Sunbird 経由で起動中です。まもなく Orbek が接続します。",
 "pu.failPhx": "うまくいきませんでした。設定ページのログを確認してください。",
-"run.phoenixGame": "Phoenix：Orbek が毎分送る信号で Discord がゲーム時間を数えます",
+"run.phoenixGame": "Phoenix: Orbek が 20 秒ごとに「プレイ中」と Discord に伝え、Discord が時間を数えます",
 "L.sunbirdInstalled": "Orbek の Phoenix 用プラグイン %s を Sunbird に入れました。",
 "L.sunbirdFail": "プラグインを Sunbird に入れられませんでした: %v",
 "L.phoenixSunbird": "Discord が Sunbird 付きの Phoenix で動いています。Orbek の Phoenix 用プラグインがそこから接続します。",

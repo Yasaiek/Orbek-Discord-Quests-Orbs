@@ -186,12 +186,34 @@ footer { margin: 90px 0 0; padding: 26px 0 40px; border-top: 1px solid var(--lin
 .phx { display: flex; gap: 16px; align-items: flex-start; padding: 20px 24px; border-radius: 16px; background: linear-gradient(135deg, rgba(255,120,60,.12), rgba(255,60,120,.06)); border: 1px solid rgba(255,120,60,.4); }
 .phx .phxic { font-size: 30px; line-height: 1; } .phx h3 { margin: 0 0 6px; font-size: 18px; } .phx p { margin: 0; color: var(--sub); font-size: 14.5px; }
 #phoenix { padding-top: 48px; }
-.cmplead { text-align: center; color: var(--sub); margin: -14px auto 22px; max-width: 760px; }
-.cmpwrap { max-width: 980px; margin: 0 auto; overflow-x: auto; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); }
-.cmp { width: 100%; border-collapse: collapse; font-size: 14px; }
-.cmp th, .cmp td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-.cmp th { font-size: 13px; color: var(--sub); font-weight: 600; background: var(--panel-2); } .cmp tr:last-child td { border-bottom: 0; }
-.cmp td:first-child { font-weight: 600; color: var(--text); width: 34%; } .cmp td { color: var(--sub); } .cmp td b { font-weight: 400; margin-right: 4px; }
+.cmplead { text-align: center; color: var(--sub); margin: -14px auto 14px; max-width: 760px; }
+.cmplegend { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin: 0 auto 22px; color: var(--sub); font-size: 13.5px; }
+.cmplegend span { display: inline-flex; align-items: center; gap: 7px; } .cmplegend img { width: 20px; height: 20px; }
+.cmp { max-width: 1000px; margin: 0 auto; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--panel), #0d0f16); overflow: hidden; box-shadow: 0 30px 80px -40px rgba(88,101,242,.45); }
+.cmphead, .cmprow { display: grid; grid-template-columns: 1.05fr 1fr 1fr; }
+.cmphead { position: sticky; top: 0; z-index: 1; background: var(--panel-2); border-bottom: 1px solid var(--line-2); }
+.cmphead > div { padding: 14px 18px; font-size: 13px; color: var(--sub); font-weight: 600; letter-spacing: .02em; }
+.cmp .ch { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 15px; font-weight: 700; }
+.cmp .ch img { width: 26px; height: 26px; border-radius: 8px; padding: 3px; background: #0b0c12; box-shadow: 0 0 0 1px var(--line-2); }
+.cmp .ch small { display: block; font-size: 11px; font-weight: 500; color: var(--dim); }
+.cmp .ch.v { background: linear-gradient(135deg, rgba(88,101,242,.22), transparent 70%); } .cmp .ch.p { background: linear-gradient(135deg, rgba(255,120,60,.22), transparent 70%); }
+.cmprow { border-bottom: 1px solid var(--line); transition: background .25s; } .cmprow:last-child { border-bottom: 0; }
+.cmprow:hover { background: rgba(255,255,255,.025); }
+.cmprow > div { padding: 13px 18px; }
+.cmp .cf { font-weight: 650; color: var(--text); font-size: 14.5px; display: flex; align-items: center; }
+.cmp .cc { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--sub); line-height: 1.45; }
+.cmp .cc img { width: 22px; height: 22px; flex-shrink: 0; margin-top: -1px; filter: drop-shadow(0 3px 8px rgba(0,0,0,.35)); }
+.cmp .cc b { display: inline-block; margin-right: 6px; font-weight: 700; } .cmp .cc b::after { content: ""; }
+.cmp .cc.yes b { color: #4ef0a0; } .cmp .cc.part b { color: #ffc46b; } .cmp .cc.no b { color: #ff7a8a; }
+.cmp .cc.v { background: linear-gradient(90deg, rgba(88,101,242,.05), transparent); } .cmp .cc.p { background: linear-gradient(90deg, rgba(255,120,60,.05), transparent); }
+@media (max-width: 720px) {
+  .cmphead { display: none; }
+  .cmprow { grid-template-columns: 1fr; padding: 4px 0; }
+  .cmprow > .cf { padding-bottom: 4px; }
+  .cmp .cc { padding-top: 6px; padding-bottom: 6px; }
+  .cmp .cc.v::before { content: "Vencord"; } .cmp .cc.p::before { content: "Phoenix"; }
+  .cmp .cc::before { order: -1; flex-shrink: 0; width: 64px; font-size: 11px; font-weight: 700; color: var(--dim); text-transform: uppercase; letter-spacing: .05em; margin-top: 3px; }
+}
 .btn.phxbtn { color: #fff; border: 0; background: linear-gradient(135deg, #ff4d3d, #e0115f); box-shadow: 0 10px 30px -10px rgba(255,60,60,.75); }
 .btn.phxbtn:hover { background: linear-gradient(135deg, #ff6a4d, #f0206f); }
 .phx.pulse { animation: phxPulse 1.9s ease; }
@@ -316,25 +338,24 @@ header a.supl:hover { transform: translateY(-1px); border-color: rgba(255,170,90
 </section>
 
 <section id="compare">
-  <h2><span data-i="cmpT">Phoenix and Vencord compared</span></h2>
+  <h2><span data-i="cmpT">Phoenix and Vencord – what works where</span></h2>
   <p class="cmplead" data-i="cmpLead"></p>
-  <div class="cmpwrap rv"><table class="cmp">
-    <thead><tr><th data-i="cmpWhat">What</th><th>Vencord</th><th>🔥 Phoenix (Sunbird)</th></tr></thead>
-    <tbody>
-      <tr><td data-i="r1"></td><td><b>✅</b> </td><td><b>✅</b> </td></tr>
-      <tr><td data-i="r2"></td><td><b>✅</b> <span data-i="nGameV"></span></td><td><b>⚠️</b> <span data-i="nGameP"></span></td></tr>
-      <tr><td data-i="r3"></td><td><b>✅</b> </td><td><b>✅</b> </td></tr>
-      <tr><td data-i="r4"></td><td><b>✅</b> <span data-i="nStreamV"></span></td><td><b>❌</b> </td></tr>
-      <tr><td data-i="r5"></td><td><b>❌</b> <span data-i="nHand"></span></td><td><b>❌</b> <span data-i="nHand"></span></td></tr>
-      <tr><td data-i="r6"></td><td><b>✅</b> <span data-i="nClaimV"></span></td><td><b>⚠️</b> <span data-i="nClaimP"></span></td></tr>
-      <tr><td data-i="r7"></td><td><b>✅</b> </td><td><b>❌</b> <span data-i="nNotif"></span></td></tr>
-      <tr><td data-i="r8"></td><td><b>✅</b> </td><td><b>⚠️</b> <span data-i="nNotif"></span></td></tr>
-      <tr><td data-i="r9"></td><td><b>✅</b> </td><td><b>⚠️</b> <span data-i="nVarP"></span></td></tr>
-      <tr><td data-i="r10"></td><td><b>✅</b> <span data-i="nTimeV"></span></td><td><b>⚠️</b> <span data-i="nTimeP"></span></td></tr>
-      <tr><td data-i="r11"></td><td><b>➖</b> <span data-i="nPanelV"></span></td><td><b>✅</b> <span data-i="nPanelP"></span></td></tr>
-      <tr><td data-i="r12"></td><td><b>✅</b> <span data-i="nSetupV"></span></td><td><b>⚠️</b> <span data-i="nSetupP"></span></td></tr>
-    </tbody>
-  </table></div>
+  <div class="cmplegend"><span><img src="img/st-yes.svg" alt=""><b data-i="sYes"></b></span><span><img src="img/st-part.svg" alt=""><b data-i="sPart"></b></span><span><img src="img/st-no.svg" alt=""><b data-i="sNo"></b></span></div>
+  <div class="cmp rv">
+    <div class="cmphead"><div class="cf" data-i="cmpWhat"></div><div class="ch v"><img src="img/vencord.png" alt=""><span>Vencord</span></div><div class="ch p"><img src="img/sunbird.svg" alt=""><span>Phoenix<small>Sunbird</small></span></div></div>
+    <div class="cmprow"><div class="cf" data-i="r1"></div><div class="cc yes v"><img src="img/st-yes.svg" alt=""><div><b data-i="sYes"></b></div></div><div class="cc yes p"><img src="img/st-yes.svg" alt=""><div><b data-i="sYes"></b></div></div></div>
+    <div class="cmprow"><div class="cf" data-i="r2"></div><div class="cc yes v"><img src="img/st-yes.svg" alt=""><div><b data-i="sYes"></b><span data-i="nGameV"></span></div></div><div class="cc part p"><img src="img/st-part.svg" alt=""><div><b data-i="sPart"></b><span data-i="nGameP"></span></div></div></div>
+    <div class="cmprow"><div class="cf" data-i="r3"></div><div class="cc yes v"><img src="img/st-yes.svg" alt=""><div><b data-i="sYes"></b></div></div><div class="cc yes p"><img src="img/st-yes.svg" alt=""><div><b data-i="sYes"></b></div></div></div>
+    <div class="cmprow"><div class="cf" data-i="r4"></div><div class="cc yes v"><img src="img/st-yes.svg" alt=""><div><b data-i="sYes"></b><span data-i="nStreamV"></span></div></div><div class="cc no p"><img src="img/st-no.svg" alt=""><div><b data-i="sNo"></b></div></div></div>
+    <div class="cmprow"><div class="cf" data-i="r5"></div><div class="cc no v"><img src="img/st-no.svg" alt=""><div><b data-i="sNo"></b><span data-i="nHand"></span></div></div><div class="cc no p"><img src="img/st-no.svg" alt=""><div><b data-i="sNo"></b><span data-i="nHand"></span></div></div></div>
+    <div class="cmprow"><div class="cf" data-i="r6"></div><div class="cc yes v"><img src="img/st-yes.svg" alt=""><div><b data-i="sYes"></b><span data-i="nClaimV"></span></div></div><div class="cc part p"><img src="img/st-part.svg" alt=""><div><b data-i="sPart"></b><span data-i="nClaimP"></span></div></div></div>
+    <div class="cmprow"><div class="cf" data-i="r7"></div><div class="cc yes v"><img src="img/st-yes.svg" alt=""><div><b data-i="sYes"></b></div></div><div class="cc no p"><img src="img/st-no.svg" alt=""><div><b data-i="sNo"></b><span data-i="nNotif"></span></div></div></div>
+    <div class="cmprow"><div class="cf" data-i="r8"></div><div class="cc yes v"><img src="img/st-yes.svg" alt=""><div><b data-i="sYes"></b></div></div><div class="cc part p"><img src="img/st-part.svg" alt=""><div><b data-i="sPart"></b><span data-i="nNotif"></span></div></div></div>
+    <div class="cmprow"><div class="cf" data-i="r9"></div><div class="cc yes v"><img src="img/st-yes.svg" alt=""><div><b data-i="sYes"></b></div></div><div class="cc part p"><img src="img/st-part.svg" alt=""><div><b data-i="sPart"></b><span data-i="nVarP"></span></div></div></div>
+    <div class="cmprow"><div class="cf" data-i="r10"></div><div class="cc yes v"><img src="img/st-yes.svg" alt=""><div><b data-i="sYes"></b><span data-i="nTimeV"></span></div></div><div class="cc part p"><img src="img/st-part.svg" alt=""><div><b data-i="sPart"></b><span data-i="nTimeP"></span></div></div></div>
+    <div class="cmprow"><div class="cf" data-i="r11"></div><div class="cc na v"><img src="img/st-na.svg" alt=""><div><span data-i="nPanelV"></span></div></div><div class="cc yes p"><img src="img/st-yes.svg" alt=""><div><b data-i="sYes"></b><span data-i="nPanelP"></span></div></div></div>
+    <div class="cmprow"><div class="cf" data-i="r12"></div><div class="cc yes v"><img src="img/st-yes.svg" alt=""><div><b data-i="sYes"></b><span data-i="nSetupV"></span></div></div><div class="cc part p"><img src="img/st-part.svg" alt=""><div><b data-i="sPart"></b><span data-i="nSetupP"></span></div></div></div>
+  </div>
 </section>
 
 <section>

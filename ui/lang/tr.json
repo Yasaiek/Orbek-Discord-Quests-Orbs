@@ -422,7 +422,7 @@
 "pu.restartPhx": "Discord Phoenix kısa bir süre kapanıp Sunbird ile yeniden açılır – sesli kanaldaysan bağlantın kesilir.",
 "pu.donePhx": "Tamam! Phoenix Sunbird ile açılıyor – Orbek birazdan bağlanır.",
 "pu.failPhx": "Olmadı – ayrıntılar Ayarlar sayfasındaki günlükte.",
-"run.phoenixGame": "Phoenix: Discord oyunu Orbek'in her dakika gönderdiği sinyallerle sayar",
+"run.phoenixGame": "Phoenix: Orbek her 20 sn'de Discord'a oynadığını bildirir – Discord süreyi böyle sayar",
 "L.sunbirdInstalled": "Orbek'in Phoenix eklentisi %s Sunbird'de.",
 "L.sunbirdFail": "Eklenti Sunbird'e konulamadı: %v",
 "L.phoenixSunbird": "Discord, Sunbird ile Phoenix olarak çalışıyor – Orbek'in Phoenix eklentisi oradan bağlanır.",

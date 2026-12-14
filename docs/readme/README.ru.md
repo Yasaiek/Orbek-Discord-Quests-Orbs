@@ -28,24 +28,24 @@
 - **Обновляется сам** – Новые версии берутся из релизов GitHub и проверяются по SHA-256. 12 языков.
 - **Значки Discord (по желанию)** – Game Variety и Game Time, по образцу BadgeFarmer от rico (aboveproof). По умолчанию выключено и только когда нет заданий – против правил Discord, на свой риск.
 
-## Phoenix и Vencord: сравнение
+## Phoenix и Vencord – что где работает
 
-Что Orbek умеет сейчас в каждом Discord. ✅ работает · ⚠️ работает иначе или частично · ❌ нет.
+Что Orbek умеет сегодня в каждом Discord. &nbsp; <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> работает &nbsp; <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> иначе &nbsp; <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> нет
 
-| Что | Vencord | Phoenix (Sunbird) |
+| Функция | <img src="../../docs/img/vencord.png" width="18" height="18" align="top" alt=""> Vencord | <img src="../../docs/img/sunbird.svg" width="18" height="18" align="top" alt=""> Phoenix (Sunbird) |
 | --- | --- | --- |
-| Задания с видео | ✅ | ✅ |
-| Задания с играми | ✅ Discord сам видит запущенную игру | ⚠️ собственные heartbeat Orbek каждые ~20 с – Discord может не засчитать некоторые игры |
-| Задания с активностями | ✅ | ✅ |
-| Задания со стримом | ✅ в голосовом канале хотя бы с одним человеком | ❌ |
-| Достижения в играх / активностях | ❌ только вручную | ❌ только вручную |
-| Получение наград | ✅ нажимает кнопку «Получить» Discord; капча на тебе | ⚠️ через API Discord; при капче открывается страница заданий |
-| Окно получения со всем раундом и итогом | ✅ | ❌ только уведомления |
-| Окошко наград в Discord (вместо панели заданий) | ✅ | ⚠️ только уведомления |
-| Значки – Game Variety | ✅ | ⚠️ Discord может иначе считать события из Phoenix |
-| Значки – Game Time | ✅ показывает «Играет в…» | ⚠️ только события, без «Играет в…» |
-| Панель прогресса и кнопка в самом Discord | ➖ окно Orbek и панель инструментов Vencord | ✅ панель прогресса над аккаунтом и кнопка «Orbek» в шапке чата |
-| Установка | ✅ один клик – Orbek собирает Vencord и добавляет плагин | ⚠️ сначала установить Sunbird, потом один клик |
+| **Задания с видео** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **работает** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **работает** |
+| **Задания с играми** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **работает** – Discord думает, что игра запущена, и сам считает время | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **иначе** – каждые 20 с Orbek сообщает Discord, что ты играешь – некоторые игры Discord может не засчитать |
+| **Задания с активностями (игры внутри Discord)** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **работает** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **работает** |
+| **Задания со стримом** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **работает** – в голосовом канале, где кто-то смотрит | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **нет** |
+| **Достижения в играх и активностях** | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **нет** – делаешь сам | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **нет** – делаешь сам |
+| **Получение наград** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **работает** – Orbek нажимает «Получить» за тебя, капчу решаешь ты | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **иначе** – Orbek получает сам; если Discord просит капчу, открывает страницу заданий |
+| **Окно получения с итогом** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **работает** | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **нет** – только уведомление |
+| **Окошко наград в Discord** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **работает** | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **иначе** – только уведомление |
+| **Значок Game Variety** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **работает** | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **иначе** – Discord может считать это иначе, чем в обычном приложении |
+| **Значок Game Time** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **работает** – в профиле видно «Играет в…» | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **иначе** – засчитывается, но без «Играет в…» в профиле |
+| **Прогресс и кнопка прямо в Discord** | <img src="../../docs/img/st-na.svg" width="18" height="18" align="top" alt=""> всё в окне Orbek | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **работает** – полоска прогресса над аккаунтом и кнопка «Orbek» у чата |
+| **Установка** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **работает** – один клик – Orbek всё установит | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **иначе** – сначала Sunbird, потом один клик |
 
 ## Руководство
 

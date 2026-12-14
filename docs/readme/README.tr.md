@@ -28,24 +28,24 @@
 - **Kendini günceller** – Yeni sürümler GitHub sürümlerinden gelir ve SHA-256 ile doğrulanır. 12 dil.
 - **Discord rozetleri (isteğe bağlı)** – Game Variety ve Game Time, rico (aboveproof) tarafından BadgeFarmer'a dayanır. Varsayılan kapalı ve yalnızca görev yokken – Discord kurallarına aykırı, risk sende.
 
-## Phoenix ve Vencord karşılaştırması
+## Phoenix ve Vencord – ne nerede çalışır
 
-Orbek'in şu an her Discord'da yapabildikleri. ✅ çalışır · ⚠️ farklı ya da kısmen çalışır · ❌ yok.
+Orbek'in bugün her Discord'da yapabildikleri. &nbsp; <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> çalışır &nbsp; <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> farklı &nbsp; <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> yok
 
-| Ne | Vencord | Phoenix (Sunbird) |
+| Özellik | <img src="../../docs/img/vencord.png" width="18" height="18" align="top" alt=""> Vencord | <img src="../../docs/img/sunbird.svg" width="18" height="18" align="top" alt=""> Phoenix (Sunbird) |
 | --- | --- | --- |
-| Video görevleri | ✅ | ✅ |
-| Oyun görevleri | ✅ Discord oyunun açık olduğunu kendisi görür | ⚠️ Orbek'in kendi heartbeat'leri ~20 sn'de bir – Discord bazı oyunları saymayabilir |
-| Etkinlik görevleri | ✅ | ✅ |
-| Yayın görevleri | ✅ en az bir kişiyle ses kanalında | ❌ |
-| Oyun / etkinlik başarımları | ❌ yalnızca elle | ❌ yalnızca elle |
-| Ödül alma | ✅ Discord'un kendi Ödülü al düğmesine basar; captcha sende | ⚠️ Discord API'siyle; captcha'da görevler sayfası açılır |
-| Tüm turu ve özeti gösteren alma penceresi | ✅ | ❌ yalnızca bildirimler |
-| Discord'da ödül açılır penceresi (görev çubuğu yerine) | ✅ | ⚠️ yalnızca bildirimler |
-| Rozetler – Game Variety | ✅ | ⚠️ Discord, Phoenix'ten gelen olayları farklı sayabilir |
-| Rozetler – Game Time | ✅ “Oynuyor…” gösterir | ⚠️ yalnızca olaylar, “Oynuyor…” yok |
-| Discord içinde ilerleme paneli ve düğme | ➖ Orbek'in kendi penceresi ve Vencord araç kutusu | ✅ hesabının üstünde ilerleme paneli ve sohbet başlığında “Orbek” düğmesi |
-| Kurulum | ✅ tek tık – Orbek Vencord'u derler ve eklentisini ekler | ⚠️ önce Sunbird'ü kur, sonra tek tık |
+| **Video görevleri** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **çalışır** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **çalışır** |
+| **Oyun görevleri** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **çalışır** – Discord oyunun açık olduğunu sanır ve süreyi kendisi sayar | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **farklı** – Orbek her 20 sn'de Discord'a oynadığını bildirir – Discord bazı oyunları saymayabilir |
+| **Etkinlik görevleri (Discord içindeki oyunlar)** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **çalışır** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **çalışır** |
+| **Yayın görevleri** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **çalışır** – birinin izlediği bir ses kanalında | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **yok** |
+| **Oyun ve etkinlik başarımları** | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **yok** – bunları sen yaparsın | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **yok** – bunları sen yaparsın |
+| **Ödül alma** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **çalışır** – Orbek senin yerine “Ödülü al”a tıklar, captcha'yı sen çözersin | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **farklı** – Orbek kendisi alır; Discord captcha isterse görevler sayfasını açar |
+| **Özetli alma penceresi** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **çalışır** | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **yok** – yalnızca bildirim |
+| **Discord'da ödül penceresi** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **çalışır** | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **farklı** – yalnızca bildirim |
+| **Game Variety rozeti** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **çalışır** | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **farklı** – Discord bunu normal uygulamadan farklı sayabilir |
+| **Game Time rozeti** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **çalışır** – profilinde “Oynuyor…” görünür | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **farklı** – sayılır, ama profilde “Oynuyor…” yok |
+| **Discord'un içinde ilerleme ve düğme** | <img src="../../docs/img/st-na.svg" width="18" height="18" align="top" alt=""> her şey Orbek penceresinde | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **çalışır** – hesabının üstünde ilerleme çubuğu ve sohbetin yanında “Orbek” düğmesi |
+| **Kurulum** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **çalışır** – tek tık – Orbek her şeyi kurar | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **farklı** – önce Sunbird, sonra tek tık |
 
 ## Rehber
 

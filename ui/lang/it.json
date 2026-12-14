@@ -422,7 +422,7 @@
 "pu.restartPhx": "Discord Phoenix si chiude per un attimo e si riavvia tramite Sunbird: se sei in un canale vocale verrai disconnesso.",
 "pu.donePhx": "Fatto! Phoenix si avvia tramite Sunbird: Orbek si collega tra un attimo.",
 "pu.failPhx": "Non ha funzionato: vedi il registro nella pagina Impostazioni.",
-"run.phoenixGame": "Phoenix: Discord conta il gioco dai segnali che Orbek invia ogni minuto",
+"run.phoenixGame": "Phoenix: ogni 20 s Orbek dice a Discord che stai giocando – così Discord conta il tempo",
 "L.sunbirdInstalled": "Il plugin di Orbek per Phoenix %s è in Sunbird.",
 "L.sunbirdFail": "Impossibile mettere il plugin in Sunbird: %v",
 "L.phoenixSunbird": "Discord è in esecuzione come Phoenix con Sunbird: il plugin di Orbek per Phoenix si collega da lì.",

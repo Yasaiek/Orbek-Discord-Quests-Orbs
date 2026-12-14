@@ -422,7 +422,7 @@
 "pu.restartPhx": "Discord Feniks na chwilę się zamknie i uruchomi ponownie przez Sunbirda – jeśli jesteś na kanale głosowym, zostaniesz rozłączony.",
 "pu.donePhx": "Gotowe! Feniks uruchamia się przez Sunbirda – za chwilę Orbek się połączy.",
 "pu.failPhx": "Nie wyszło – szczegóły w dzienniku na stronie Ustawień.",
-"run.phoenixGame": "Feniks: Discord liczy grę z sygnałów, które Orbek wysyła co minutę",
+"run.phoenixGame": "Feniks: Orbek co 20 s daje znać Discordowi, że grasz – tak Discord liczy czas",
 "L.sunbirdInstalled": "Wtyczka Orbka do Feniksa %s jest w Sunbirdzie.",
 "L.sunbirdFail": "Nie udało się wrzucić wtyczki do Sunbirda: %v",
 "L.phoenixSunbird": "Discord działa jako Feniks z Sunbirdem – łączy się stamtąd wtyczka Orbka do Feniksa.",

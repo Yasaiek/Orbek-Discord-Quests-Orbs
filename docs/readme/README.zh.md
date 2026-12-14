@@ -28,24 +28,24 @@
 - **自动更新** – 新版本来自 GitHub 发布，并用 SHA-256 校验。支持 12 种语言。
 - **Discord 徽章（可选）** – Game Variety 与 Game Time，参考 rico (aboveproof) 的 BadgeFarmer。默认关闭，只在没有任务时运行——违反 Discord 规则，风险自负。
 
-## Phoenix 与 Vencord 对比
+## Phoenix 与 Vencord – 哪里能用什么
 
-Orbek 目前在两种 Discord 中能做什么。✅ 可用 · ⚠️ 方式不同或部分可用 · ❌ 没有。
+Orbek 现在在两种 Discord 中能做的事。 &nbsp; <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> 可用 &nbsp; <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> 不同 &nbsp; <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> 没有
 
-| 项目 | Vencord | Phoenix (Sunbird) |
+| 功能 | <img src="../../docs/img/vencord.png" width="18" height="18" align="top" alt=""> Vencord | <img src="../../docs/img/sunbird.svg" width="18" height="18" align="top" alt=""> Phoenix (Sunbird) |
 | --- | --- | --- |
-| 视频任务 | ✅ | ✅ |
-| 游戏任务 | ✅ Discord 自己看到游戏在运行 | ⚠️ Orbek 自己约每 20 秒发送心跳 – 部分游戏可能不被计算 |
-| 活动任务 | ✅ | ✅ |
-| 直播任务 | ✅ 在至少有一人的语音频道中 | ❌ |
-| 游戏 / 活动中的成就 | ❌ 只能手动 | ❌ 只能手动 |
-| 领取奖励 | ✅ 点击 Discord 自己的领取按钮；验证码由你完成 | ⚠️ 通过 Discord API；遇到验证码会打开任务页面 |
-| 显示整轮与汇总的领取窗口 | ✅ | ❌ 只有通知 |
-| Discord 内的奖励弹窗（代替任务栏） | ✅ | ⚠️ 只有通知 |
-| 徽章 – Game Variety | ✅ | ⚠️ Discord 可能以不同方式计算来自 Phoenix 的事件 |
-| 徽章 – Game Time | ✅ 显示“正在玩…” | ⚠️ 只有事件，没有“正在玩…” |
-| Discord 内的进度面板与按钮 | ➖ Orbek 自己的窗口和 Vencord 工具箱 | ✅ 账号上方的进度面板和聊天标题栏的“Orbek”按钮 |
-| 安装 | ✅ 一键 – Orbek 构建 Vencord 并添加插件 | ⚠️ 先安装 Sunbird，然后一键 |
+| **视频任务** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **可用** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **可用** |
+| **游戏任务** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **可用** – Discord 以为游戏在运行，自己计算时间 | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **不同** – Orbek 每 20 秒告诉 Discord 你在玩 – 部分游戏可能不被计算 |
+| **活动任务（Discord 内的游戏）** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **可用** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **可用** |
+| **直播任务** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **可用** – 在有人观看的语音频道里 | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **没有** |
+| **游戏与活动中的成就** | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **没有** – 需要你自己完成 | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **没有** – 需要你自己完成 |
+| **领取奖励** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **可用** – Orbek 替你点“领取”，验证码由你完成 | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **不同** – Orbek 自动领取；Discord 需要验证码时会打开任务页面 |
+| **带汇总的领取窗口** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **可用** | <img src="../../docs/img/st-no.svg" width="18" height="18" align="top" alt=""> **没有** – 只有通知 |
+| **Discord 内的奖励弹窗** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **可用** | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **不同** – 只有通知 |
+| **Game Variety 徽章** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **可用** | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **不同** – Discord 的计算方式可能与普通应用不同 |
+| **Game Time 徽章** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **可用** – 个人资料显示“正在玩…” | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **不同** – 会计算，但个人资料不显示“正在玩…” |
+| **Discord 内的进度与按钮** | <img src="../../docs/img/st-na.svg" width="18" height="18" align="top" alt=""> 都在 Orbek 窗口里 | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **可用** – 账号上方的进度条和聊天旁的“Orbek”按钮 |
+| **安装** | <img src="../../docs/img/st-yes.svg" width="18" height="18" align="top" alt=""> **可用** – 一键 – Orbek 全部安装 | <img src="../../docs/img/st-part.svg" width="18" height="18" align="top" alt=""> **不同** – 先装 Sunbird，然后一键 |
 
 ## 教程
 

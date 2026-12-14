@@ -422,7 +422,7 @@
 "pu.restartPhx": "Discord Phoenix 会短暂关闭并通过 Sunbird 重新启动——如果你在语音频道中，将会断开。",
 "pu.donePhx": "完成！Phoenix 正通过 Sunbird 启动——Orbek 马上就会连接。",
 "pu.failPhx": "没有成功——请查看设置页面中的日志。",
-"run.phoenixGame": "Phoenix：Discord 根据 Orbek 每分钟发送的信号计算游戏时间",
+"run.phoenixGame": "Phoenix：Orbek 每 20 秒告诉 Discord 你在玩——Discord 以此计算时间",
 "L.sunbirdInstalled": "Orbek 的 Phoenix 插件 %s 已放入 Sunbird。",
 "L.sunbirdFail": "无法将插件放入 Sunbird：%v",
 "L.phoenixSunbird": "Discord 正以带 Sunbird 的 Phoenix 运行——Orbek 的 Phoenix 插件从那里连接。",
