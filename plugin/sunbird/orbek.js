@@ -1,5 +1,5 @@
 // @description Orbek for Discord Phoenix: links Discord's Quests and Orbs with the Orbek app on this computer
-// @version 0.6.4
+// @version 0.6.5
 // @author Sówka (Yasaiek)
 // @permissions discord http
 
@@ -24,7 +24,7 @@
 (function () {
   "use strict";
 
-  const PLUGIN_VERSION = "0.6.4"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
+  const PLUGIN_VERSION = "0.6.5"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
   const CDN = "https://cdn.discordapp.com/";
   const VIDEO = ["WATCH_VIDEO", "WATCH_VIDEO_ON_MOBILE"];
   const TASK_ORDER = ["WATCH_VIDEO", "PLAY_ON_DESKTOP", "STREAM_ON_DESKTOP", "PLAY_ACTIVITY", "WATCH_VIDEO_ON_MOBILE"];

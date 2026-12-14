@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.5 (plugin 0.6.5)
+- The small window no longer shows "What's new" again: it has a browser profile of its own, so it did not know you had seen it in the panel.
+- An avatar decoration in the small window is shown on your own avatar, as on the cards, instead of an empty square.
+
 ## 0.6.4 (plugin 0.6.4)
 - The small window shows its quests again: an old mini-mode style (for a part of the panel that is long gone) stretched the Orbs picture across the whole window, so it covered the list and the window looked empty.
 - One small window at a time, in place of the panel: opening it closes the panel and any older small window; its new "Full window" button opens the panel again and the small window closes itself.

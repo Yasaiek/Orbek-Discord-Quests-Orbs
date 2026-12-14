@@ -342,6 +342,8 @@ body.still .q, body.still .mt { animation: none; }
 .mt.live { border-color: rgba(79,163,255,.75); } .mt.done { border-color: rgba(67,209,124,.45); }
 .mt .im { width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0; background: #0d0e1a; overflow: hidden; display: grid; place-items: center; }
 .mt .im img { width: 100%; height: 100%; object-fit: cover; }
+.mt .im.dec { position: relative; overflow: visible; background: none; } .mt .im.dec img { position: absolute; object-fit: contain; }
+.mt .im.dec .av { left: 15%; top: 15%; width: 70%; height: 70%; border-radius: 50%; object-fit: cover; } .mt .im.dec .dc { inset: 0; }
 .mt .tx { flex: 1; min-width: 0; }
 .mt .rn { font-weight: 650; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mt .qn { font-size: 11px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -940,6 +942,14 @@ function rewardImg(r) {
 const rewardName = (r) => (r.type === 4 && r.orbs ? t('r.orbsN', { n: fmtNum(r.orbs) }) : r.name || t('r.t' + r.type));
 
 // an avatar decoration on the user's own avatar, the way the Shop shows it (click: bigger)
+// an avatar decoration in the small list: on your own avatar, as on the cards (its film often shows nothing that small)
+function miniDeco(r) {
+  const im = el('div', 'im dec'), av = el('img', 'av'), dc = el('img', 'dc');
+  av.src = (S.user && S.user.avatar) || 'icon.svg'; av.onerror = () => { av.src = 'icon.svg'; };
+  dc.src = r.deco; dc.onerror = () => im.replaceWith(rewardImg({ ...r, deco: '' }));
+  im.append(av, dc);
+  return im;
+}
 function decoPreview(r) {
   const box = el('div', 'deco'), av = el('img', 'av'), dc = el('img', 'dc');
   av.src = (S.user && S.user.avatar) || 'icon.svg'; av.onerror = () => { av.src = 'icon.svg'; };
@@ -1220,7 +1230,7 @@ function tile(q, i) {
   c.style.animationDelay = Math.min(i, 20) * 15 + 'ms';
   c.title = q.name + ((q.rewards || []).length > 1 ? '\n' + q.rewards.map(rewardName).join(' + ') : '');
   const tx = el('div', 'tx'); tx.append(el('div', 'rn', rewardName(r0) + ((q.rewards || []).length > 1 ? ' +' + (q.rewards.length - 1) : '')), el('div', 'qn', q.game || q.name));
-  c.append(rewardImg(r0), tx, ring(q, 40));
+  c.append(r0.deco ? miniDeco(r0) : rewardImg(r0), tx, ring(q, 40));
   return c;
 }
 
@@ -1864,7 +1874,7 @@ async function tick() {
     if (gen && (MINI ? S.miniGen : S.winGen) > gen) { window.close(); return; } // a newer window took over (the small one and the panel take turns)
     if (S.closing) { window.close(); return; } // the program is quitting (from the tray too)
     if (VER && S.version !== VER) { location.reload(); return; } // Orbek was updated: load the new panel
-    if (!VER) setTimeout(whatsNew, 800);
+    if (!VER && !MINI) setTimeout(whatsNew, 800); // the small window has a browser profile of its own: "what's new" stays the panel's
     VER = S.version;
     renderUpdate(); renderPlugDialog(); if (!MINI && !askT) askT = setTimeout(() => { askT = 0; maybeAskPlugin(); }, 2500);
     await loadLang(S.lang || 'en');
