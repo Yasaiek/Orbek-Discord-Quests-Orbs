@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.5.5"
+var version = "0.5.6"
 
 const appName = "Orbek"
 
@@ -145,6 +145,7 @@ type Sync struct {
 	Desktop    bool              `json:"desktop"` // the Discord app (not a browser): games can be done
 	Plugin     string            `json:"plugin"`  // the plugin's version
 	Client     string            `json:"client"`  // "phoenix" for the Phoenix plugin (Sunbird); "" for the Vencord one
+	Focus      bool              `json:"focus"`   // the Discord window has the focus now (the Vencord plugin says it)
 	OrbTile    string            `json:"orbTile"` // Discord's Orbs pictures (from Discord's own page), when the plugin saw them
 	OrbGlyph   string            `json:"orbGlyph"`
 	OrbTiles   map[string]string `json:"orbTiles,omitempty"`   // Orbs amount → the tile Discord shows with it
@@ -197,6 +198,12 @@ type Engine struct {
 	sunbird     sunbirdState
 	sunbirdBusy bool // the Phoenix plugin is being put into Sunbird
 	cmds       []Cmd
+	// Two Discords may report at once (the regular one with Vencord and Phoenix). Orbek works with one of them,
+	// "active" (key: Sync.Client); the other only gets its events written to the log. See pickClientLocked.
+	clients   map[string]*seenClient
+	active    string
+	want      string    // the client that should become active ...
+	wantSince time.Time // ... since when (a switch waits a few seconds, so it does not flap)
 	fails      map[string]time.Time
 	autoSent   map[string]time.Time // quests handed to the plugin by "do them by themselves"
 	upd        updState
@@ -272,11 +279,92 @@ func (e *Engine) push(c Cmd) {
 	e.mu.Unlock()
 }
 
+type seenClient struct {
+	s       Sync
+	at      time.Time // its last report
+	focusAt time.Time // when it last said its window has the focus
+}
+
+func (e *Engine) freshLocked(client string, now time.Time) bool {
+	c := e.clients[client]
+	return c != nil && now.Sub(c.at) < 12*time.Second
+}
+
+// pickClientLocked: which Discord Orbek should work with. One reporting: that one. Both: the regular one
+// while its window has the focus (you use it), otherwise Phoenix (started on purpose, through Sunbird).
+func (e *Engine) pickClientLocked(now time.Time) string {
+	vc, px := e.freshLocked("", now), e.freshLocked("phoenix", now)
+	switch {
+	case vc && px:
+		if now.Sub(e.clients[""].focusAt) < 5*time.Second {
+			return ""
+		}
+		return "phoenix"
+	case px:
+		return "phoenix"
+	case vc:
+		return ""
+	}
+	return e.active
+}
+
+// vencordPluginLocked: the version of the Vencord plugin reporting now ("" when no Vencord Discord does).
+func (e *Engine) vencordPluginLocked() string {
+	if e.freshLocked("", time.Now()) {
+		return e.clients[""].s.Plugin
+	}
+	return ""
+}
+
+// clientsLocked: every Discord reporting now, for the panel.
+func (e *Engine) clientsLocked() []map[string]any {
+	now := time.Now()
+	out := []map[string]any{}
+	for _, k := range []string{"phoenix", ""} {
+		if e.freshLocked(k, now) {
+			out = append(out, map[string]any{"client": k, "plugin": e.clients[k].s.Plugin, "active": k == e.active})
+		}
+	}
+	return out
+}
+
 // onSync takes a report of the plugin and returns what it should do.
 func (e *Engine) onSync(s Sync) map[string]any {
 	e.mu.Lock()
 	defer e.mu.Unlock()
-	if !e.connectedLocked() {
+	now := time.Now()
+	wasConnected := e.connectedLocked()
+	if e.clients == nil {
+		e.clients = map[string]*seenClient{}
+	}
+	c := e.clients[s.Client]
+	if c == nil {
+		c = &seenClient{}
+		e.clients[s.Client] = c
+	}
+	c.s, c.at = s, now
+	if s.Focus {
+		c.focusAt = now
+	}
+	if e.plugWait != "" && s.Client == "" && !newer(e.plugWait, s.Plugin) {
+		e.plugWait = "" // the regular Discord runs the installed plugin now
+	}
+	if w := e.pickClientLocked(now); w != e.active {
+		if !e.freshLocked(e.active, now) {
+			e.switchClientLocked(w)
+		} else if w != e.want {
+			e.want, e.wantSince = w, now
+		} else if now.Sub(e.wantSince) >= 4*time.Second {
+			e.switchClientLocked(w)
+		}
+	} else {
+		e.want = e.active
+	}
+	if s.Client != e.active { // the other Discord: its log lines only, nothing to do for it
+		e.noteEventsLocked(s.Events)
+		return e.replyLocked([]Cmd{})
+	}
+	if !wasConnected {
 		name := ""
 		if s.User != nil {
 			name = s.User.Name
@@ -287,9 +375,6 @@ func (e *Engine) onSync(s Sync) map[string]any {
 		s.Quests[i].Icon, s.Quests[i].Hero = realAsset(s.Quests[i].Icon), realAsset(s.Quests[i].Hero)
 	}
 	e.last, e.lastAt = s, time.Now()
-	if e.plugWait != "" && !newer(e.plugWait, s.Plugin) {
-		e.plugWait = "" // Discord runs the installed plugin now
-	}
 	if len(s.ClaimDebug) > 2 {
 		os.WriteFile(filepath.Join(e.dir, "claim-debug.json"), s.ClaimDebug, 0o644)
 	}
@@ -312,7 +397,34 @@ func (e *Engine) onSync(s Sync) map[string]any {
 			e.saveSettings()
 		}
 	}
-	for _, ev := range s.Events {
+	e.noteEventsLocked(s.Events)
+	e.autoQueueLocked()
+	cmds := e.cmds
+	e.cmds = nil
+	if cmds == nil {
+		cmds = []Cmd{}
+	}
+	return e.replyLocked(cmds)
+}
+
+// switchClientLocked: Orbek works with another Discord from now on.
+func (e *Engine) switchClientLocked(to string) {
+	from := e.active
+	e.active, e.want = to, to
+	if c := e.clients[to]; c != nil {
+		e.last, e.lastAt = c.s, c.at
+	}
+	if e.freshLocked(from, time.Now()) { // both are on: say which one Orbek uses now
+		if to == "phoenix" {
+			e.log.Info("L.usePhoenix")
+		} else {
+			e.log.Info("L.useVencord")
+		}
+	}
+}
+
+func (e *Engine) noteEventsLocked(evs []Event) {
+	for _, ev := range evs {
 		switch ev.K {
 		case "start":
 			e.log.Info("L.runStart", ev.Name)
@@ -336,15 +448,47 @@ func (e *Engine) onSync(s Sync) map[string]any {
 			e.log.OK("L.claimAllDone")
 		case "claimNone":
 			e.log.Info("L.claimNothing")
+		case "claimHand":
+			e.log.Info("L.claimHand", ev.Name)
+		case "claimFail":
+			e.log.Warn("L.claimFail", ev.Name, ev.Msg)
 		}
 	}
-	e.autoQueueLocked()
-	cmds := e.cmds
-	e.cmds = nil
-	if cmds == nil {
-		cmds = []Cmd{}
-	}
+}
+
+func (e *Engine) replyLocked(cmds []Cmd) map[string]any {
 	return map[string]any{"cmds": cmds, "auto": e.set.AutoMode, "parallel": e.set.Parallel, "autoClick": e.set.ClickSelf, "fastClose": e.set.FastClose, "questBar": e.set.QuestBar, "pop": map[string]any{"new": e.set.PopNew, "every": popEvery(e.set), "min": e.set.PopMin, "exp": e.set.PopExp, "expHours": max(1, e.set.ExpiryHours)}, "refresh": e.set.RefreshMin, "lang": curLang.Load()}
+}
+
+// maxRuns: how many quests run at once. The setting, but never more than 10 ("all" included): more at once
+// only makes Discord rate-limit everything (the plugins keep the same cap).
+func maxRuns(setting int) int {
+	if setting <= 0 || setting > 10 {
+		return 10
+	}
+	return setting
+}
+
+// stopAllLocked: "Stop all" – what runs and waits now is not handed out again by the automat for a while
+// (before, the queued ones came back after 2 minutes).
+func (e *Engine) stopAllLocked() {
+	now := time.Now()
+	for _, c := range e.clients {
+		for _, r := range c.s.Runs {
+			e.fails[r.ID] = now
+		}
+		for _, id := range c.s.Queue {
+			e.fails[id] = now
+		}
+	}
+	for _, r := range e.last.Runs {
+		e.fails[r.ID] = now
+	}
+	for _, id := range e.last.Queue {
+		e.fails[id] = now
+	}
+	e.last.Runs, e.last.Queue = nil, nil // the panel shows them stopped at once; the plugin confirms in a second
+	e.cmds = append(e.cmds, Cmd{Op: "stopAll"})
 }
 
 // desktopTask: done by the Discord app on the computer itself.
@@ -355,10 +499,17 @@ func (e *Engine) autoQueueLocked() {
 	if !e.set.AutoMode || !e.set.AutoAll || len(e.last.Queue) > 0 || len(e.cmds) > 0 || !e.last.Loaded {
 		return
 	}
-	if e.set.Parallel > 0 && len(e.last.Runs) >= e.set.Parallel {
+	if len(e.last.Runs) >= maxRuns(e.set.Parallel) {
 		return
 	}
 	running := map[string]bool{}
+	for k, c := range e.clients {
+		if k == e.active || e.freshLocked(k, time.Now()) { // also what the other Discord still does
+			for _, r := range c.s.Runs {
+				running[r.ID] = true
+			}
+		}
+	}
 	for _, r := range e.last.Runs {
 		running[r.ID] = true
 	}
@@ -559,7 +710,8 @@ func (e *Engine) plugWaitLocked() string {
 // plugStuckLocked: installed a while ago, but Discord still runs the old plugin (Discord not restarted,
 // or it loads Vencord from somewhere else).
 func (e *Engine) plugStuckLocked() bool {
-	return e.plugWait != "" && time.Since(e.plugWaitAt) >= 3*time.Minute && e.connectedLocked() && newer(e.plugWait, e.last.Plugin)
+	vp := e.vencordPluginLocked()
+	return e.plugWait != "" && time.Since(e.plugWaitAt) >= 3*time.Minute && vp != "" && newer(e.plugWait, vp)
 }
 
 // realAsset: a picture's address, or "" when it is not a real picture (Discord fills some quests'

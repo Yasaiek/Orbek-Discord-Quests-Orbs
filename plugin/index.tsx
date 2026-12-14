@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.5.2";
+const PLUGIN_VERSION = "0.5.3";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -209,6 +209,14 @@ function findOrbIcon() {
     } catch (e) { console.error(TAG, "orb icon", e); }
 }
 
+// one list read at a time; the link with Orbek never waits for it (with many quests at once Discord queues its
+// requests, and a sync loop waiting for the list did not even get "Stop all" any more)
+let loading: Promise<void> | null = null;
+function loadSoon() {
+    loading ??= load().finally(() => { loading = null; });
+    return loading;
+}
+
 async function load() {
     lastLoad = Date.now();
     for (const q of fromStore()) known.set(q.id, q);
@@ -246,7 +254,7 @@ function mergeLive() {
 
 // ---------- automat ----------
 
-interface Run { id: string; task: string; progress: number; progressAt: number; note: string; since: number; stop: () => void; }
+interface Run { id: string; task: string; progress: number; progressAt: number; note: string; since: number; stop: () => void; ended?: boolean; }
 const runs = new Map<string, Run>();
 const queue: string[] = [];
 let autoAllowed = false, maxParallel = 1; // 0 = bez limitu
@@ -266,7 +274,8 @@ async function api<T>(send: () => Promise<T>, stopped: () => boolean = () => fal
         } catch (e: any) {
             if (e?.status !== 429 || i >= 6 || stopped()) throw e;
             const s = Number(e?.body?.retry_after ?? 0);
-            await sleep(Math.min(60, s > 0 ? s : 2 ** (i + 1)) * 1000 + 500 + Math.random() * 1500);
+            const until = Date.now() + Math.min(60, s > 0 ? s : 2 ** (i + 1)) * 1000 + 500 + Math.random() * 1500;
+            while (Date.now() < until && !stopped()) await sleep(Math.min(500, until - Date.now())); // "Stop" ends the wait
             if (stopped()) throw e;
         }
     }
@@ -1055,6 +1064,18 @@ async function runActivity(q: Quest, run: Run, stopped: () => boolean) {
     }
 }
 
+// Stopping is at once: the quest leaves the list (and Orbek's panel) right away, while its last request to
+// Discord, if one is still out, ends in the background (Discord may hold it while it rate-limits).
+const ending = new Set<string>(); // stopped, still winding down: not started again until then
+function endRun(run: Run) {
+    if (run.ended) return;
+    run.ended = true;
+    run.stop();
+    if (runs.get(run.id) === run) runs.delete(run.id);
+    ending.add(run.id);
+    say("stop", known.get(run.id) ?? ({ id: run.id, name: "" } as Quest));
+}
+
 async function runOne(q0: Quest) {
     let stop = false;
     const run: Run = { id: q0.id, task: q0.task, progress: q0.progress, progressAt: Date.now(), note: "", since: Date.now(), stop: () => { stop = true; } };
@@ -1069,20 +1090,21 @@ async function runOne(q0: Quest) {
         else if (q.task === "PLAY_ACTIVITY") await runActivity(q, run, () => stop);
         else throw new Error("tego rodzaju zadania plugin nie umie wykonać");
         if (stop) {
-            say("stop", q);
+            if (!run.ended) say("stop", q);
         } else {
             known.set(q.id, { ...(known.get(q.id) ?? q), progress: q.target, completedAt: Date.now() });
             say("done", q);
             // Discord's own quest list must learn it too: a video is done through the API, so its card on the
             // Quests page still says "Watch video" (no "Claim reward" button) until that list is reloaded
             discordReload();
-            setTimeout(load, 5000); // potwierdź na liście Discorda
+            setTimeout(loadSoon, 5000); // potwierdź na liście Discorda
         }
     } catch (e: any) {
-        console.error(TAG, q0.name, e);
-        say(stop ? "stop" : "fail", q0, errText(e));
+        if (!stop) console.error(TAG, q0.name, e);
+        if (!run.ended) say(stop ? "stop" : "fail", q0, errText(e));
     } finally {
-        runs.delete(q0.id);
+        if (runs.get(q0.id) === run) runs.delete(q0.id);
+        if (run.ended) ending.delete(q0.id);
         pump();
     }
 }
@@ -1090,14 +1112,17 @@ async function runOne(q0: Quest) {
 // uruchamia z kolejki tyle zadań naraz, ile pozwala ustawienie (stream zawsze jeden)
 // One start every few seconds: 30 quests started in one second made Discord answer "rate limited" to most of them.
 const START_GAP = 3000;
+// A cap above the "Quests at once" setting ("all" included): more at once only makes Discord rate-limit everything.
+const MAX_RUNS = 10;
+const runLimit = () => Math.min(maxParallel > 0 ? maxParallel : MAX_RUNS, MAX_RUNS);
 let lastStart = 0, pumpT: any = 0;
 function pump() {
     clearTimeout(pumpT); pumpT = 0;
     if (!autoAllowed) return;
     for (let i = 0; i < queue.length;) {
-        if (maxParallel > 0 && runs.size >= maxParallel) return;
+        if (runs.size + ending.size >= runLimit()) return;
         const q = known.get(queue[i]);
-        if (!q || q.completedAt || (q.expiresAt && q.expiresAt <= Date.now()) || runs.has(q.id)) {
+        if (!q || q.completedAt || (q.expiresAt && q.expiresAt <= Date.now()) || runs.has(q.id) || ending.has(q.id)) {
             queue.splice(i, 1);
             continue;
         }
@@ -1115,7 +1140,8 @@ function pump() {
 
 function stopAll() {
     queue.length = 0;
-    for (const r of runs.values()) r.stop();
+    clearTimeout(pumpT); pumpT = 0;
+    for (const r of [...runs.values()]) endRun(r);
 }
 
 // ---------- połączenie z Orbkiem ----------
@@ -1124,7 +1150,7 @@ async function doCmd(c: any) {
     const q = c.id ? known.get(c.id) : undefined;
     switch (c.op) {
         case "refresh":
-            await load();
+            await loadSoon();
             break;
         case "enroll":
             if (!q) break;
@@ -1138,7 +1164,7 @@ async function doCmd(c: any) {
         case "stop": {
             const i = queue.indexOf(c.id);
             if (i >= 0) queue.splice(i, 1);
-            else runs.get(c.id)?.stop();
+            else { const r = runs.get(c.id); if (r) endRun(r); }
             break;
         }
         case "stopAll":
@@ -1161,7 +1187,7 @@ let alive = false, lastOk = 0;
 async function tick() {
     if (!alive) return;
     try {
-        if (!lastLoad || Date.now() - lastLoad > refreshMs) await load();
+        if (!lastLoad || Date.now() - lastLoad > refreshMs) void loadSoon(); // never waited for: see loadSoon
         mergeLive();
         findOrbIcon();
         fetchDecos();
@@ -1169,6 +1195,7 @@ async function tick() {
         const body = JSON.stringify({
             v: 1,
             plugin: PLUGIN_VERSION,
+            focus: document.hasFocus(), // you use this Discord now: Orbek picks it when Phoenix runs too
             user: me ? { id: me.id, name: (me as any).globalName ?? me.username, avatar: me.getAvatarURL?.(undefined, 128) ?? "" } : null,
             quests: [...known.values()].map(withDecos),
             loaded, err: loadErr, orbs,
@@ -1192,7 +1219,9 @@ async function tick() {
             document.documentElement.classList.toggle("orbek-nobar", barSwap);
             maxParallel = Math.max(0, Number(res.parallel ?? 1));
             if (!autoAllowed && (runs.size || queue.length)) stopAll();
-            for (const c of res.cmds ?? []) await doCmd(c);
+            // not one after another: a slow one (a list read, an enroll Discord holds back) must not hold up
+            // the next, above all "Stop" (stop, stopAll and run do their part at once, before any wait)
+            for (const c of res.cmds ?? []) doCmd(c).catch(e => console.warn(TAG, c.op, e));
             claimToast();
         } else if (Date.now() - lastOk > 30_000 && (runs.size || queue.length)) {
             stopAll(); // Orbek zniknął – nic nie robimy na ślepo

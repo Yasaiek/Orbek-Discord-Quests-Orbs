@@ -1,5 +1,5 @@
 // @description Orbek for Discord Phoenix: links Discord's Quests and Orbs with the Orbek app on this computer
-// @version 0.5.2
+// @version 0.5.3
 // @author Sówka (Yasaiek)
 // @permissions discord http
 
@@ -15,14 +15,16 @@
 //              Discord's desktop app sends while it sees the game running (Vencord makes Discord see a game
 //              instead; Phoenix has no game list to add one to)
 //   stream     not on Phoenix yet: there is no stream to point the quest at
-//   claim      Discord takes a claim only from a person's click: the quests page opens, you click there
+//   claim      with Orbek's "click Claim reward by itself" on: POST /quests/<id>/claim-reward, one at a time with a
+//              pause. When Discord wants a captcha (a plugin cannot solve it) or refuses, the Quests page opens and
+//              you click there; with that setting off, always so.
 // Requests go through Phoenix's own HTTP client with its session; the account's token never reaches this code.
 // Discord forbids this kind of automation – it may take rewards away or block the account.
 
 (function () {
   "use strict";
 
-  const PLUGIN_VERSION = "0.5.2"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
+  const PLUGIN_VERSION = "0.5.3"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
   const CDN = "https://cdn.discordapp.com/";
   const VIDEO = ["WATCH_VIDEO", "WATCH_VIDEO_ON_MOBILE"];
   const TASK_ORDER = ["WATCH_VIDEO", "PLAY_ON_DESKTOP", "STREAM_ON_DESKTOP", "PLAY_ACTIVITY", "WATCH_VIDEO_ON_MOBILE"];
@@ -121,6 +123,13 @@
 
   const known = new Map();
   let loaded = false, loadErr = "", orbs = null, lastLoad = 0, refreshMs = 10 * 60_000, user = null;
+
+  // one list read at a time, never waited for by the link with Orbek (see the Vencord plugin's loadSoon)
+  let loading = null;
+  function loadSoon() {
+    if (!loading) loading = load().catch(() => {}).finally(() => { loading = null; });
+    return loading;
+  }
 
   async function load() {
     lastLoad = Date.now();
@@ -228,6 +237,17 @@
     }
   }
 
+  // stopping is at once: the quest leaves the list right away, its last request ends in the background
+  const ending = new Set();
+  function endRun(run) {
+    if (run.ended) return;
+    run.ended = true;
+    run.stop();
+    if (runs.get(run.id) === run) runs.delete(run.id);
+    ending.add(run.id);
+    say("stop", known.get(run.id) || { id: run.id, name: "" });
+  }
+
   async function runOne(q0) {
     let stop = false;
     const run = { id: q0.id, task: q0.task, progress: q0.progress, progressAt: Date.now(), note: "", since: Date.now(), stop: () => { stop = true; } };
@@ -241,37 +261,85 @@
       if (VIDEO.includes(q.task)) await runVideo(q, run, () => stop);
       else if (q.task === "PLAY_ON_DESKTOP") await runDesktop(q, run, () => stop);
       else if (q.task === "PLAY_ACTIVITY") await runActivity(q, run, () => stop);
-      if (stop) say("stop", q);
+      if (stop) { if (!run.ended) say("stop", q); }
       else {
         known.set(q.id, Object.assign({}, known.get(q.id) || q, { progress: q.target, completedAt: Date.now() }));
         say("done", q);
         lastLoad = Date.now() - refreshMs + 5000; // confirm on Discord's list in a moment
       }
     } catch (e) {
-      warn(q0.name, errText(e));
-      say(stop ? "stop" : "fail", q0, errText(e));
+      if (!stop) warn(q0.name, errText(e));
+      if (!run.ended) say(stop ? "stop" : "fail", q0, errText(e));
     } finally {
-      runs.delete(q0.id);
+      if (runs.get(q0.id) === run) runs.delete(q0.id);
+      if (run.ended) ending.delete(q0.id);
       pump();
     }
   }
 
+  // a cap above "Quests at once" ("all" included), and one start every few seconds: more at once only makes
+  // Discord rate-limit everything
+  const MAX_RUNS = 10, START_GAP = 3000;
+  const runLimit = () => Math.min(maxParallel > 0 ? maxParallel : MAX_RUNS, MAX_RUNS);
+  let lastStart = 0;
   function pump() {
     if (!autoAllowed) return;
     for (let i = 0; i < queue.length;) {
-      if (maxParallel > 0 && runs.size >= maxParallel) return;
+      if (runs.size + ending.size >= runLimit()) return;
       const q = known.get(queue[i]);
-      if (!q || q.completedAt || (q.expiresAt && q.expiresAt <= Date.now()) || runs.has(q.id)) { queue.splice(i, 1); continue; }
+      if (!q || q.completedAt || (q.expiresAt && q.expiresAt <= Date.now()) || runs.has(q.id) || ending.has(q.id)) { queue.splice(i, 1); continue; }
+      if (Date.now() - lastStart < START_GAP) return; // the loop comes back every second or two
+      lastStart = Date.now();
       queue.splice(i, 1);
       runOne(q);
     }
   }
-  function stopAll() { queue.length = 0; for (const r of runs.values()) r.stop(); }
+  function stopAll() { queue.length = 0; for (const r of [...runs.values()]) endRun(r); }
 
   // ---- the quests page: claims are a person's click ----
   function openQuests() {
     try { phoenix.ui.openUrl && phoenix.ui.openUrl("discord://-/quest-home"); } catch (e) { warn("open quests:", errText(e)); }
   }
+  // claiming through the API (see the top): one by one with a pause, since many claims in a row bring a captcha;
+  // at the first captcha the rest are left to your click on the Quests page, not tried again and again
+  let autoClick = true, claiming = false;
+  const CLAIM_BODY = { platform: 0, location: 11, is_targeted: false, metadata_raw: null, metadata_sealed: null, traffic_metadata_raw: null, traffic_metadata_sealed: null };
+  async function claimAll(ids) {
+    if (claiming) return;
+    const now = Date.now();
+    const list = (ids && ids.length ? ids : [...known.keys()]).map((id) => known.get(id))
+      .filter((q) => q && q.completedAt && !q.claimedAt && !(q.expiresAt && q.expiresAt <= now));
+    if (!list.length) { say("claimNone"); return; }
+    if (!autoClick) { claimHint(list.length); return; }
+    claiming = true;
+    let got = 0, hand = 0;
+    try {
+      for (let i = 0; i < list.length; i++) {
+        const q = list[i];
+        if (i) await sleep(5000 + Math.random() * 3000);
+        try {
+          await api("POST", `/quests/${q.id}/claim-reward`, CLAIM_BODY);
+          known.set(q.id, Object.assign({}, known.get(q.id) || q, { claimedAt: Date.now() }));
+          say("claimed", q);
+          got++;
+        } catch (e) {
+          const b = e.body || {};
+          if (b.captcha_sitekey || b.captcha_key || b.captcha_service) {
+            for (const r of list.slice(i)) say("claimHand", r); // a captcha: these by your click
+            hand += list.length - i;
+            break;
+          }
+          say("claimFail", q, errText(e));
+          hand++;
+          if (e.status === 429) await sleep(Math.min(60, Number(b.retry_after) || 5) * 1000);
+        }
+      }
+    } finally { claiming = false; }
+    if (got) lastLoad = Date.now() - refreshMs + 3000; // Discord's list (and Orbs) again in a moment
+    if (hand) claimHint(hand);
+    else say("claimAllDone");
+  }
+
   let toldClaim = 0;
   function claimHint(n) {
     if (Date.now() - toldClaim < 5000) return;
@@ -301,7 +369,7 @@
   async function doCmd(c) {
     const q = c.id ? known.get(c.id) : undefined;
     switch (c.op) {
-      case "refresh": await load(); break;
+      case "refresh": await loadSoon(); break;
       case "enroll":
         if (!q) break;
         try { await enroll(q); say("enrolled", q); } catch (e) { say("enrollFail", q, errText(e)); }
@@ -311,10 +379,10 @@
         for (const id of c.ids || []) if (!queue.includes(id) && !runs.has(id)) queue.push(id);
         pump();
         break;
-      case "stop": { const i = queue.indexOf(c.id); if (i >= 0) queue.splice(i, 1); else if (runs.get(c.id)) runs.get(c.id).stop(); break; }
+      case "stop": { const i = queue.indexOf(c.id); if (i >= 0) queue.splice(i, 1); else if (runs.get(c.id)) endRun(runs.get(c.id)); break; }
       case "stopAll": stopAll(); break;
       case "show": openQuests(); break;
-      case "claim": claimHint(c.ids ? c.ids.length : 1); break;
+      case "claim": claimAll(c.ids && c.ids.length ? c.ids : c.id ? [c.id] : []); break;
     }
   }
 
@@ -331,7 +399,7 @@
 
   let alive = true, lastOk = 0;
   async function tick() {
-    if (!lastLoad || Date.now() - lastLoad > refreshMs) await load();
+    if (!lastLoad || Date.now() - lastLoad > refreshMs) loadSoon(); // never waited for
     const body = JSON.stringify({
       v: 1, plugin: PLUGIN_VERSION, client: "phoenix",
       user, quests: [...known.values()], loaded, err: loadErr, orbs,
@@ -346,8 +414,9 @@
       if (Number(res.refresh) >= 1) refreshMs = Number(res.refresh) * 60_000;
       if (res.pop) pop = { new: res.pop.new !== false, min: Math.max(0, Number(res.pop.min) || 0) };
       maxParallel = Math.max(0, Number(res.parallel == null ? 1 : res.parallel));
+      autoClick = res.autoClick !== false;
       if (!autoAllowed && (runs.size || queue.length)) stopAll();
-      for (const c of res.cmds || []) await doCmd(c);
+      for (const c of res.cmds || []) doCmd(c).catch((e) => warn(c.op, errText(e))); // a slow one must not hold up "Stop"
       if (res.questBar !== false) rewardsNotice();
     } else if (Date.now() - lastOk > 30_000 && (runs.size || queue.length)) {
       stopAll(); // Orbek is gone: nothing is done blind

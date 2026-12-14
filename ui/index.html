@@ -26,6 +26,11 @@ aside { width: 224px; flex-shrink: 0; background: var(--side); backdrop-filter: 
 .brand { display: flex; align-items: center; gap: 10px; padding: 2px 8px 20px; font: 700 20px var(--display); letter-spacing: -.01em; }
 .brand img { width: 36px; height: 36px; filter: drop-shadow(0 4px 14px rgba(var(--a2-rgb),.5)); }
 .brand small { display: block; font: 500 11px var(--display); color: var(--dim); letter-spacing: .02em; }
+/* the Discord Orbek works with: its icon on Orbek's logo and its name up by "Orbek", like a power */
+.blogo { position: relative; flex-shrink: 0; display: flex; }
+.blogo .cli { position: absolute; right: -5px; bottom: -4px; width: 19px; height: 19px; padding: 2px; border-radius: 7px; background: #0d0e18; box-shadow: 0 0 0 2px var(--side), 0 3px 8px rgba(0,0,0,.5); filter: none; object-fit: contain; }
+.bname { white-space: nowrap; }
+.bname sup { margin-left: 3px; font: 700 9.5px var(--display); letter-spacing: .02em; vertical-align: 1.05em; color: rgb(var(--a2-rgb)); white-space: nowrap; }
 nav { display: flex; flex-direction: column; gap: 2px; }
 nav button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 9px 12px; border: 0; border-radius: 9px; background: none; color: var(--sub); cursor: pointer; text-align: left; position: relative; transition: background .15s, color .15s; }
 nav button:hover { background: rgba(255,255,255,.04); color: var(--text); }
@@ -38,6 +43,9 @@ nav .dot { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; backg
 .conn::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
 .conn.ok { color: var(--ok); background: rgba(67,209,124,.1); } .conn.off { color: var(--warn); background: rgba(240,178,50,.1); }
 .who { display: flex; align-items: center; gap: 8px; } .who img { width: 24px; height: 24px; border-radius: 50%; }
+/* the Discord Orbek works with picks the theme by itself: one for Vencord, one for Phoenix (see themeKey) */
+.mode-note { color: var(--dim); font-size: 11.5px; line-height: 1.35; }
+body, nav button.on, .seg button.on, .sw:checked, .track div { transition: background .4s, box-shadow .4s; }
 
 main { flex: 1; overflow-y: auto; padding: 26px 30px 44px; }
 .page { display: none; animation: fade .28s var(--ease); max-width: 1500px; } .page.on { display: block; }
@@ -385,6 +393,7 @@ select { background: var(--card2); color: var(--text); border: 1px solid var(--l
 .thm { appearance: none; font: inherit; color: var(--sub); display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 11px; border: 1px solid var(--line); background: var(--card2); cursor: pointer; text-align: left; transition: border-color .2s, color .2s, transform .15s, background .2s; }
 .thm:hover { color: var(--text); transform: translateY(-1px); background: var(--card3); }
 .thm.on { color: var(--text); font-weight: 600; border-color: rgba(var(--a2-rgb), .75); box-shadow: inset 0 0 0 1px rgba(var(--a2-rgb), .35), 0 8px 20px -12px rgba(var(--a2-rgb), .8); }
+.thfor { display: flex; align-items: center; gap: 10px; margin: 2px 0 10px; color: var(--sub); font-size: 13px; }
 .thm i { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.22); }
 .wsel { flex-wrap: wrap; }
 .alpha { display: flex; align-items: center; gap: 10px; } .alpha input[type=range] { width: 180px; accent-color: var(--a2); }
@@ -490,7 +499,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5865f2"/><stop offset="1" stop-color="#b38cff"/></linearGradient></defs></svg>
 <aside>
-  <div class="brand"><img src="icon.svg" alt=""><span>Orbek<small data-i="brand.sub"></small></span></div>
+  <div class="brand"><span class="blogo"><img src="icon.svg" alt=""><img class="cli" id="brandCli" alt="" hidden></span><span><span class="bname">Orbek<sup id="brandSup" hidden></sup></span><small data-i="brand.sub"></small></span></div>
   <nav>
     <button data-p="quests" class="on"><i data-ic="quests"></i><span data-i="nav.quests"></span><span class="cnt" id="navCnt" hidden></span></button>
     <button data-p="setup"><i data-ic="setup"></i><span data-i="nav.setup"></span><span class="dot" id="navSetup" hidden></span></button>
@@ -501,6 +510,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
   <button type="button" class="supnav" id="supNav"><span class="supcup">☕</span><span data-i="sup.nav"></span><i class="suphrt">♥</i></button>
   <div class="side-foot">
     <span class="conn off" id="conn"></span>
+    <span class="mode-note" id="modeNote" hidden></span>
     <div class="who" id="who" hidden><img id="whoImg" alt=""><span id="whoName"></span></div>
   </div>
 </aside>
@@ -628,6 +638,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
     <div class="card" id="ambCard">
       <h3><i data-ic="spark"></i><span data-i="amb.title"></span></h3>
       <div class="row th-head"><span><span data-i="amb.theme"></span><small data-i="amb.themeHint"></small></span></div>
+      <div class="thfor"><span data-i="amb.themeFor"></span><div class="seg" id="themeFor"></div></div>
       <div class="themes" id="themeList"></div>
       <label class="row"><span><span data-i="amb.fx"></span><small data-i="amb.fxHint"></small></span><input type="checkbox" class="sw" data-amb="fx"></label>
       <div id="ambMore">
@@ -1069,6 +1080,7 @@ function render(force) {
   renderKpis(orbIcon);
   const openN = S.quests.filter(open).length; $('navCnt').hidden = !openN; $('navCnt').textContent = openN;
   $('conn').className = 'conn ' + (S.connected ? 'ok' : 'off'); $('conn').textContent = S.connected ? t('conn.ok') : t('conn.off');
+  renderMode();
   $('who').hidden = !(S.connected && S.user);
   if (S.user) { $('whoName').textContent = S.user.name; $('whoImg').src = S.user.avatar || 'icon.svg'; }
   $('setupCard').hidden = S.connected || !!S.phoenix; $('navSetup').hidden = S.connected;
@@ -1453,13 +1465,23 @@ function plugDialog(auto, kind) {
   yes.prepend(icon('download'));
   const close = () => { d.remove(); plugDlg = null; };
   no.onclick = () => { if (auto) try { localStorage.setItem(phx ? 'orbek.plugAskPhx' : 'orbek.plugAsk', to); } catch (e) {} close(); };
-  yes.onclick = () => {
-    op({ op: phx ? 'sunbirdInstall' : 'pluginInstall' }); plugDlg.started = Date.now(); text.textContent = t('inst.running'); warn.hidden = true;
+  const finish = (msg, good) => { // the end of it in the window, with an OK
+    text.textContent = msg; text.className = good ? 'okc' : 'bad'; steps.hidden = true; log.hidden = true; acts.textContent = '';
+    const b = el('button', 'btn pri', 'OK'); b.onclick = close; acts.append(b);
+  };
+  yes.onclick = async () => {
+    plugDlg.started = Date.now(); text.textContent = t('inst.running'); warn.hidden = true;
     if (!phx) { steps.hidden = false; log.hidden = false; }
     acts.textContent = '';
+    const r = await op({ op: phx ? 'sunbirdInstall' : 'pluginInstall' }).catch(() => null);
+    if (!plugDlg) return;
+    if (r && r.ok) return;
+    if (r && r.err === 'current') finish(t('pu.current'), true); // Discord runs the newest plugin already
+    else if (!(r && r.err === 'busy') && !(S.setup || {}).running) finish(t('pu.notStarted'), false);
   };
+
   acts.append(no, yes); box.append(h, ver, text, warn, steps, log, acts); d.append(box); document.body.append(d);
-  plugDlg = { d, steps, log, text, acts, started: 0, close, phx };
+  plugDlg = { d, steps, log, text, acts, started: 0, close, phx, finish };
 }
 function renderPlugDialog() {
   if (!plugDlg || !plugDlg.started) return;
@@ -1484,12 +1506,32 @@ function renderPlugDialog() {
   }
   const lines = st.lines || [], k = lines.length + (lines[lines.length - 1] || '');
   if (log.dataset.k !== k) { log.dataset.k = k; log.textContent = lines.slice(-14).join('\n'); log.scrollTop = log.scrollHeight; }
+  if (Date.now() - plugDlg.started > 20000 && !st.running && !st.done && !st.err && !(st.steps || []).length && !acts.childNodes.length) { plugDlg.finish(t('pu.notStarted'), false); return; }
   if (Date.now() - plugDlg.started > 1500 && !st.running && (st.done || st.err) && !acts.childNodes.length) {
     text.textContent = st.err ? t('inst.failed', { e: st.err }) : t('pu.done');
     text.className = st.err ? 'bad' : 'okc';
     const ok = el('button', 'btn pri', 'OK'); ok.onclick = plugDlg.close; acts.append(ok);
   }
 }
+// the mode: which Discord Orbek works with (Orbek picks it by itself, see pickClientLocked in engine.go).
+// It sets the colours (Phoenix: fire, Vencord: blurple) and what the panel offers (no Vencord updates on Phoenix).
+let MODE = ''; // 'vc' | 'phx' (the theme code reads it for the colours)
+function renderMode() {
+  const phx = S.connected ? S.client === 'phoenix' : !!S.phoenix;
+  const m = S.connected || S.phoenix ? (phx ? 'phx' : 'vc') : MODE || 'vc';
+  if (m !== MODE) { MODE = m; document.documentElement.classList.toggle('mode-phx', m === 'phx'); if (window.ambMode) window.ambMode(m); }
+  const sup = $('brandSup'), ic = $('brandCli'), note = $('modeNote'), cl = S.clients || [];
+  const on = !!(S.connected || S.phoenix), act = cl.find((c) => c.active), other = cl.find((c) => !c.active);
+  sup.hidden = ic.hidden = !on;
+  sup.textContent = m === 'phx' ? 'Phoenix (Sunbird)' : 'Vencord';
+  const src = m === 'phx' ? 'clients/sunbird.svg' : 'clients/vencord.png';
+  if (ic.getAttribute('src') !== src) ic.src = src;
+  const hint = t(m === 'phx' ? 'mode.phxHint' : 'mode.vcHint') + (act && act.plugin ? ' · v' + act.plugin : '');
+  sup.title = ic.title = hint;
+  note.hidden = !other;
+  if (other) note.textContent = t(other.client === 'phoenix' ? 'mode.alsoPhx' : 'mode.alsoVc', { v: other.plugin || '?' });
+}
+
 // once per new plugin version: ask whether to update it now
 function maybeAskPlugin() {
   if (plugDlg || document.querySelector('.dlg')) return;
@@ -1585,7 +1627,7 @@ setInterval(setIdle, 2000); setIdle();
 (() => {
 if (MINI) return; // the small window stays plain
 // ---------- themes and atmosphere (the same as in Loorek): colours, weather that piles up (rake it with the mouse), the real day and night ----------
-const AMB = { theme: 'orbek', fx: false, weather: 'auto', pile: true, amount: 100, sky: true, deco: true }; // weather is off until the user turns it on
+const AMB = { theme: 'orbek', themePhx: 'phoenix', fx: false, weather: 'auto', pile: true, amount: 100, sky: true, deco: true }; // weather is off until the user turns it on
 try { Object.assign(AMB, JSON.parse(localStorage.getItem('amb') || '{}')); } catch (e) {}
 // kept in Orbek's settings too (with a copy here for the first moment before the program answers)
 let ambSavedAt = 0, ambSig = '';
@@ -1594,7 +1636,7 @@ function ambSync() {
   const v = S && S.settings ? S.settings.ambient || '' : null; if (v == null || Date.now() - ambSavedAt < 4000) return;
   if (!v) { if (localStorage.getItem('amb') && !ambSig) saveAmb(); return; }
   if (v === ambSig) return; ambSig = v;
-  try { for (const k in AMB) delete AMB[k]; Object.assign(AMB, { theme: 'orbek', fx: false, weather: 'auto', pile: true, amount: 100, sky: true, deco: true }, JSON.parse(v)); } catch (e) { return; }
+  try { for (const k in AMB) delete AMB[k]; Object.assign(AMB, { theme: 'orbek', themePhx: 'phoenix', fx: false, weather: 'auto', pile: true, amount: 100, sky: true, deco: true }, JSON.parse(v)); } catch (e) { return; }
   try { localStorage.setItem('amb', v); } catch (e) {}
   applyTheme(); WANT = wantNow(); skyDirty = true; ambUi();
 }
@@ -1612,10 +1654,13 @@ const THEMES = {
   autumn: { acc: '255,176,72', g1: '240,128,48', vio: '208,78,60', on: '#2e1800', bg: [10, 10, 17], card: [23, 21, 33] },
   winter: { acc: '170,218,255', g1: '118,188,255', vio: '188,168,255', on: '#0a2236', bg: [9, 12, 18], card: [19, 25, 36] },
   graphite: { acc: '222,226,236', g1: '150,160,188', vio: '108,118,158', on: '#10131c', bg: [8, 8, 10], card: [20, 20, 24] },
+  phoenix: { acc: '255,176,84', g1: '255,92,56', vio: '255,170,60', on: '#2e0e00', bg: [11, 9, 12], card: [27, 19, 22] },
 };
 const SEASON_THEME = { winter: 'winter', spring: 'sakura', summer: 'forest', autumn: 'autumn' };
 const seasonOf = (d) => { const m = d.getMonth(); return m === 11 || m <= 1 ? 'winter' : m <= 4 ? 'spring' : m <= 7 ? 'summer' : 'autumn'; };
-const themeKey = () => AMB.theme === 'auto' ? SEASON_THEME[seasonOf(new Date())] : (THEMES[AMB.theme] ? AMB.theme : 'orbek');
+// a theme for each Discord Orbek works with (Vencord: AMB.theme, Phoenix: AMB.themePhx); the mode picks it by itself
+const themeOf = (m) => m === 'phx' ? AMB.themePhx || 'phoenix' : AMB.theme;
+const themeKey = () => { const v = themeOf(MODE); return v === 'auto' ? SEASON_THEME[seasonOf(new Date())] : (THEMES[v] ? v : 'orbek'); };
 function applyTheme() {
   const k = themeKey(), t = THEMES[k], s = document.documentElement.style, c = t.card, f = (m) => c.map((x) => Math.round(x * m)).join(',');
   s.setProperty('--a1-rgb', t.g1); s.setProperty('--a2-rgb', t.vio); s.setProperty('--orb', `rgb(${t.acc})`);
@@ -1989,16 +2034,23 @@ requestAnimationFrame(ambLoop);
 
 // ---------- the settings card ----------
 const WEATHERS = ['auto', 'snow', 'rain', 'leaves', 'petals', 'summer', 'none'];
+let themeFor = 'vc'; // which Discord's theme the list sets now (it follows the mode, and you can switch it)
 function ambUi() {
   const box = $('themeList'); if (!box) return;
-  const sig = AMB.theme + LANG;
+  const tf = $('themeFor'), fsig = themeFor + LANG;
+  if (tf.dataset.sig !== fsig) {
+    tf.dataset.sig = fsig; tf.textContent = '';
+    for (const m of ['vc', 'phx']) { const b = el('button', themeFor === m ? 'on' : '', t(m === 'phx' ? 'mode.phx' : 'mode.vc')); b.type = 'button'; b.onclick = () => { themeFor = m; ambUi(); }; tf.append(b); }
+  }
+  const cur = themeOf(themeFor), key = themeFor === 'phx' ? 'themePhx' : 'theme';
+  const sig = cur + themeFor + LANG;
   if (box.dataset.sig !== sig) {
     box.dataset.sig = sig; box.textContent = '';
     for (const k of ['auto', ...Object.keys(THEMES)]) {
-      const b = el('button', 'thm' + (AMB.theme === k ? ' on' : '')); b.type = 'button';
+      const b = el('button', 'thm' + (cur === k ? ' on' : '')); b.type = 'button';
       const sw = el('i'); if (k === 'auto') sw.style.background = 'conic-gradient(rgb(170,218,255) 0 25%, rgb(255,150,196) 0 50%, rgb(140,215,100) 0 75%, rgb(255,176,72) 0)';
       else { const t = THEMES[k]; sw.style.background = `linear-gradient(135deg, rgb(${t.g1}), rgb(${t.vio}))`; }
-      b.append(sw, el('span', '', t('th.' + k))); b.onclick = () => { AMB.theme = k; saveAmb(); applyTheme(); ambUi(); }; box.append(b);
+      b.append(sw, el('span', '', t('th.' + k))); b.onclick = () => { AMB[key] = k; saveAmb(); applyTheme(); ambUi(); }; box.append(b);
     }
   }
   const ws = $('weatherSel'), wsig = AMB.weather + LANG;
@@ -2016,9 +2068,10 @@ $('ambClear').onclick = () => clearPiles();
 $('ambDay').onclick = () => { const d = new Date(); d.setHours(0, 0, 0, 0); warp = { from: +d, t0: performance.now() }; ambUi(); };
 setInterval(() => { if ($('p-settings').classList.contains('on')) ambUi(); }, 30000);
 // the season can change while the window is open (and the auto theme with it)
-setInterval(() => { if (AMB.theme === 'auto' && document.documentElement.dataset.theme !== themeKey()) applyTheme(); }, 600000);
+setInterval(() => { if (themeOf(MODE) === 'auto' && document.documentElement.dataset.theme !== themeKey()) applyTheme(); }, 600000);
 ambUi();
 window.ambUi = ambUi; window.ambSync = ambSync;
+window.ambMode = (m) => { themeFor = m; applyTheme(); ambUi(); }; // the mode changed: its theme, and the list shows it
 })();
 // ---------- settings in sections that open and close (each with its own icon and colour) ----------
 function settingsSections(root, defs) {

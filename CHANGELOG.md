@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.6 (plugin 0.5.3)
+- Two Discords at once (the regular one with Vencord and Phoenix): Orbek no longer jumps between them every second. It works with one: the regular Discord while its window is active, otherwise Phoenix. The other one only has its log lines written, and nothing it still does is started twice. The Log says when Orbek switches.
+- The panel takes on the Discord it works with by itself: its icon (Vencord or Sunbird) sits on Orbek's logo, its name stands up by "Orbek" (Vencord / Phoenix (Sunbird)), and each has its own theme, chosen in Settings → Themes ("Theme for: Vencord / Phoenix"; Phoenix starts with a new fire theme). A note says when the other Discord runs too. Vencord plugin updates are not offered while Orbek works with Phoenix.
+- "Stop all" works with many quests running: the quests leave the list at once (their last request to Discord ends in the background), the link with Discord no longer waits for the quest list or for one slow command, so a stop is never stuck behind them, and what was stopped is not started again by the automat after 2 minutes. At most 10 quests run at once, "all" included, in both plugins and in Orbek; more only made Discord rate-limit everything.
+- The plugin update window no longer says "Installing…" forever: when Discord already runs the newest plugin it says so, and when the update did not start it says that, with an OK button.
+- Discord Phoenix: with "Click Claim reward by itself" on, rewards are claimed through Discord's API, one by one with a pause. When Discord wants a captcha (a Phoenix plugin cannot show one) or refuses, the Quests page opens for your click, as before, and the Log says which ones. Discord forbids this kind of automation.
+
 ## 0.5.5 (plugin 0.5.2)
 - Claiming no longer gets stuck on a video quest: a video is done through Discord's API, so Discord's own Quests page still showed it as "Watch video", with no "Claim reward" button, and Orbek waited there until you pressed Skip. Discord now reloads its quest list as soon as a video is done, and again while Orbek looks for the claim button; a reward it still cannot find goes to the end of the round instead of holding up the others.
 - Discord's "You are being rate limited" no longer fails a quest (the automat then left it alone for 3 hours): Orbek waits as long as Discord says and tries again. Quests from the queue start a few seconds apart instead of all in the same second, also with "Quests at once" set to no limit.
