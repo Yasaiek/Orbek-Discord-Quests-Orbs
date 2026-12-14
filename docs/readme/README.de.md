@@ -14,7 +14,7 @@
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
 <td align="center" valign="top"><img src="../../docs/img/settings.png" alt="" width="420"></td>
-<td align="center" valign="top"><img src="../../docs/img/guide.png" alt="" width="420"></td>
+<td align="center" valign="top"><img src="../../docs/img/badges.png" alt="" width="420"></td>
 <td align="center" valign="top"><img src="../../docs/img/mini.png" alt="" width="150"></td>
 </tr></table>
 
@@ -27,6 +27,25 @@
 - **Automatik nach Wahl** – Orbek kann Quests selbst erledigen, mehrere gleichzeitig. Standardmäßig aus – Discord verbietet es, also auf eigenes Risiko.
 - **Aktualisiert sich selbst** – Neue Versionen kommen aus den GitHub-Releases, geprüft per SHA-256. 12 Sprachen.
 - **Discord-Abzeichen (optional)** – Game Variety und Game Time, nach BadgeFarmer von rico (aboveproof). Standardmäßig aus und nur, wenn keine Quests zu tun sind – gegen Discords Regeln, auf eigenes Risiko.
+
+## Phoenix und Vencord im Vergleich
+
+Was Orbek gerade in welchem Discord kann. ✅ geht · ⚠️ geht anders oder teilweise · ❌ gibt es nicht.
+
+| Was | Vencord | Phoenix (Sunbird) |
+| --- | --- | --- |
+| Video-Quests | ✅ | ✅ |
+| Spiel-Quests | ✅ Discord selbst sieht das Spiel laufen | ⚠️ Orbeks eigene Heartbeats alle ~20 s – Discord zählt manche Spiele vielleicht nicht |
+| Aktivitäts-Quests | ✅ | ✅ |
+| Stream-Quests | ✅ in einem Sprachkanal mit mindestens einer Person | ❌ |
+| Erfolge in Spielen / Aktivitäten | ❌ nur von Hand | ❌ nur von Hand |
+| Belohnungen abholen | ✅ drückt Discords eigenen Abholen-Knopf; ein Captcha machst du | ⚠️ über Discords API; bei einem Captcha öffnet sich die Quest-Seite |
+| Abhol-Fenster mit der ganzen Runde und Zusammenfassung | ✅ | ❌ nur Benachrichtigungen |
+| Belohnungs-Popup in Discord (statt der Quest-Leiste) | ✅ | ⚠️ nur Benachrichtigungen |
+| Abzeichen – Game Variety | ✅ | ⚠️ Discord zählt Ereignisse aus Phoenix vielleicht anders |
+| Abzeichen – Game Time | ✅ zeigt „Spielt…“ | ⚠️ nur Ereignisse, kein „Spielt…“ |
+| Fortschritts-Panel und Knopf in Discord | ➖ Orbeks eigenes Fenster und die Vencord-Toolbox | ✅ ein Fortschritts-Panel über deinem Konto und ein „Orbek“-Knopf im Chat-Kopf |
+| Einrichtung | ✅ ein Klick – Orbek baut Vencord und fügt sein Plugin hinzu | ⚠️ erst Sunbird installieren, dann ein Klick |
 
 ## Anleitung
 

@@ -14,7 +14,7 @@
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
 <td align="center" valign="top"><img src="../../docs/img/settings.png" alt="" width="420"></td>
-<td align="center" valign="top"><img src="../../docs/img/guide.png" alt="" width="420"></td>
+<td align="center" valign="top"><img src="../../docs/img/badges.png" alt="" width="420"></td>
 <td align="center" valign="top"><img src="../../docs/img/mini.png" alt="" width="150"></td>
 </tr></table>
 
@@ -27,6 +27,25 @@
 - **Automatisation au choix** – Orbek peut faire les quêtes tout seul, plusieurs à la fois. Désactivée par défaut – Discord l'interdit, donc à tes risques.
 - **Se met à jour tout seul** – Les nouvelles versions viennent des releases GitHub, vérifiées par SHA-256. 12 langues.
 - **Badges Discord (optionnel)** – Game Variety et Game Time, d'après BadgeFarmer de rico (aboveproof). Désactivé par défaut et seulement quand il n'y a pas de quêtes – contre les règles de Discord, à tes risques.
+
+## Phoenix et Vencord comparés
+
+Ce qu'Orbek sait faire dans chaque Discord en ce moment. ✅ marche · ⚠️ marche autrement ou en partie · ❌ absent.
+
+| Quoi | Vencord | Phoenix (Sunbird) |
+| --- | --- | --- |
+| Quêtes vidéo | ✅ | ✅ |
+| Quêtes de jeu | ✅ Discord voit lui-même le jeu lancé | ⚠️ heartbeats d'Orbek toutes les ~20 s – Discord peut ne pas compter certains jeux |
+| Quêtes d'activité | ✅ | ✅ |
+| Quêtes de stream | ✅ dans un salon vocal avec au moins une personne | ❌ |
+| Succès dans les jeux / activités | ❌ à la main seulement | ❌ à la main seulement |
+| Récupérer les récompenses | ✅ appuie sur le bouton Récupérer de Discord ; le captcha, c'est toi | ⚠️ via l'API de Discord ; avec un captcha la page des quêtes s'ouvre |
+| Fenêtre de récupération avec toute la série et un résumé | ✅ | ❌ notifications seulement |
+| Popup des récompenses dans Discord (au lieu de la barre de quête) | ✅ | ⚠️ notifications seulement |
+| Badges – Game Variety | ✅ | ⚠️ Discord peut compter autrement les événements de Phoenix |
+| Badges – Game Time | ✅ affiche « Joue à… » | ⚠️ événements seulement, pas de « Joue à… » |
+| Panneau de progression et bouton dans Discord | ➖ la fenêtre d'Orbek et la boîte à outils de Vencord | ✅ un panneau de progression au-dessus de ton compte et un bouton « Orbek » dans l'en-tête du chat |
+| Installation | ✅ un clic – Orbek construit Vencord et ajoute son plugin | ⚠️ installer Sunbird d'abord, puis un clic |
 
 ## Tutoriel
 

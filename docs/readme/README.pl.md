@@ -14,7 +14,7 @@
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
 <td align="center" valign="top"><img src="../../docs/img/settings.png" alt="" width="420"></td>
-<td align="center" valign="top"><img src="../../docs/img/guide.png" alt="" width="420"></td>
+<td align="center" valign="top"><img src="../../docs/img/badges.png" alt="" width="420"></td>
 <td align="center" valign="top"><img src="../../docs/img/mini.png" alt="" width="150"></td>
 </tr></table>
 
@@ -27,6 +27,25 @@
 - **Automat do wyboru** – Orbek może robić zadania sam, kilka naraz. Domyślnie wyłączony – Discord tego zabrania, więc na własne ryzyko.
 - **Sam się aktualizuje** – Nowe wersje pobiera z wydań na GitHubie i sprawdza ich SHA-256. 12 języków.
 - **Odznaki Discorda (opcjonalnie)** – Game Variety i Game Time, na podstawie BadgeFarmera autorstwa rico (aboveproof). Domyślnie wyłączone i tylko wtedy, gdy nie ma zadań – wbrew zasadom Discorda, na własne ryzyko.
+
+## Feniks i Vencord – porównanie
+
+Co Orbek potrafi teraz w każdym z Discordów. ✅ działa · ⚠️ działa inaczej albo częściowo · ❌ nie ma.
+
+| Co | Vencord | Phoenix (Sunbird) |
+| --- | --- | --- |
+| Zadania z filmami | ✅ | ✅ |
+| Zadania z grami | ✅ Discord sam widzi uruchomioną grę | ⚠️ własne heartbeaty Orbka co ~20 s – Discord może nie liczyć niektórych gier |
+| Zadania z aktywnościami | ✅ | ✅ |
+| Zadania ze streamem | ✅ na kanale głosowym z co najmniej jedną osobą | ❌ |
+| Osiągnięcia w grach / aktywnościach | ❌ tylko ręcznie | ❌ tylko ręcznie |
+| Odbieranie nagród | ✅ naciska przycisk „Odbierz” Discorda; captcha należy do Ciebie | ⚠️ przez API Discorda; przy captchy otwiera się strona zadań |
+| Okno odbierania z całą rundą i podsumowaniem | ✅ | ❌ tylko powiadomienia |
+| Okienko nagród w Discordzie (zamiast paska zadań) | ✅ | ⚠️ tylko powiadomienia |
+| Odznaki – Game Variety | ✅ | ⚠️ Discord może inaczej liczyć zdarzenia z Feniksa |
+| Odznaki – Game Time | ✅ pokazuje „Gra w…” | ⚠️ tylko zdarzenia, bez „Gra w…” |
+| Panel postępu i przycisk w samym Discordzie | ➖ własne okno Orbka i przybornik Vencorda | ✅ panel postępu nad Twoim kontem i przycisk „Orbek” w nagłówku czatu |
+| Instalacja | ✅ jedno kliknięcie – Orbek buduje Vencorda i dodaje wtyczkę | ⚠️ najpierw instalacja Sunbirda, potem jedno kliknięcie |
 
 ## Poradnik
 

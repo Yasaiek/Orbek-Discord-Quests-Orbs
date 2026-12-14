@@ -14,7 +14,7 @@
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
 <td align="center" valign="top"><img src="../../docs/img/settings.png" alt="" width="420"></td>
-<td align="center" valign="top"><img src="../../docs/img/guide.png" alt="" width="420"></td>
+<td align="center" valign="top"><img src="../../docs/img/badges.png" alt="" width="420"></td>
 <td align="center" valign="top"><img src="../../docs/img/mini.png" alt="" width="150"></td>
 </tr></table>
 
@@ -27,6 +27,25 @@
 - **Automazione a scelta** – Orbek può fare le missioni da solo, più insieme. Disattivata di default – Discord lo vieta, quindi a tuo rischio.
 - **Si aggiorna da solo** – Le nuove versioni arrivano dalle release di GitHub, verificate con SHA-256. 12 lingue.
 - **Badge di Discord (opzionale)** – Game Variety e Game Time, sul modello di BadgeFarmer di rico (aboveproof). Disattivato di default e solo quando non ci sono missioni – contro le regole di Discord, a tuo rischio.
+
+## Phoenix e Vencord a confronto
+
+Cosa sa fare Orbek ora in ciascun Discord. ✅ funziona · ⚠️ funziona diversamente o in parte · ❌ non c'è.
+
+| Cosa | Vencord | Phoenix (Sunbird) |
+| --- | --- | --- |
+| Missioni video | ✅ | ✅ |
+| Missioni di gioco | ✅ Discord stesso vede il gioco avviato | ⚠️ heartbeat di Orbek ogni ~20 s – Discord potrebbe non contare alcuni giochi |
+| Missioni di attività | ✅ | ✅ |
+| Missioni di stream | ✅ in un canale vocale con almeno una persona | ❌ |
+| Obiettivi in giochi / attività | ❌ solo a mano | ❌ solo a mano |
+| Riscattare le ricompense | ✅ preme il pulsante Riscatta di Discord; il captcha è tuo | ⚠️ tramite l'API di Discord; con un captcha si apre la pagina delle missioni |
+| Finestra di riscatto con tutto il giro e un riepilogo | ✅ | ❌ solo notifiche |
+| Popup delle ricompense in Discord (al posto della barra missioni) | ✅ | ⚠️ solo notifiche |
+| Badge – Game Variety | ✅ | ⚠️ Discord potrebbe contare diversamente gli eventi da Phoenix |
+| Badge – Game Time | ✅ mostra «Sta giocando a…» | ⚠️ solo eventi, niente «Sta giocando a…» |
+| Pannello di avanzamento e pulsante dentro Discord | ➖ la finestra di Orbek e la toolbox di Vencord | ✅ un pannello di avanzamento sopra il tuo account e un pulsante «Orbek» nell'intestazione della chat |
+| Installazione | ✅ un clic – Orbek compila Vencord e aggiunge il suo plugin | ⚠️ prima installare Sunbird, poi un clic |
 
 ## Guida
 

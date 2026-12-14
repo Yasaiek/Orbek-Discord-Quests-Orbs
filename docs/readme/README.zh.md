@@ -14,7 +14,7 @@
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
 <td align="center" valign="top"><img src="../../docs/img/settings.png" alt="" width="420"></td>
-<td align="center" valign="top"><img src="../../docs/img/guide.png" alt="" width="420"></td>
+<td align="center" valign="top"><img src="../../docs/img/badges.png" alt="" width="420"></td>
 <td align="center" valign="top"><img src="../../docs/img/mini.png" alt="" width="150"></td>
 </tr></table>
 
@@ -27,6 +27,25 @@
 - **可选的自动化** – Orbek 可以自动完成任务，还能多个同时进行。默认关闭——Discord 禁止这样做，风险自负。
 - **自动更新** – 新版本来自 GitHub 发布，并用 SHA-256 校验。支持 12 种语言。
 - **Discord 徽章（可选）** – Game Variety 与 Game Time，参考 rico (aboveproof) 的 BadgeFarmer。默认关闭，只在没有任务时运行——违反 Discord 规则，风险自负。
+
+## Phoenix 与 Vencord 对比
+
+Orbek 目前在两种 Discord 中能做什么。✅ 可用 · ⚠️ 方式不同或部分可用 · ❌ 没有。
+
+| 项目 | Vencord | Phoenix (Sunbird) |
+| --- | --- | --- |
+| 视频任务 | ✅ | ✅ |
+| 游戏任务 | ✅ Discord 自己看到游戏在运行 | ⚠️ Orbek 自己约每 20 秒发送心跳 – 部分游戏可能不被计算 |
+| 活动任务 | ✅ | ✅ |
+| 直播任务 | ✅ 在至少有一人的语音频道中 | ❌ |
+| 游戏 / 活动中的成就 | ❌ 只能手动 | ❌ 只能手动 |
+| 领取奖励 | ✅ 点击 Discord 自己的领取按钮；验证码由你完成 | ⚠️ 通过 Discord API；遇到验证码会打开任务页面 |
+| 显示整轮与汇总的领取窗口 | ✅ | ❌ 只有通知 |
+| Discord 内的奖励弹窗（代替任务栏） | ✅ | ⚠️ 只有通知 |
+| 徽章 – Game Variety | ✅ | ⚠️ Discord 可能以不同方式计算来自 Phoenix 的事件 |
+| 徽章 – Game Time | ✅ 显示“正在玩…” | ⚠️ 只有事件，没有“正在玩…” |
+| Discord 内的进度面板与按钮 | ➖ Orbek 自己的窗口和 Vencord 工具箱 | ✅ 账号上方的进度面板和聊天标题栏的“Orbek”按钮 |
+| 安装 | ✅ 一键 – Orbek 构建 Vencord 并添加插件 | ⚠️ 先安装 Sunbird，然后一键 |
 
 ## 教程
 

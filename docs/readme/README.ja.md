@@ -14,7 +14,7 @@
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
 <td align="center" valign="top"><img src="../../docs/img/settings.png" alt="" width="420"></td>
-<td align="center" valign="top"><img src="../../docs/img/guide.png" alt="" width="420"></td>
+<td align="center" valign="top"><img src="../../docs/img/badges.png" alt="" width="420"></td>
 <td align="center" valign="top"><img src="../../docs/img/mini.png" alt="" width="150"></td>
 </tr></table>
 
@@ -27,6 +27,25 @@
 - **オプションの自動化** – Orbekにクエストを自動で、複数同時に実行させられます。初期設定はオフ – Discordが禁止しているため自己責任で。
 - **自動でアップデート** – 新しいバージョンはGitHubのリリースから取得し、SHA-256で確認します。12言語対応。
 - **Discord バッジ（任意）** – Game Variety と Game Time。rico (aboveproof) の BadgeFarmer を参考にしています。既定で無効、クエストがないときだけ動作 – Discord の規約違反、自己責任で。
+
+## Phoenix と Vencord の比較
+
+Orbek が今それぞれの Discord でできること。✅ 動作 · ⚠️ 動作が異なる／一部のみ · ❌ なし。
+
+| 項目 | Vencord | Phoenix (Sunbird) |
+| --- | --- | --- |
+| 動画クエスト | ✅ | ✅ |
+| ゲームクエスト | ✅ Discord 自身がゲームの起動を認識 | ⚠️ Orbek 独自のハートビートを約 20 秒ごと – 一部のゲームが数えられないことがあります |
+| アクティビティクエスト | ✅ | ✅ |
+| 配信クエスト | ✅ 1 人以上いるボイスチャンネルで | ❌ |
+| ゲーム／アクティビティ内の実績 | ❌ 手動のみ | ❌ 手動のみ |
+| 報酬の受け取り | ✅ Discord の受け取りボタンを押します。CAPTCHA はあなたが解きます | ⚠️ Discord の API 経由。CAPTCHA のときはクエストページを開きます |
+| ラウンド全体とまとめを表示する受け取りウィンドウ | ✅ | ❌ 通知のみ |
+| Discord 内の報酬ポップアップ（クエストバーの代わり） | ✅ | ⚠️ 通知のみ |
+| バッジ – Game Variety | ✅ | ⚠️ Discord が Phoenix からのイベントを別扱いする可能性 |
+| バッジ – Game Time | ✅ 「プレイ中」を表示 | ⚠️ イベントのみ、「プレイ中」表示なし |
+| Discord 内の進捗パネルとボタン | ➖ Orbek のウィンドウと Vencord のツールボックス | ✅ アカウントの上の進捗パネルとチャットヘッダーの「Orbek」ボタン |
+| 導入 | ✅ ワンクリック – Orbek が Vencord をビルドしてプラグインを追加 | ⚠️ 先に Sunbird を導入し、その後ワンクリック |
 
 ## チュートリアル
 

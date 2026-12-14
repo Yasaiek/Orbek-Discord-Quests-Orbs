@@ -14,7 +14,7 @@
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
 <td align="center" valign="top"><img src="../../docs/img/settings.png" alt="" width="420"></td>
-<td align="center" valign="top"><img src="../../docs/img/guide.png" alt="" width="420"></td>
+<td align="center" valign="top"><img src="../../docs/img/badges.png" alt="" width="420"></td>
 <td align="center" valign="top"><img src="../../docs/img/mini.png" alt="" width="150"></td>
 </tr></table>
 
@@ -27,6 +27,25 @@
 - **İsteğe bağlı otomasyon** – Orbek görevleri kendisi, birkaçını aynı anda yapabilir. Varsayılan olarak kapalı – Discord bunu yasaklar, risk sana ait.
 - **Kendini günceller** – Yeni sürümler GitHub sürümlerinden gelir ve SHA-256 ile doğrulanır. 12 dil.
 - **Discord rozetleri (isteğe bağlı)** – Game Variety ve Game Time, rico (aboveproof) tarafından BadgeFarmer'a dayanır. Varsayılan kapalı ve yalnızca görev yokken – Discord kurallarına aykırı, risk sende.
+
+## Phoenix ve Vencord karşılaştırması
+
+Orbek'in şu an her Discord'da yapabildikleri. ✅ çalışır · ⚠️ farklı ya da kısmen çalışır · ❌ yok.
+
+| Ne | Vencord | Phoenix (Sunbird) |
+| --- | --- | --- |
+| Video görevleri | ✅ | ✅ |
+| Oyun görevleri | ✅ Discord oyunun açık olduğunu kendisi görür | ⚠️ Orbek'in kendi heartbeat'leri ~20 sn'de bir – Discord bazı oyunları saymayabilir |
+| Etkinlik görevleri | ✅ | ✅ |
+| Yayın görevleri | ✅ en az bir kişiyle ses kanalında | ❌ |
+| Oyun / etkinlik başarımları | ❌ yalnızca elle | ❌ yalnızca elle |
+| Ödül alma | ✅ Discord'un kendi Ödülü al düğmesine basar; captcha sende | ⚠️ Discord API'siyle; captcha'da görevler sayfası açılır |
+| Tüm turu ve özeti gösteren alma penceresi | ✅ | ❌ yalnızca bildirimler |
+| Discord'da ödül açılır penceresi (görev çubuğu yerine) | ✅ | ⚠️ yalnızca bildirimler |
+| Rozetler – Game Variety | ✅ | ⚠️ Discord, Phoenix'ten gelen olayları farklı sayabilir |
+| Rozetler – Game Time | ✅ “Oynuyor…” gösterir | ⚠️ yalnızca olaylar, “Oynuyor…” yok |
+| Discord içinde ilerleme paneli ve düğme | ➖ Orbek'in kendi penceresi ve Vencord araç kutusu | ✅ hesabının üstünde ilerleme paneli ve sohbet başlığında “Orbek” düğmesi |
+| Kurulum | ✅ tek tık – Orbek Vencord'u derler ve eklentisini ekler | ⚠️ önce Sunbird'ü kur, sonra tek tık |
 
 ## Rehber
 

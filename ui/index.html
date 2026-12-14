@@ -868,7 +868,7 @@ function orbTileFor(n) {
   return tiles[best];
 }
 const orbFile = () => (S && S.settings && S.settings.orbAnim === false ? 'orbs.png' : 'orbs.webp');
-const orbImg = (n) => { if (!window.ORBEK_DEMO) return orbFile(); const t = orbTileFor(n); if (t) return t; if (S.orbTile) return S.orbTile; for (const q of S.quests) for (const r of q.rewards || []) if (r.type === 4 && r.img) return r.img; return ''; };
+const orbImg = () => orbFile(); // Orbek's own Orbs picture, the same in the program and in the website's preview
 
 function ring(q, size) {
   const v = pct(q), live = !!runOf(q), R = 18, C = 2 * Math.PI * R;

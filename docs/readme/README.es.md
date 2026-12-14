@@ -14,7 +14,7 @@
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
 <td align="center" valign="top"><img src="../../docs/img/settings.png" alt="" width="420"></td>
-<td align="center" valign="top"><img src="../../docs/img/guide.png" alt="" width="420"></td>
+<td align="center" valign="top"><img src="../../docs/img/badges.png" alt="" width="420"></td>
 <td align="center" valign="top"><img src="../../docs/img/mini.png" alt="" width="150"></td>
 </tr></table>
 
@@ -27,6 +27,25 @@
 - **Automatización opcional** – Orbek puede hacer las misiones solo, varias a la vez. Desactivada por defecto – Discord lo prohíbe, así que bajo tu responsabilidad.
 - **Se actualiza solo** – Las nuevas versiones vienen de los releases de GitHub, comprobadas con SHA-256. 12 idiomas.
 - **Insignias de Discord (opcional)** – Game Variety y Game Time, según BadgeFarmer de rico (aboveproof). Desactivado por defecto y solo cuando no hay misiones: contra las normas de Discord, bajo tu riesgo.
+
+## Phoenix y Vencord comparados
+
+Lo que Orbek puede hacer ahora en cada Discord. ✅ funciona · ⚠️ funciona distinto o en parte · ❌ no está.
+
+| Qué | Vencord | Phoenix (Sunbird) |
+| --- | --- | --- |
+| Misiones de vídeo | ✅ | ✅ |
+| Misiones de juego | ✅ Discord mismo ve el juego abierto | ⚠️ heartbeats propios de Orbek cada ~20 s: Discord puede no contar algunos juegos |
+| Misiones de actividad | ✅ | ✅ |
+| Misiones de stream | ✅ en un canal de voz con al menos una persona | ❌ |
+| Logros en juegos / actividades | ❌ solo a mano | ❌ solo a mano |
+| Reclamar recompensas | ✅ pulsa el botón Reclamar de Discord; el captcha es cosa tuya | ⚠️ por la API de Discord; con un captcha se abre la página de misiones |
+| Ventana de reclamo con toda la ronda y un resumen | ✅ | ❌ solo notificaciones |
+| Aviso de recompensas en Discord (en lugar de la barra de misiones) | ✅ | ⚠️ solo notificaciones |
+| Insignias – Game Variety | ✅ | ⚠️ Discord puede contar distinto los eventos de Phoenix |
+| Insignias – Game Time | ✅ muestra «Jugando…» | ⚠️ solo eventos, sin «Jugando…» |
+| Panel de progreso y botón dentro de Discord | ➖ la ventana de Orbek y la caja de herramientas de Vencord | ✅ un panel de progreso sobre tu cuenta y un botón «Orbek» en la cabecera del chat |
+| Instalación | ✅ un clic: Orbek compila Vencord y añade su plugin | ⚠️ primero instalar Sunbird, luego un clic |
 
 ## Tutorial
 

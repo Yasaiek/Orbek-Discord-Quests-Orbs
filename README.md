@@ -14,7 +14,7 @@
 <p align="center"><img src="docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
 <td align="center" valign="top"><img src="docs/img/settings.png" alt="" width="420"></td>
-<td align="center" valign="top"><img src="docs/img/guide.png" alt="" width="420"></td>
+<td align="center" valign="top"><img src="docs/img/badges.png" alt="" width="420"></td>
 <td align="center" valign="top"><img src="docs/img/mini.png" alt="" width="150"></td>
 </tr></table>
 
@@ -27,6 +27,25 @@
 - **Optional automation** – Let Orbek do quests by itself, several at once. Off by default – Discord forbids it, so it is at your own risk.
 - **Updates itself** – New versions come from GitHub releases, checked against their SHA-256. 12 languages.
 - **Discord badges (optional)** – Game Variety and Game Time, after BadgeFarmer by rico (aboveproof). Off by default and only when there are no quests to do – against Discord's rules, at your own risk.
+
+## Phoenix and Vencord compared
+
+What Orbek can do in each Discord right now. ✅ works · ⚠️ works differently or partly · ❌ not there.
+
+| What | Vencord | Phoenix (Sunbird) |
+| --- | --- | --- |
+| Video quests | ✅ | ✅ |
+| Game quests | ✅ Discord itself sees the game running | ⚠️ Orbek's own heartbeats every ~20 s – Discord may not count some games |
+| Activity quests | ✅ | ✅ |
+| Stream quests | ✅ in a voice channel with at least one person | ❌ |
+| Achievements in games / activities | ❌ by hand only | ❌ by hand only |
+| Claiming rewards | ✅ presses Discord's own Claim button; a captcha is yours | ⚠️ through Discord's API; at a captcha the Quests page opens |
+| Claiming window with the whole round and a summary | ✅ | ❌ notifications only |
+| Rewards popup in Discord (instead of the quest bar) | ✅ | ⚠️ notifications only |
+| Badges – Game Variety | ✅ | ⚠️ Discord may count events from Phoenix differently |
+| Badges – Game Time | ✅ shows “Playing…” | ⚠️ events only, no “Playing…” |
+| Progress panel and button inside Discord | ➖ Orbek's own window and the Vencord toolbox | ✅ a progress panel above your account and an “Orbek” button in the chat header |
+| Setup | ✅ one click – Orbek builds Vencord and adds its plugin | ⚠️ install Sunbird first, then one click |
 
 ## Tutorial
 
