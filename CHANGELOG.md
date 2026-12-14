@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 (plugin 0.6.0)
+- New Badges tab: Discord's Game Variety and Game Time profile badges, **off by default** and behind a warning. Once on, quests always come first: the badges go only while no quest runs, waits or is about to be handed out, and stop as soon as one is.
+  - Game Variety: games Discord can detect (and has not seen on this PC) are reported as played, 20 a batch, each a short session in the past. The goal is a tier you click (Sampler 2 … Universalist 100).
+  - Game Time: one game shown as running ("Playing…"), counted in real time only; Orbek sends its own heartbeat every 5 minutes when Discord's does not come. The goal is a tier in hours (Casual 1 … Eternal 5000).
+  - Discord Phoenix: the same through Discord's API, without "Playing…" (Phoenix has no game list), and Discord may count events from Phoenix differently.
+  - Streaming is not done: Discord counts only a real Go Live someone watches.
+  - What Orbek reported is kept in badges.json (Start over clears it); Discord updates the badges 24–48 h later. This breaks Discord's terms and may cost the badges, quest rewards or the account.
+  - The idea and the research are BadgeFarmer's, by rico (aboveproof) – github.com/aboveproof/BadgeFarmer. Orbek has its own code on the same principle; the tab credits the author.
+
 ## 0.5.8 (plugin 0.5.5)
 - Discord locks accepting quests for a while when too many are accepted in a short time, on the whole account. Both plugins now read until when from Discord's quest list itself, and the Quests page says it in one line with the exact time ("Discord locks accepting new quests until …"). Until then Orbek tries to accept nothing (a try only makes the lock longer), then accepts by itself; quests already accepted go on. The advice no longer says to accept by hand, since that does not work during the lock either.
 

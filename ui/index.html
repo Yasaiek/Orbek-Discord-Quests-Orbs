@@ -267,6 +267,24 @@ body.still .q, body.still .mt { animation: none; }
 .probs .pr-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 .hidnote { display: flex; align-items: center; gap: 10px; margin: -2px 0 12px; font-size: 12.5px; color: var(--sub); } .hidnote svg { color: var(--warn); }
 .q.flash { outline: 2px solid var(--bad); outline-offset: 3px; }
+/* the Badges page (Game Variety, Game Time) */
+.bdwarn { display: flex; gap: 12px; padding: 12px 16px; margin-bottom: 14px; border-radius: 16px; border: 1px solid rgba(242,91,91,.45); background: linear-gradient(135deg, rgba(242,91,91,.13), rgba(240,178,50,.05)); color: #ffe3e3; font-size: 13px; line-height: 1.5; }
+.bdwarn > svg { color: var(--bad); width: 22px; height: 22px; margin-top: 2px; } .bdwarn b { color: #fff; } .bdwarn ul { margin: 6px 0 0; padding-left: 18px; color: #f3d2d2; } .bdwarn li { margin: 2px 0; }
+.bdmaster span > span { font-weight: 700; }
+.bdstate { display: flex; align-items: center; gap: 10px; margin: 2px 0 12px; padding: 9px 12px; border-radius: 12px; background: var(--card2); color: var(--sub); font-size: 13px; }
+.bdstate .pulse { flex-shrink: 0; } .bdstate b { color: var(--text); } .bdstate.err { color: #ffd9d9; background: rgba(242,91,91,.1); }
+.bdgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .bdgrid .card { margin-bottom: 0; padding-bottom: 16px; }
+@media (max-width: 900px) { .bdgrid { grid-template-columns: 1fr; } }
+.bdgrid.off { opacity: .45; pointer-events: none; filter: saturate(.6); }
+.bdnum { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 10px; color: var(--sub); font-size: 12.5px; } .bdnum b { font: 750 26px var(--display); color: var(--text); }
+.bdnum .bar { flex: 1; height: 8px; border-radius: 6px; background: var(--card3); overflow: hidden; align-self: center; } .bdnum .bar i { display: block; height: 100%; background: var(--grad); border-radius: inherit; transition: width .5s var(--ease); }
+.tiers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.tier { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 2px; border-radius: 10px; background: var(--card2); border: 1px solid var(--line); font-size: 10.5px; color: var(--sub); text-align: center; transition: background .2s, border-color .2s, transform .15s; }
+.tier b { font: 700 12.5px var(--display); color: var(--text); } .tier:hover { transform: translateY(-1px); background: var(--card3); }
+.tier.got { background: linear-gradient(135deg, rgba(var(--a1-rgb),.35), rgba(var(--a2-rgb),.25)); border-color: rgba(var(--a2-rgb),.45); }
+.tier.goal { border-color: var(--a2); box-shadow: 0 0 0 2px rgba(var(--a2-rgb),.45), 0 6px 18px -8px rgba(var(--a2-rgb),.9); color: var(--text); }
+.bdfoot { padding: 12px 20px; } .bdnote { margin: 0 0 8px; color: var(--sub); font-size: 12.5px; }
+.bdcred { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--sub); font-size: 12.5px; } .bdcred > span { flex: 1; min-width: 200px; }
 .note.manual .mtx .btn svg { color: inherit; margin: 0; }
 .empty { text-align: center; color: var(--sub); padding: 56px 20px; background: var(--card); border: 1px dashed var(--line2); border-radius: 16px; }
 .empty.big { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 48px 20px; border-style: solid; background: radial-gradient(ellipse at 50% 0%, rgba(120,90,255,.14), transparent 60%), var(--card); }
@@ -515,6 +533,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
   <nav>
     <button data-p="quests" class="on"><i data-ic="quests"></i><span data-i="nav.quests"></span><span class="cnt" id="navCnt" hidden></span></button>
     <button data-p="setup"><i data-ic="setup"></i><span data-i="nav.setup"></span><span class="dot" id="navSetup" hidden></span></button>
+    <button data-p="badges"><i data-ic="badge"></i><span data-i="nav.badges"></span><span class="dot" id="navBadges" hidden></span></button>
     <button data-p="guide"><i data-ic="guide"></i><span data-i="nav.guide"></span></button>
     <button data-p="log"><i data-ic="log"></i><span data-i="nav.log"></span></button>
     <button data-p="settings"><i data-ic="settings"></i><span data-i="nav.settings"></span></button>
@@ -591,6 +610,34 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
       <button class="btn pri lg" id="phxSetupBtn"></button>
     </div>
     <div class="steps" id="phxSteps"></div>
+  </section>
+
+  <section class="page" id="p-badges">
+    <div class="head"><div class="grow"><h1 data-i="bd.title"></h1><p class="lead" data-i="bd.lead"></p></div></div>
+    <div class="bdwarn"><i data-ic="alert"></i><div><b data-i="bd.warnT"></b><ul><li data-i="bd.w1"></li><li data-i="bd.w2"></li><li data-i="bd.w3"></li><li data-i="bd.w4"></li><li data-i="bd.w5"></li></ul></div></div>
+    <div class="card">
+      <label class="row bdmaster"><span><span data-i="bd.on"></span><small data-i="bd.onHint"></small></span><input type="checkbox" class="sw" id="bdOn"></label>
+      <div class="bdstate" id="bdState"></div>
+    </div>
+    <div class="bdgrid" id="bdBody">
+      <div class="card bdc">
+        <h3><i data-ic="grid"></i><span data-i="bd.var"></span></h3>
+        <label class="row"><span><span data-i="bd.varOn"></span><small data-i="bd.varHint"></small></span><input type="checkbox" class="sw" data-set="badgeVariety"></label>
+        <div class="bdnum" id="bdVarNum"></div>
+        <div class="tiers" id="bdVarTiers"></div>
+      </div>
+      <div class="card bdc">
+        <h3><i data-ic="clock"></i><span data-i="bd.time"></span></h3>
+        <label class="row"><span><span data-i="bd.timeOn"></span><small data-i="bd.timeHint"></small></span><input type="checkbox" class="sw" data-set="badgeTime"></label>
+        <div class="bdnum" id="bdTimeNum"></div>
+        <div class="tiers" id="bdTimeTiers"></div>
+      </div>
+    </div>
+    <div class="card bdfoot">
+      <p class="bdnote" data-i="bd.stream"></p>
+      <p class="bdnote" id="bdDiscord" hidden></p>
+      <div class="bdcred"><span data-i="bd.credit"></span><button class="btn sm" id="bdSrc"><i data-ic="spark"></i>BadgeFarmer · rico (aboveproof)</button><button class="btn sm" id="bdReset" data-i="bd.reset"></button></div>
+    </div>
   </section>
 
   <section class="page" id="p-guide">
@@ -717,6 +764,7 @@ const IC = {
   chev: '<path d="M6 9l6 6 6-6"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  badge: '<circle cx="12" cy="9" r="6"/><path d="M8.6 13.7 7 22l5-3 5 3-1.6-8.3"/><path d="m12 6 .9 1.9 2.1.3-1.5 1.4.4 2.1L12 10.7l-1.9 1 .4-2.1L9 8.2l2.1-.3z"/>',
   timer: '<path d="M6 2h12M6 22h12M7 2v4l5 6-5 6v4M17 2v4l-5 6 5 6v4"/>',
   spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
   eyeoff: '<path d="M17.9 17.9A10 10 0 0 1 12 20C5 20 2 12 2 12a18 18 0 0 1 4.1-5.9M9.9 4.2A9 9 0 0 1 12 4c7 0 10 8 10 8a18 18 0 0 1-2.2 3.3M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/>',
@@ -936,6 +984,61 @@ function problemNote(q) {
 }
 // the top of the Quests page: every quest that did not work (why, what to do), quests Orbek could not read,
 // and how many the filters hide – so nothing has to be looked for in the Log
+// ---- the Badges page: Discord's Game Variety and Game Time badges (after BadgeFarmer by rico / aboveproof) ----
+// Off by default; once on, the plugin works on them only while no quest has anything to do.
+// The tiers as Discord's badge directory names them (games / hours to reach each).
+const VAR_TIERS = [[2, 'Sampler'], [5, 'Dabbler'], [10, 'Enthusiast'], [15, 'Ranger'], [20, 'Explorer'], [30, 'Adventurer'], [40, 'Voyager'], [60, 'Maverick'], [80, 'Polymath'], [100, 'Universalist']];
+const TIME_TIERS = [[1, 'Casual'], [5, 'Recreational'], [20, 'Dedicated'], [75, 'Committed'], [150, 'Serious'], [300, 'Devoted'], [500, 'Seasoned'], [1000, 'Ironclad'], [2000, 'Unshakeable'], [5000, 'Eternal']];
+function tierBar(box, tiers, have, goal, key, unit) {
+  const sig = JSON.stringify([have, goal, LANG]);
+  if (box.dataset.sig === sig) return;
+  box.dataset.sig = sig; box.textContent = '';
+  for (const [n, name] of tiers) {
+    const b = el('button', 'tier' + (have >= n ? ' got' : '') + (goal === n ? ' goal' : ''));
+    b.type = 'button'; b.title = t('bd.tierPick', { n: n.toLocaleString(LOC) + ' ' + unit, name });
+    b.append(el('b', '', n.toLocaleString(LOC)), el('span', '', name));
+    b.onclick = () => op({ op: 'settings', patch: { [key]: n } });
+    box.append(b);
+  }
+}
+function renderBadges() {
+  if (!S || !S.settings) return;
+  const st = S.settings, b = S.badges || {}, on = !!st.badgesOn;
+  const sw = $('bdOn'); if (document.activeElement !== sw) sw.checked = on;
+  document.querySelectorAll('#p-badges [data-set]').forEach((n) => { if (document.activeElement !== n) n.checked = !!st[n.dataset.set]; });
+  $('bdBody').classList.toggle('off', !on);
+  $('navBadges').hidden = !(on && b.state === 'error');
+  // what is going on now, in one line
+  const box = $('bdState'); box.textContent = ''; box.className = 'bdstate';
+  const dot = el('span', 'pulse' + (on && (b.state === 'variety' || b.state === 'time') ? '' : ' idle'));
+  let txt;
+  if (!on) txt = t('bd.stOff');
+  else if (!S.connected) txt = t('bd.stNoDiscord');
+  else if (!b.idle) txt = t('bd.stQuests');
+  else if (b.state === 'error') { box.classList.add('err'); txt = t('bd.stErr', { e: b.err || '?' }); }
+  else if (b.state === 'variety') txt = t('bd.stVar');
+  else if (b.state === 'time' && b.game) { box.append(dot, el('span', '', t('bd.stTime') + ' '), el('b', '', b.game)); txt = null; }
+  else if ((!st.badgeVariety || b.games >= st.badgeGames) && (!st.badgeTime || b.timeMs >= st.badgeHours * 3600000)) txt = t('bd.stDone');
+  else txt = t('bd.stStart');
+  if (txt != null) box.append(dot, el('span', '', txt));
+  if (S.client === 'phoenix' && on) box.append(el('span', '', ' · ' + t('bd.phx')));
+  // the numbers Orbek has reported, against the goal (tier)
+  const hours = (b.timeMs || 0) / 3600000, gp = Math.min(100, (b.games || 0) / Math.max(1, st.badgeGames) * 100), hp = Math.min(100, hours / Math.max(1, st.badgeHours) * 100);
+  const num = (id, big, goal, p) => { const n = $(id); n.textContent = ''; const bar = el('span', 'bar'), f = el('i'); f.style.width = p + '%'; bar.append(f); n.append(el('b', '', big), el('span', '', goal), bar); };
+  num('bdVarNum', (b.games || 0).toLocaleString(LOC), t('bd.varGoal', { n: st.badgeGames }), gp);
+  num('bdTimeNum', hours < 10 ? hours.toFixed(1) : Math.floor(hours).toLocaleString(LOC), t('bd.timeGoal', { n: st.badgeHours.toLocaleString(LOC) }), hp);
+  tierBar($('bdVarTiers'), VAR_TIERS, b.games || 0, st.badgeGames, 'badgeGames', t('bd.games'));
+  tierBar($('bdTimeTiers'), TIME_TIERS, hours, st.badgeHours, 'badgeHours', t('bd.hours'));
+  const dc = $('bdDiscord'); dc.hidden = !b.discord; if (b.discord) dc.textContent = t('bd.discordSays', { d: b.discord });
+}
+$('bdOn').onchange = async () => {
+  const n = $('bdOn');
+  if (n.checked && !(await ask(t('bd.confirmT'), t('bd.confirm'), t('dlg.turnOn'), true))) { n.checked = false; return; }
+  op({ op: 'settings', patch: { badgesOn: n.checked } });
+};
+$('bdSrc').onclick = () => op({ op: 'badgeSource' });
+$('bdReset').onclick = async () => { if (await ask(t('bd.reset'), t('bd.resetConfirm'), t('bd.reset'), true)) op({ op: 'badgeReset' }); };
+
 function renderProblems(list) {
   const box = $('probs'), pbs = S.quests.filter(hasProblem), un = S.unseen || [];
   const lock = S.enrollBlockedUntil > Date.now() ? S.enrollBlockedUntil : 0; // Discord locked accepting quests
@@ -1183,6 +1286,7 @@ function render(force) {
   $('runShown').onclick = () => op({ op: 'run', ids: runnable.map((q) => q.id) });
   $('stopAll').hidden = !(runs.length || S.queue.length);
   renderProblems(list);
+  renderBadges();
   const live = runs.length > 0;
   // progress of running quests is updated in place (updateLive); only real changes redraw the list
   const sig = JSON.stringify([list.map((q) => [q.id, runOf(q) ? 0 : Math.floor(q.progress / 30), q.enrolledAt, q.completedAt, q.claimedAt, (q.rewards || []).map((r) => r.deco || ''), q.problem ? q.problem.at : 0]), runs.map((r) => r.id + r.note), S.queue, S.connected, S.settings.autoMode, S.desktop, ui, LANG, img]);

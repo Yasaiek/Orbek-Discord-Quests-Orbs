@@ -1,5 +1,5 @@
 // @description Orbek for Discord Phoenix: links Discord's Quests and Orbs with the Orbek app on this computer
-// @version 0.5.5
+// @version 0.6.0
 // @author Sówka (Yasaiek)
 // @permissions discord http
 
@@ -24,7 +24,7 @@
 (function () {
   "use strict";
 
-  const PLUGIN_VERSION = "0.5.5"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
+  const PLUGIN_VERSION = "0.6.0"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
   const CDN = "https://cdn.discordapp.com/";
   const VIDEO = ["WATCH_VIDEO", "WATCH_VIDEO_ON_MOBILE"];
   const TASK_ORDER = ["WATCH_VIDEO", "PLAY_ON_DESKTOP", "STREAM_ON_DESKTOP", "PLAY_ACTIVITY", "WATCH_VIDEO_ON_MOBILE"];
@@ -444,6 +444,132 @@
     }
   }
 
+  // ---- badges: Game Variety and Game Time ----
+  // The idea and the research are BadgeFarmer's, by rico (aboveproof): https://github.com/aboveproof/BadgeFarmer
+  // Discord counts these profile badges from analytics events ("launch_game", "running_game_heartbeat",
+  // POST /science with the account's analytics token). Orbek's own code; only while Orbek says "go" (badges on,
+  // no quest has anything to do). Phoenix has no game list to show a game in, so Game Time is Orbek's own
+  // real-time heartbeats only, and Discord may count events from Phoenix differently than from the regular app.
+  let badgeGo = false, badgeVariety = 0, badgeTime = false;
+  const badgeDone = new Set();
+  let badgeState = "idle", badgeErr = "", badgeNewGames = [], badgeTimeMs = 0;
+  let analyticsToken = "", analyticsAt = 0, sciSeq = Math.floor(Math.random() * 5000);
+  let catalogue = null, catalogueAt = 0, varietyBusy = false, varietyNext = 0, badgeHoldUntil = 0;
+  const hex = (n) => Array.from({ length: n }, () => Math.floor(Math.random() * 16).toString(16)).join("");
+  const uuid = () => `${hex(8)}-${hex(4)}-4${hex(3)}-${(8 + Math.floor(Math.random() * 4)).toString(16)}${hex(3)}-${hex(12)}`;
+  const clientSession = uuid(), clientLaunch = uuid();
+  const B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  function b64(bytes) {
+    let out = "";
+    for (let i = 0; i < bytes.length; i += 3) {
+      const a = bytes[i], b = bytes[i + 1], c = bytes[i + 2], n = (a << 16) | ((b || 0) << 8) | (c || 0);
+      out += B64[(n >> 18) & 63] + B64[(n >> 12) & 63] + (b === undefined ? "=" : B64[(n >> 6) & 63]) + (c === undefined ? "=" : B64[n & 63]);
+    }
+    return out;
+  }
+  // a binary's fingerprint as the desktop app sends one for a detected game: the same for one account and game
+  function fingerprint(gameId) {
+    let h = 2166136261;
+    for (const ch of `${(user && user.id) || ""}:${gameId}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+    const b = [1, 3];
+    for (let i = 2; i < 146; i++) { h ^= h << 13; h >>>= 0; h ^= h >>> 17; h ^= h << 5; h >>>= 0; b.push(h & 255); }
+    return b64(b);
+  }
+  async function analytics() {
+    if (analyticsToken && Date.now() - analyticsAt < 6 * 3600_000) return analyticsToken;
+    const me = await api("GET", "/users/@me?with_analytics_token=true");
+    const t = me && me.analytics_token;
+    if (typeof t !== "string" || !t) throw new Error("Discord gave no analytics token – turn on Privacy → \"Use data to personalize my Discord experience\"");
+    analyticsToken = t; analyticsAt = Date.now();
+    return t;
+  }
+  async function science(events) {
+    const token = await analytics();
+    try { await api("POST", "/science", { token, events }); }
+    catch (e) { if (e.status === 401 || e.status === 403) analyticsToken = ""; throw e; }
+  }
+  const common = (ts) => ({ client_track_timestamp: ts, client_send_timestamp: ts, client_heartbeat_session_id: clientSession, event_sequence_number: ++sciSeq, launch_signature: clientLaunch, client_app_state: "focused" });
+  const launchEvent = (g, ts) => ({ type: "launch_game", properties: Object.assign(common(ts), { game: g.name, game_id: g.id, verified: true, elevated: false, is_launcher: false, game_platform: "desktop", detection_method: "verified_game", game_detection_enabled: true, executable_path: g.exe, executable_fingerprint: fingerprint(g.id), activity_status_enabled: true }) });
+  const beatEvent = (g, session, ms, initial, final, ts) => ({ type: "running_game_heartbeat", properties: Object.assign(common(ts), { game_id: g.id, game_name: g.name, game_executable: g.exe, game_detection_enabled: true, initial_heartbeat: initial, final_heartbeat: final, game_session_id: session, duration_tracked_ms: Math.max(0, Math.round(ms)) }) });
+
+  async function badgeGames() {
+    if (!catalogue || Date.now() - catalogueAt > 12 * 3600_000) {
+      const list = await api("GET", "/applications/detectable");
+      catalogue = (Array.isArray(list) ? list : []).map((a) => {
+        const x = ((a && a.executables) || []).find((e) => e && e.os === "win32" && e.name);
+        return { id: String((a && a.id) || ""), name: String((a && a.name) || ""), exe: String((x && x.name) || "").replace(/^>/, "") };
+      }).filter((g) => g.id && g.name && g.exe);
+      catalogueAt = Date.now();
+    }
+    return catalogue.filter((g) => !badgeDone.has(g.id));
+  }
+  async function runVariety(n) {
+    varietyBusy = true; badgeState = "variety";
+    try {
+      const pool = await badgeGames(), pick = [];
+      while (pick.length < n && pool.length) pick.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+      if (!pick.length) throw new Error("no new games left to report");
+      let cursor = Date.now() - (3 + Math.random() * 5) * 60_000;
+      const events = [];
+      for (const g of pick) {
+        const dur = (2 + Math.random() * 4) * 60_000, end = cursor, start = end - dur, s = uuid();
+        events.push(launchEvent(g, start), beatEvent(g, s, 0, true, false, start), beatEvent(g, s, dur, false, true, end));
+        cursor = start - (1 + Math.random() * 2) * 60_000;
+      }
+      await science(events);
+      for (const g of pick) { badgeDone.add(g.id); badgeNewGames.push(g.id); }
+      badgeErr = "";
+      varietyNext = Date.now() + 8000 + Math.random() * 7000;
+    } catch (e) {
+      badgeErr = errText(e); badgeState = "error";
+      varietyNext = Date.now() + 10 * 60_000;
+    } finally { varietyBusy = false; }
+  }
+  let liveGame = null;
+  async function liveTick() {
+    const now = Date.now();
+    if (!liveGame) {
+      const pool = await badgeGames();
+      const g = pool[Math.floor(Math.random() * pool.length)] || (catalogue && catalogue[0]);
+      if (!g) throw new Error("no game to show");
+      liveGame = Object.assign({}, g, { session: uuid(), lastBeat: now, counted: now });
+      await science([launchEvent(g, now), beatEvent(g, liveGame.session, 0, true, false, now)]);
+      return;
+    }
+    const g = liveGame;
+    badgeTimeMs += now - g.counted; g.counted = now;
+    if (now - g.lastBeat >= 5 * 60_000) { await science([beatEvent(g, g.session, now - g.lastBeat, false, false, now)]); g.lastBeat = now; }
+  }
+  function stopLive() {
+    if (!liveGame) return;
+    const g = liveGame; liveGame = null;
+    science([beatEvent(g, g.session, Date.now() - g.lastBeat, false, true, Date.now())]).catch(() => {});
+  }
+  async function badgeStep(cmd) {
+    const wasGo = badgeGo;
+    badgeGo = !!(cmd && cmd.go); badgeVariety = Number(cmd && cmd.variety) || 0; badgeTime = !!(cmd && cmd.time);
+    for (const id of (cmd && cmd.done) || []) badgeDone.add(String(id));
+    if (!badgeGo) { stopLive(); if (wasGo || badgeState !== "idle") badgeState = badgeState === "error" ? "error" : "wait"; return; }
+    if (Date.now() < badgeHoldUntil) return;
+    try {
+      if (badgeVariety > 0) {
+        stopLive();
+        if (!varietyBusy && Date.now() >= varietyNext) runVariety(badgeVariety);
+        return;
+      }
+      if (badgeTime) { badgeState = "time"; await liveTick(); badgeErr = ""; return; }
+      stopLive(); badgeState = "idle";
+    } catch (e) {
+      badgeErr = errText(e); badgeState = "error"; stopLive();
+      badgeHoldUntil = Date.now() + 10 * 60_000;
+    }
+  }
+  function badgeReport() {
+    const r = { state: badgeState, game: liveGame ? liveGame.name : "", err: badgeErr, newGames: badgeNewGames, timeMs: badgeTimeMs, discord: "" };
+    badgeNewGames = []; badgeTimeMs = 0;
+    return r;
+  }
+
   // ---- the link with Orbek.exe ----
   const bridge = () => phoenix.storage.get("bridge") || { port: 47626, key: "" };
   async function sync(body) {
@@ -464,6 +590,7 @@
       runs: [...runs.values()].map((r) => ({ id: r.id, progress: r.progress, progressAt: r.progressAt, note: r.note, since: r.since })),
       queue: [...queue], events: events.splice(0), desktop: true,
       enrollBlockedUntil: enrollBlockedUntil > Date.now() ? enrollBlockedUntil : 0,
+      badge: badgeReport(),
       unseen: [...unreadable].filter(([id]) => !known.has(id)).map(([id, name]) => ({ id, name })),
     });
     const raw = await sync(body);
@@ -477,9 +604,11 @@
       autoClick = res.autoClick !== false;
       if (!autoAllowed && (runs.size || queue.length)) stopAll();
       for (const c of res.cmds || []) doCmd(c).catch((e) => warn(c.op, errText(e))); // a slow one must not hold up "Stop"
+      badgeStep(res.badges).catch((e) => warn("badges", errText(e)));
       if (res.questBar !== false) rewardsNotice();
-    } else if (Date.now() - lastOk > 30_000 && (runs.size || queue.length)) {
-      stopAll(); // Orbek is gone: nothing is done blind
+    } else if (Date.now() - lastOk > 30_000) {
+      if (runs.size || queue.length) stopAll(); // Orbek is gone: nothing is done blind
+      if (badgeGo) { badgeGo = false; stopLive(); }
     }
     pump();
   }
@@ -539,6 +668,6 @@
     } catch (e) { warn("no panel on this build:", errText(e)); panel = null; }
   }
 
-  phoenix.onUnload(() => { alive = false; stopAll(); try { panel && panel(); } catch (_) {} try { headerBtn && headerBtn(); } catch (_) {} });
+  phoenix.onUnload(() => { alive = false; stopAll(); badgeGo = false; stopLive(); try { panel && panel(); } catch (_) {} try { headerBtn && headerBtn(); } catch (_) {} });
   log("Orbek " + PLUGIN_VERSION + " for Phoenix on");
 })();

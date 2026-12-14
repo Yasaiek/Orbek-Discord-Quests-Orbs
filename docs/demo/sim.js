@@ -31,6 +31,10 @@
     update: { state: 'current', latest: '', checked: now, doneAt: 0 },
   };
   S.plugin = S.pluginLatest = S.version;
+  // the Badges tab (off, as in a fresh Orbek) and the two Discords' data the panel reads
+  Object.assign(S.settings, { badgesOn: false, badgeVariety: true, badgeGames: 100, badgeTime: true, badgeHours: 20 });
+  S.badges = { games: 0, timeMs: 0, idle: true, state: 'idle', game: '', err: '', discord: '' };
+  S.clients = [{ client: '', plugin: S.version, active: true }]; S.unseen = []; S.enrollBlockedUntil = 0;
   const find = (id) => S.quests.find((q) => q.id === id);
   const say = (l, m) => S.log.push({ t: Date.now(), l, m });
   const start = () => {
@@ -73,6 +77,7 @@
       case 'setup': setupDemo(true); break;
       case 'pluginInstall': setupDemo(false); break;
       case 'clearLog': S.log = []; break;
+      case 'badgeReset': S.badges.games = 0; S.badges.timeMs = 0; break;
       case 'claimAll': for (const q of S.quests) if (q.completedAt && !q.claimedAt) { q.claimedAt = Date.now(); say('ok', q.name + ' ✓'); } break;
     }
     return { ok: true };

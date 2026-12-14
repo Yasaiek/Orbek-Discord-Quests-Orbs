@@ -9,7 +9,7 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">Report a bug</a> &nbsp;·&nbsp;
   <a href="#support">☕ Support</a>
 </p>
-> **🔥 Discord Phoenix** – Orbek works in Phoenix – Discord's new app rebuilt in Rust – through Sunbird, a plugin loader for it. Install Sunbird (sunbird.tools) and start Discord through it once; Orbek's panel then shows “Install for Phoenix”. Videos, activities and games work there; streams still need the regular Discord, and you claim rewards on Phoenix's Quests page.
+> **🔥 Discord Phoenix** – Orbek works in Phoenix – Discord's new app rebuilt in Rust – through Sunbird, a plugin loader for it. Install Sunbird (sunbird.tools) and start Discord through it once; Orbek's panel then shows “Install for Phoenix”. Videos, activities and games work there, with a progress panel above your account; streams still need the regular Discord. With “Click Claim reward by itself” on, rewards are claimed through Discord's API – when Discord wants a captcha, the Quests page opens for your click. With both Discords open, Orbek picks the one you use and changes its look with it.
 
 <p align="center"><img src="docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
@@ -26,6 +26,7 @@
 - **One-click setup** – Orbek downloads Vencord, adds its plugin, builds it and hooks it into Discord. Nothing to install by hand.
 - **Optional automation** – Let Orbek do quests by itself, several at once. Off by default – Discord forbids it, so it is at your own risk.
 - **Updates itself** – New versions come from GitHub releases, checked against their SHA-256. 12 languages.
+- **Discord badges (optional)** – Game Variety and Game Time, after BadgeFarmer by rico (aboveproof). Off by default and only when there are no quests to do – against Discord's rules, at your own risk.
 
 ## Tutorial
 

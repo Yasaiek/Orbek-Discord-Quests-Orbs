@@ -61,6 +61,8 @@ shutil.rmtree("docs/demo/lang", ignore_errors=True)
 shutil.copytree("ui/lang", "docs/demo/lang")
 shutil.rmtree("docs/demo/flags", ignore_errors=True)
 shutil.copytree("ui/flags", "docs/demo/flags")
+shutil.rmtree("docs/demo/clients", ignore_errors=True)
+shutil.copytree("ui/clients", "docs/demo/clients")
 
 # ---- READMEs ----
 def readme(code, root):
@@ -69,7 +71,7 @@ def readme(code, root):
     up = "" if root else "../../"
     me = lambda c: (up + "README.md") if c == "en" else (up + "docs/readme/README.%s.md" % FLAG(c))
     flags = " ".join('<a href="%s" title="%s"><img src="%sdocs/flags/%s.svg" width="24" alt="%s"></a>' % (me(c), n, up, FLAG(c), n) for c, n in LANGS)
-    feats = "\n".join("- **%s** – %s" % (d["f%dt" % i], d["f%d" % i]) for i in range(1, 7))
+    feats = "\n".join("- **%s** – %s" % (d["f%dt" % i], d["f%d" % i]) for i in range(1, 8))
     tut = "\n".join("%d. **%s** – %s" % (i + 1, h, p) for i, (h, p) in enumerate(tutorial(code)))
     faq = "\n\n".join("**%s**  \n%s" % (d["q%d" % i], d["a%d" % i]) for i in range(1, 5))
     return f"""<p align="center"><img src="{up}docs/img/icon.png" width="104" alt=""></p>
@@ -83,6 +85,8 @@ def readme(code, root):
   <a href="https://github.com/{REPO}/issues/new">{d["bug"]}</a> &nbsp;·&nbsp;
   <a href="#support">☕ {al["sup.nav"]}</a>
 </p>
+> **🔥 {d["phxT"]}** – {d["phx"]}
+
 <p align="center"><img src="{up}docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
 <td align="center" valign="top"><img src="{up}docs/img/settings.png" alt="" width="420"></td>

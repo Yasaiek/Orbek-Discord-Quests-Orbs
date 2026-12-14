@@ -9,7 +9,7 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">Informar de un error</a> &nbsp;·&nbsp;
   <a href="#support">☕ Apoyar</a>
 </p>
-> **🔥 Discord Phoenix** – Orbek funciona en Phoenix –la nueva app de Discord hecha en Rust– con Sunbird, un cargador de plugins para ella. Instala Sunbird (sunbird.tools) y abre Discord una vez con él; el panel de Orbek mostrará «Instalar para Phoenix». Allí funcionan vídeos, actividades y juegos; los streams aún necesitan el Discord normal, y las recompensas se reclaman en la página de Misiones de Phoenix.
+> **🔥 Discord Phoenix** – Orbek funciona en Phoenix – la nueva app de Discord reescrita en Rust – a través de Sunbird, un cargador de plugins para ella. Instala Sunbird (sunbird.tools) y abre Discord una vez con él; el panel de Orbek mostrará «Instalar para Phoenix». Vídeos, actividades y juegos funcionan allí, con un panel de progreso encima de tu cuenta; los streams siguen necesitando el Discord normal. Con «Pulsar Reclamar solo» activado, las recompensas se reclaman por la API de Discord; si Discord pide un captcha, se abre la página de misiones para tu clic. Con los dos Discord abiertos, Orbek elige el que usas y cambia de aspecto con él.
 
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
@@ -26,6 +26,7 @@
 - **Instalación con un clic** – Orbek descarga Vencord, añade su plugin, lo compila y lo conecta a Discord. Nada que instalar a mano.
 - **Automatización opcional** – Orbek puede hacer las misiones solo, varias a la vez. Desactivada por defecto – Discord lo prohíbe, así que bajo tu responsabilidad.
 - **Se actualiza solo** – Las nuevas versiones vienen de los releases de GitHub, comprobadas con SHA-256. 12 idiomas.
+- **Insignias de Discord (opcional)** – Game Variety y Game Time, según BadgeFarmer de rico (aboveproof). Desactivado por defecto y solo cuando no hay misiones: contra las normas de Discord, bajo tu riesgo.
 
 ## Tutorial
 

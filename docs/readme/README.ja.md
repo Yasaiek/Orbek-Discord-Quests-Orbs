@@ -9,7 +9,7 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">バグを報告</a> &nbsp;·&nbsp;
   <a href="#support">☕ 支援する</a>
 </p>
-> **🔥 Discord Phoenix** – Orbek は、Rust で作り直された Discord の新アプリ Phoenix でも、プラグインローダー Sunbird 経由で動きます。Sunbird（sunbird.tools）をインストールして一度 Sunbird から Discord を起動すると、Orbek のパネルに「Phoenix にインストール」が表示されます。動画・アクティビティ・ゲームのクエストに対応。配信は通常の Discord が必要で、報酬は Phoenix のクエストページで受け取ります。
+> **🔥 Discord Phoenix** – Orbek は Phoenix（Rust で作り直された Discord の新アプリ）で、そのプラグインローダー Sunbird を通じて動きます。Sunbird（sunbird.tools）をインストールして一度それで Discord を起動すると、Orbek のパネルに「Phoenix にインストール」が表示されます。動画・アクティビティ・ゲームが動作し、アカウントの上に進捗パネルが出ます。配信は通常版 Discord が必要です。「報酬受け取りを自動クリック」が有効なら Discord の API で報酬を受け取り、CAPTCHA が必要な場合はクエストページを開きます。両方の Discord が開いていると、Orbek は使っている方を選び、見た目も合わせて切り替えます。
 
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
@@ -26,6 +26,7 @@
 - **ワンクリックでセットアップ** – OrbekがVencordをダウンロードし、プラグインを追加してビルドし、Discordに組み込みます。手作業は不要です。
 - **オプションの自動化** – Orbekにクエストを自動で、複数同時に実行させられます。初期設定はオフ – Discordが禁止しているため自己責任で。
 - **自動でアップデート** – 新しいバージョンはGitHubのリリースから取得し、SHA-256で確認します。12言語対応。
+- **Discord バッジ（任意）** – Game Variety と Game Time。rico (aboveproof) の BadgeFarmer を参考にしています。既定で無効、クエストがないときだけ動作 – Discord の規約違反、自己責任で。
 
 ## チュートリアル
 

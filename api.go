@@ -68,7 +68,7 @@ func (e *Engine) view() map[string]any {
 		"app": appName, "closing": e.closing, "dataDir": e.dir, "dataDefault": dataDirIn(defaultRoot()), "dataCustom": readLocation().Root != "", "version": version, "lang": curLang.Load(), "winGen": e.winGen,
 		"connected": e.connectedLocked(), "lastAt": ms(e.lastAt), "user": s.User, "loaded": s.Loaded, "err": s.Err,
 		"orbs": s.Orbs, "runs": runs, "queue": queue, "desktop": s.Desktop, "plugin": s.Plugin, "pluginWait": e.plugWaitLocked(), "pluginStuck": e.plugStuckLocked(), "phoenix": e.phoenix,
-		"client": s.Client, "clients": e.clientsLocked(), "unseen": unseenOf(s.Unseen), "enrollBlockedUntil": s.EnrollLock, "sunbird": e.sunbird, "sunbirdBusy": e.sunbirdBusy,
+		"client": s.Client, "clients": e.clientsLocked(), "unseen": unseenOf(s.Unseen), "enrollBlockedUntil": s.EnrollLock, "badges": e.badgeViewLocked(), "sunbird": e.sunbird, "sunbirdBusy": e.sunbirdBusy,
 		"pluginLatest": pluginVersion(), "vencord": vencord, "usage": currentUsage(), "games": e.gameListLocked(), "rpc": map[string]any{"state": e.rpcState, "ready": discordAppID != "", "err": e.rpcErr}, "statsOn": statsURL != "", "alert": e.alert, "orbTile": e.set.OrbTile, "orbTiles": e.set.OrbTiles, "orbGlyph": e.set.OrbGlyph,
 		"setup":    e.setup.view(),
 		"update":   map[string]any{"state": e.upd.State, "latest": e.upd.Latest, "checked": ms(e.upd.Checked), "doneAt": ms(e.upd.Done), "from": e.upd.From, "got": updGot.Load(), "size": updSize.Load()},
@@ -176,6 +176,25 @@ func (s *server) handleOp(r opReq) map[string]any {
 				e.set.AutoUpdate = boolean(v)
 			case "clickSelf":
 				e.set.ClickSelf = boolean(v)
+			case "badgesOn":
+				e.set.BadgesOn = boolean(v)
+				if e.set.BadgesOn {
+					e.log.Info("L.badgesOn")
+				} else {
+					e.log.Info("L.badgesOff")
+				}
+			case "badgeVariety":
+				e.set.BadgeVariety = boolean(v)
+			case "badgeTime":
+				e.set.BadgeTime = boolean(v)
+			case "badgeGames":
+				if n := int(num(v)); n >= 1 && n <= 500 {
+					e.set.BadgeGames = n
+				}
+			case "badgeHours":
+				if n := int(num(v)); n >= 1 && n <= 10000 {
+					e.set.BadgeHours = n
+				}
 			case "fastClose":
 				e.set.FastClose = boolean(v)
 			case "questBar":
@@ -252,6 +271,11 @@ func (s *server) handleOp(r opReq) map[string]any {
 				e.log.Warn("L.autostartFail", err)
 			}
 		}
+	case "badgeReset": // the Badges page's "Start over": Orbek forgets what it reported (Discord does not)
+		e.mu.Lock()
+		e.badges = badgeLedger{}
+		writeJSON(filepath.Join(e.dir, "badges.json"), e.badges)
+		e.mu.Unlock()
 	case "clearLog":
 		e.log.clear()
 	case "pluginInstall":
@@ -289,6 +313,9 @@ func (s *server) handleOp(r opReq) map[string]any {
 		e.mu.Lock()
 		e.sunbird = findSunbird()
 		e.mu.Unlock()
+		return map[string]any{"ok": true}
+	case "badgeSource": // the Badges page's credit: BadgeFarmer, whose idea and research Orbek's badges follow
+		openURL("https://github.com/aboveproof/BadgeFarmer")
 		return map[string]any{"ok": true}
 	case "sunbirdSite":
 		openURL("https://sunbird.tools/")

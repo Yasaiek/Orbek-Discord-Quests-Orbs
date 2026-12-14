@@ -3,7 +3,8 @@
 KEYS = ["title", "eyebrow", "h1", "lead", "dl", "gh", "dls", "live",
         "f1t", "f1", "f2t", "f2", "f3t", "f3", "f4t", "f4", "f5t", "f5", "f6t", "f6",
         "tutT", "faqT", "q1", "a1", "q2", "a2", "q3", "a3", "q4", "a4", "q5", "foot",
-        "website", "changelog", "bug", "whatT", "buildT", "build1", "disclaimerT", "disclaimer"]
+        "website", "changelog", "bug", "whatT", "buildT", "build1", "disclaimerT", "disclaimer",
+        "next", "phxT", "phx", "f7t", "f7"]
 T = {}
 T["en"] = [
  "Orbek – Discord Quests and Orbs in one window", "Windows · free · open source · beta",
@@ -233,5 +234,95 @@ T["zh_CN"] = [
  "支持哪些语言？", "Orbek 与 Discord 和 Vencord 无关。MIT 许可证。",
  "网站", "更新日志", "报告问题", "功能", "从源码构建", "Go 1.24 或更新版本：", "免责声明",
  "自动完成 Discord 任务违反 Discord 规则。Orbek 与 Discord 无关。使用风险自负。"]
+
+# the Phoenix note (site and READMEs) and the Badges feature, added to every language
+for _code, _more in {
+ "en": [
+  "🔥 Now in Discord Phoenix ↓",
+  "Discord Phoenix",
+  "Orbek works in Phoenix – Discord's new app rebuilt in Rust – through Sunbird, a plugin loader for it. Install Sunbird (sunbird.tools) and start Discord through it once; Orbek's panel then shows “Install for Phoenix”. Videos, activities and games work there, with a progress panel above your account; streams still need the regular Discord. With “Click Claim reward by itself” on, rewards are claimed through Discord's API – when Discord wants a captcha, the Quests page opens for your click. With both Discords open, Orbek picks the one you use and changes its look with it.",
+  "Discord badges (optional)",
+  "Game Variety and Game Time, after BadgeFarmer by rico (aboveproof). Off by default and only when there are no quests to do – against Discord's rules, at your own risk."
+ ],
+ "pl": [
+  "🔥 Już w Discord Feniks ↓",
+  "Discord Feniks (Phoenix)",
+  "Orbek działa w Feniksie – nowej aplikacji Discorda napisanej w Rust – przez Sunbirda, loader wtyczek do niej. Zainstaluj Sunbirda (sunbird.tools) i raz uruchom przez niego Discorda; panel Orbka pokaże wtedy „Zainstaluj do Feniksa”. Filmy, aktywności i gry działają tam, z panelem postępu nad Twoim kontem; streamy dalej wymagają zwykłego Discorda. Przy włączonym „Klikaj »Odbierz nagrodę« samo” nagrody odbierają się przez API Discorda – gdy Discord chce captchy, otwiera się strona zadań do kliknięcia. Gdy działają oba Discordy, Orbek wybiera ten, którego używasz, i razem z nim zmienia wygląd.",
+  "Odznaki Discorda (opcjonalnie)",
+  "Game Variety i Game Time, na podstawie BadgeFarmera autorstwa rico (aboveproof). Domyślnie wyłączone i tylko wtedy, gdy nie ma zadań – wbrew zasadom Discorda, na własne ryzyko."
+ ],
+ "de": [
+  "🔥 Jetzt in Discord Phoenix ↓",
+  "Discord Phoenix",
+  "Orbek läuft in Phoenix – Discords neuer, in Rust geschriebener App – über Sunbird, einen Plugin-Loader dafür. Installiere Sunbird (sunbird.tools) und starte Discord einmal darüber; Orbeks Panel zeigt dann „Für Phoenix installieren“. Videos, Aktivitäten und Spiele gehen dort, mit einem Fortschritts-Panel über deinem Konto; Streams brauchen weiter das normale Discord. Mit „„Belohnung abholen“ selbst klicken“ werden Belohnungen über Discords API abgeholt – will Discord ein Captcha, öffnet sich die Quest-Seite für deinen Klick. Laufen beide Discords, nimmt Orbek das, das du nutzt, und passt sein Aussehen an.",
+  "Discord-Abzeichen (optional)",
+  "Game Variety und Game Time, nach BadgeFarmer von rico (aboveproof). Standardmäßig aus und nur, wenn keine Quests zu tun sind – gegen Discords Regeln, auf eigenes Risiko."
+ ],
+ "fr": [
+  "🔥 Maintenant dans Discord Phoenix ↓",
+  "Discord Phoenix",
+  "Orbek marche dans Phoenix – la nouvelle appli de Discord réécrite en Rust – via Sunbird, un chargeur de plugins pour elle. Installe Sunbird (sunbird.tools) et lance Discord une fois par lui ; le panneau d'Orbek affiche alors « Installer pour Phoenix ». Vidéos, activités et jeux y marchent, avec un panneau de progression au-dessus de ton compte ; les streams demandent toujours le Discord normal. Avec « Cliquer tout seul sur Récupérer » activé, les récompenses sont récupérées via l'API de Discord – si Discord veut un captcha, la page des quêtes s'ouvre pour ton clic. Avec les deux Discord ouverts, Orbek prend celui que tu utilises et change d'apparence avec lui.",
+  "Badges Discord (optionnel)",
+  "Game Variety et Game Time, d'après BadgeFarmer de rico (aboveproof). Désactivé par défaut et seulement quand il n'y a pas de quêtes – contre les règles de Discord, à tes risques."
+ ],
+ "es": [
+  "🔥 Ya en Discord Phoenix ↓",
+  "Discord Phoenix",
+  "Orbek funciona en Phoenix – la nueva app de Discord reescrita en Rust – a través de Sunbird, un cargador de plugins para ella. Instala Sunbird (sunbird.tools) y abre Discord una vez con él; el panel de Orbek mostrará «Instalar para Phoenix». Vídeos, actividades y juegos funcionan allí, con un panel de progreso encima de tu cuenta; los streams siguen necesitando el Discord normal. Con «Pulsar Reclamar solo» activado, las recompensas se reclaman por la API de Discord; si Discord pide un captcha, se abre la página de misiones para tu clic. Con los dos Discord abiertos, Orbek elige el que usas y cambia de aspecto con él.",
+  "Insignias de Discord (opcional)",
+  "Game Variety y Game Time, según BadgeFarmer de rico (aboveproof). Desactivado por defecto y solo cuando no hay misiones: contra las normas de Discord, bajo tu riesgo."
+ ],
+ "it": [
+  "🔥 Ora in Discord Phoenix ↓",
+  "Discord Phoenix",
+  "Orbek funziona in Phoenix – la nuova app di Discord riscritta in Rust – tramite Sunbird, un caricatore di plugin per essa. Installa Sunbird (sunbird.tools) e avvia Discord una volta con esso; il pannello di Orbek mostrerà «Installa per Phoenix». Video, attività e giochi funzionano lì, con un pannello di avanzamento sopra il tuo account; gli stream richiedono ancora il Discord normale. Con «Clicca Riscatta da solo» attivo, le ricompense si riscattano tramite l'API di Discord – se Discord vuole un captcha, si apre la pagina delle missioni per il tuo clic. Con entrambi i Discord aperti, Orbek sceglie quello che usi e cambia aspetto con lui.",
+  "Badge di Discord (opzionale)",
+  "Game Variety e Game Time, sul modello di BadgeFarmer di rico (aboveproof). Disattivato di default e solo quando non ci sono missioni – contro le regole di Discord, a tuo rischio."
+ ],
+ "pt_BR": [
+  "🔥 Agora no Discord Phoenix ↓",
+  "Discord Phoenix",
+  "O Orbek funciona no Phoenix – o novo app do Discord reescrito em Rust – pelo Sunbird, um carregador de plugins para ele. Instale o Sunbird (sunbird.tools) e abra o Discord uma vez por ele; o painel do Orbek mostrará “Instalar para o Phoenix”. Vídeos, atividades e jogos funcionam lá, com um painel de progresso acima da sua conta; streams ainda precisam do Discord normal. Com “Clicar em Resgatar sozinho” ativado, as recompensas são resgatadas pela API do Discord – se o Discord pedir um captcha, a página de missões abre para o seu clique. Com os dois Discord abertos, o Orbek escolhe o que você usa e muda a aparência com ele.",
+  "Insígnias do Discord (opcional)",
+  "Game Variety e Game Time, com base no BadgeFarmer de rico (aboveproof). Desativado por padrão e só quando não há missões – contra as regras do Discord, por sua conta e risco."
+ ],
+ "ru": [
+  "🔥 Теперь в Discord Phoenix ↓",
+  "Discord Phoenix",
+  "Orbek работает в Phoenix – новом приложении Discord, переписанном на Rust, – через Sunbird, загрузчик плагинов для него. Установи Sunbird (sunbird.tools) и один раз запусти Discord через него; в панели Orbek появится «Установить для Phoenix». Видео, активности и игры там работают, с панелью прогресса над твоим аккаунтом; для стримов по-прежнему нужен обычный Discord. С включённым «Нажимать „Получить награду“ самому» награды получаются через API Discord – если Discord просит капчу, открывается страница заданий для твоего клика. Если открыты оба Discord, Orbek выбирает тот, которым ты пользуешься, и меняет вид вместе с ним.",
+  "Значки Discord (по желанию)",
+  "Game Variety и Game Time, по образцу BadgeFarmer от rico (aboveproof). По умолчанию выключено и только когда нет заданий – против правил Discord, на свой риск."
+ ],
+ "uk": [
+  "🔥 Тепер у Discord Phoenix ↓",
+  "Discord Phoenix",
+  "Orbek працює в Phoenix – новому застосунку Discord, переписаному на Rust, – через Sunbird, завантажувач плагінів для нього. Встанови Sunbird (sunbird.tools) і раз запусти Discord через нього; у панелі Orbek з'явиться «Встановити для Phoenix». Відео, активності та ігри там працюють, з панеллю прогресу над твоїм акаунтом; для стрімів і далі потрібен звичайний Discord. З увімкненим «Натискати „Отримати нагороду“ самому» нагороди отримуються через API Discord – якщо Discord просить капчу, відкривається сторінка завдань для твого кліку. Якщо відкриті обидва Discord, Orbek обирає той, яким ти користуєшся, і змінює вигляд разом із ним.",
+  "Значки Discord (за бажанням)",
+  "Game Variety і Game Time, за зразком BadgeFarmer від rico (aboveproof). За замовчуванням вимкнено і лише коли немає завдань – проти правил Discord, на власний ризик."
+ ],
+ "tr": [
+  "🔥 Artık Discord Phoenix'te ↓",
+  "Discord Phoenix",
+  "Orbek, Discord'un Rust ile yeniden yazılmış yeni uygulaması Phoenix'te, onun eklenti yükleyicisi Sunbird üzerinden çalışır. Sunbird'ü (sunbird.tools) kur ve Discord'u bir kez onunla aç; Orbek'in panelinde “Phoenix için kur” görünür. Videolar, etkinlikler ve oyunlar orada çalışır, hesabının üstünde bir ilerleme paneliyle; yayınlar için hâlâ normal Discord gerekir. “Ödülü al'a kendisi tıklasın” açıkken ödüller Discord API'siyle alınır – Discord captcha isterse görevler sayfası senin tıklaman için açılır. İki Discord da açıkken Orbek kullandığını seçer ve görünümünü ona göre değiştirir.",
+  "Discord rozetleri (isteğe bağlı)",
+  "Game Variety ve Game Time, rico (aboveproof) tarafından BadgeFarmer'a dayanır. Varsayılan kapalı ve yalnızca görev yokken – Discord kurallarına aykırı, risk sende."
+ ],
+ "ja": [
+  "🔥 Discord Phoenix に対応 ↓",
+  "Discord Phoenix",
+  "Orbek は Phoenix（Rust で作り直された Discord の新アプリ）で、そのプラグインローダー Sunbird を通じて動きます。Sunbird（sunbird.tools）をインストールして一度それで Discord を起動すると、Orbek のパネルに「Phoenix にインストール」が表示されます。動画・アクティビティ・ゲームが動作し、アカウントの上に進捗パネルが出ます。配信は通常版 Discord が必要です。「報酬受け取りを自動クリック」が有効なら Discord の API で報酬を受け取り、CAPTCHA が必要な場合はクエストページを開きます。両方の Discord が開いていると、Orbek は使っている方を選び、見た目も合わせて切り替えます。",
+  "Discord バッジ（任意）",
+  "Game Variety と Game Time。rico (aboveproof) の BadgeFarmer を参考にしています。既定で無効、クエストがないときだけ動作 – Discord の規約違反、自己責任で。"
+ ],
+ "zh_CN": [
+  "🔥 现已支持 Discord Phoenix ↓",
+  "Discord Phoenix",
+  "Orbek 通过 Sunbird（Phoenix 的插件加载器）在 Phoenix——用 Rust 重写的 Discord 新应用——中运行。安装 Sunbird（sunbird.tools）并用它启动一次 Discord，Orbek 面板就会显示“安装到 Phoenix”。视频、活动和游戏都能在那里完成，账号上方会显示进度面板；直播仍需要普通版 Discord。开启“自动点击领取奖励”后，奖励通过 Discord API 领取——如果 Discord 需要验证码，会打开任务页面让你点击。两个 Discord 同时打开时，Orbek 会选择你正在用的那个，并随之切换外观。",
+  "Discord 徽章（可选）",
+  "Game Variety 与 Game Time，参考 rico (aboveproof) 的 BadgeFarmer。默认关闭，只在没有任务时运行——违反 Discord 规则，风险自负。"
+ ]
+}.items():
+    T[_code] = T[_code] + _more
+
 for k, v in T.items():
     assert len(v) == len(KEYS), (k, len(v))

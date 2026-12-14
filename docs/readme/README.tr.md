@@ -9,7 +9,7 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">Hata bildir</a> &nbsp;·&nbsp;
   <a href="#support">☕ Destekle</a>
 </p>
-> **🔥 Discord Phoenix** – Orbek, Discord'un Rust ile yeniden yazılan yeni uygulaması Phoenix'te, onun için bir eklenti yükleyicisi olan Sunbird ile çalışır. Sunbird'ü kur (sunbird.tools) ve Discord'u bir kez onunla aç; Orbek panelinde "Phoenix için kur" görünür. Videolar, aktiviteler ve oyunlar orada çalışır; yayınlar için hâlâ normal Discord gerekir, ödülleri ise Phoenix'in Görevler sayfasından alırsın.
+> **🔥 Discord Phoenix** – Orbek, Discord'un Rust ile yeniden yazılmış yeni uygulaması Phoenix'te, onun eklenti yükleyicisi Sunbird üzerinden çalışır. Sunbird'ü (sunbird.tools) kur ve Discord'u bir kez onunla aç; Orbek'in panelinde “Phoenix için kur” görünür. Videolar, etkinlikler ve oyunlar orada çalışır, hesabının üstünde bir ilerleme paneliyle; yayınlar için hâlâ normal Discord gerekir. “Ödülü al'a kendisi tıklasın” açıkken ödüller Discord API'siyle alınır – Discord captcha isterse görevler sayfası senin tıklaman için açılır. İki Discord da açıkken Orbek kullandığını seçer ve görünümünü ona göre değiştirir.
 
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
@@ -26,6 +26,7 @@
 - **Tek tıkla kurulum** – Orbek Vencord'u indirir, eklentisini ekler, derler ve Discord'a bağlar. Elle kurulacak bir şey yok.
 - **İsteğe bağlı otomasyon** – Orbek görevleri kendisi, birkaçını aynı anda yapabilir. Varsayılan olarak kapalı – Discord bunu yasaklar, risk sana ait.
 - **Kendini günceller** – Yeni sürümler GitHub sürümlerinden gelir ve SHA-256 ile doğrulanır. 12 dil.
+- **Discord rozetleri (isteğe bağlı)** – Game Variety ve Game Time, rico (aboveproof) tarafından BadgeFarmer'a dayanır. Varsayılan kapalı ve yalnızca görev yokken – Discord kurallarına aykırı, risk sende.
 
 ## Rehber
 

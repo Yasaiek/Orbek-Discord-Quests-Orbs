@@ -8,7 +8,6 @@ const SITE = {
   "lead": "Orbek shows all Discord quests – for Orbs, Discord cosmetics and in-game rewards – sorted the way you want, with progress you can watch live. It installs everything it needs in Discord with one click.",
   "dl": "Download for Windows",
   "gh": "Source on GitHub",
-  "next": "🔥 Now in Discord Phoenix ↓",
   "dls": "downloads",
   "live": "Live preview – click around. It runs on made-up data, nothing is real.",
   "f1t": "All quests in one place",
@@ -23,8 +22,6 @@ const SITE = {
   "f5": "Let Orbek do quests by itself, several at once. Off by default – Discord forbids it, so it is at your own risk.",
   "f6t": "Updates itself",
   "f6": "New versions come from GitHub releases, checked against their SHA-256. 12 languages.",
-  "phxT": "Discord Phoenix",
-  "phx": "Orbek works in Phoenix – Discord's new app rebuilt in Rust – through Sunbird, a plugin loader for it. Install Sunbird (sunbird.tools) and start Discord through it once; Orbek's panel then shows “Install for Phoenix”. Videos, activities and games work there; streams still need the regular Discord, and you claim rewards on Phoenix's Quests page.",
   "tutT": "Tutorial",
   "faqT": "Questions",
   "q1": "Is it allowed?",
@@ -45,6 +42,11 @@ const SITE = {
   "build1": "Go 1.24 or newer:",
   "disclaimerT": "Disclaimer",
   "disclaimer": "Doing Discord quests automatically is against Discord's rules. Orbek is not affiliated with Discord. You use it at your own risk.",
+  "next": "🔥 Now in Discord Phoenix ↓",
+  "phxT": "Discord Phoenix",
+  "phx": "Orbek works in Phoenix – Discord's new app rebuilt in Rust – through Sunbird, a plugin loader for it. Install Sunbird (sunbird.tools) and start Discord through it once; Orbek's panel then shows “Install for Phoenix”. Videos, activities and games work there, with a progress panel above your account; streams still need the regular Discord. With “Click Claim reward by itself” on, rewards are claimed through Discord's API – when Discord wants a captcha, the Quests page opens for your click. With both Discords open, Orbek picks the one you use and changes its look with it.",
+  "f7t": "Discord badges (optional)",
+  "f7": "Game Variety and Game Time, after BadgeFarmer by rico (aboveproof). Off by default and only when there are no quests to do – against Discord's rules, at your own risk.",
   "tut": [
    [
     "Download and run Orbek",
@@ -52,7 +54,7 @@ const SITE = {
    ],
    [
     "Click “Install everything”",
-    "On the Setup tab Orbek downloads Node.js and Vencord, puts the plugin in, builds it and hooks it into Discord. It takes a few minutes. Your Vencord settings, themes and other plugins stay as they are."
+    "On the Setup tab Orbek downloads Node.js and Vencord, puts the plugin in, builds it and hooks it into Discord. It takes a few minutes. Vencord is built again from source, but nothing you already have breaks: Vencord's settings, themes, the plugins you switched on in Vencord's settings and your other userplugins (for example DMLogger) stay as they are – Orbek only writes its own folder, src/userplugins/orbQuests."
    ],
    [
     "Discord restarts by itself",
@@ -90,7 +92,6 @@ const SITE = {
   "lead": "Orbek pokazuje wszystkie zadania Discorda – za Orby, kosmetyki Discorda i nagrody w grach – posortowane tak, jak chcesz, z postępem na żywo. Wszystko, czego potrzebuje w Discordzie, instaluje jednym kliknięciem.",
   "dl": "Pobierz na Windowsa",
   "gh": "Kod na GitHubie",
-  "next": "🔥 Już w Discord Feniks ↓",
   "dls": "pobrań",
   "live": "Podgląd na żywo – klikaj śmiało. Działa na zmyślonych danych, nic nie jest prawdziwe.",
   "f1t": "Wszystkie zadania w jednym miejscu",
@@ -105,8 +106,6 @@ const SITE = {
   "f5": "Orbek może robić zadania sam, kilka naraz. Domyślnie wyłączony – Discord tego zabrania, więc na własne ryzyko.",
   "f6t": "Sam się aktualizuje",
   "f6": "Nowe wersje pobiera z wydań na GitHubie i sprawdza ich SHA-256. 12 języków.",
-  "phxT": "Discord Feniks (Phoenix)",
-  "phx": "Orbek działa w Feniksie (Phoenix) – nowej aplikacji Discorda napisanej w Rust – przez Sunbirda, loader wtyczek do niej. Zainstaluj Sunbirda (sunbird.tools) i raz uruchom przez niego Discorda; w panelu Orbka pojawi się „Zainstaluj do Feniksa”. Działają filmy, aktywności i gry; streamy wymagają na razie zwykłego Discorda, a nagrody odbierasz na stronie Zadań w Feniksie.",
   "tutT": "Poradnik",
   "faqT": "Pytania",
   "q1": "Czy to jest dozwolone?",
@@ -127,6 +126,11 @@ const SITE = {
   "build1": "Go 1.24 lub nowsze:",
   "disclaimerT": "Zastrzeżenie",
   "disclaimer": "Automatyczne robienie zadań Discorda łamie jego zasady. Orbek nie jest powiązany z Discordem. Używasz go na własną odpowiedzialność.",
+  "next": "🔥 Już w Discord Feniks ↓",
+  "phxT": "Discord Feniks (Phoenix)",
+  "phx": "Orbek działa w Feniksie – nowej aplikacji Discorda napisanej w Rust – przez Sunbirda, loader wtyczek do niej. Zainstaluj Sunbirda (sunbird.tools) i raz uruchom przez niego Discorda; panel Orbka pokaże wtedy „Zainstaluj do Feniksa”. Filmy, aktywności i gry działają tam, z panelem postępu nad Twoim kontem; streamy dalej wymagają zwykłego Discorda. Przy włączonym „Klikaj »Odbierz nagrodę« samo” nagrody odbierają się przez API Discorda – gdy Discord chce captchy, otwiera się strona zadań do kliknięcia. Gdy działają oba Discordy, Orbek wybiera ten, którego używasz, i razem z nim zmienia wygląd.",
+  "f7t": "Odznaki Discorda (opcjonalnie)",
+  "f7": "Game Variety i Game Time, na podstawie BadgeFarmera autorstwa rico (aboveproof). Domyślnie wyłączone i tylko wtedy, gdy nie ma zadań – wbrew zasadom Discorda, na własne ryzyko.",
   "tut": [
    [
     "Pobierz i uruchom Orbka",
@@ -134,7 +138,7 @@ const SITE = {
    ],
    [
     "Kliknij „Zainstaluj wszystko”",
-    "W zakładce Instalacja Orbek sam pobierze Node.js i Vencorda, wgra plugin, zbuduje go i podepnie do Discorda. Trwa to kilka minut. Twoje ustawienia Vencorda, motywy i inne pluginy zostają bez zmian."
+    "W zakładce Instalacja Orbek sam pobierze Node.js i Vencorda, wgra plugin, zbuduje go i podepnie do Discorda. Trwa to kilka minut. Vencord buduje się od nowa ze źródeł, ale nic, co już masz, się nie psuje: ustawienia Vencorda, motywy, pluginy włączone w ustawieniach Vencorda i Twoje inne userpluginy (np. DMLogger) zostają bez zmian – Orbek zapisuje tylko swój folder src/userplugins/orbQuests."
    ],
    [
     "Discord sam się uruchomi",
@@ -172,7 +176,6 @@ const SITE = {
   "lead": "Orbek zeigt alle Discord-Quests – für Orbs, Discord-Kosmetik und Spielbelohnungen – sortiert, wie du willst, mit Fortschritt live. Alles, was es in Discord braucht, installiert es mit einem Klick.",
   "dl": "Für Windows laden",
   "gh": "Quellcode auf GitHub",
-  "next": "🔥 Jetzt in Discord Phoenix ↓",
   "dls": "Downloads",
   "live": "Live-Vorschau – klick dich durch. Sie läuft mit erfundenen Daten, nichts ist echt.",
   "f1t": "Alle Quests an einem Ort",
@@ -187,8 +190,6 @@ const SITE = {
   "f5": "Orbek kann Quests selbst erledigen, mehrere gleichzeitig. Standardmäßig aus – Discord verbietet es, also auf eigenes Risiko.",
   "f6t": "Aktualisiert sich selbst",
   "f6": "Neue Versionen kommen aus den GitHub-Releases, geprüft per SHA-256. 12 Sprachen.",
-  "phxT": "Discord Phoenix",
-  "phx": "Orbek läuft in Phoenix – Discords neuer, in Rust gebauter App – über Sunbird, einen Plugin-Loader dafür. Installiere Sunbird (sunbird.tools) und starte Discord einmal darüber; Orbeks Panel zeigt dann „Für Phoenix installieren“. Videos, Aktivitäten und Spiele funktionieren dort; Streams brauchen noch das normale Discord, und Belohnungen holst du auf der Quests-Seite von Phoenix ab.",
   "tutT": "Anleitung",
   "faqT": "Fragen",
   "q1": "Ist das erlaubt?",
@@ -209,6 +210,11 @@ const SITE = {
   "build1": "Go 1.24 oder neuer:",
   "disclaimerT": "Haftungsausschluss",
   "disclaimer": "Discord-Quests automatisch zu erledigen verstößt gegen Discords Regeln. Orbek ist nicht mit Discord verbunden. Nutzung auf eigenes Risiko.",
+  "next": "🔥 Jetzt in Discord Phoenix ↓",
+  "phxT": "Discord Phoenix",
+  "phx": "Orbek läuft in Phoenix – Discords neuer, in Rust geschriebener App – über Sunbird, einen Plugin-Loader dafür. Installiere Sunbird (sunbird.tools) und starte Discord einmal darüber; Orbeks Panel zeigt dann „Für Phoenix installieren“. Videos, Aktivitäten und Spiele gehen dort, mit einem Fortschritts-Panel über deinem Konto; Streams brauchen weiter das normale Discord. Mit „„Belohnung abholen“ selbst klicken“ werden Belohnungen über Discords API abgeholt – will Discord ein Captcha, öffnet sich die Quest-Seite für deinen Klick. Laufen beide Discords, nimmt Orbek das, das du nutzt, und passt sein Aussehen an.",
+  "f7t": "Discord-Abzeichen (optional)",
+  "f7": "Game Variety und Game Time, nach BadgeFarmer von rico (aboveproof). Standardmäßig aus und nur, wenn keine Quests zu tun sind – gegen Discords Regeln, auf eigenes Risiko.",
   "tut": [
    [
     "Orbek laden und starten",
@@ -216,7 +222,7 @@ const SITE = {
    ],
    [
     "Auf „Alles installieren“ klicken",
-    "Im Tab Einrichtung lädt Orbek Node.js und Vencord, legt das Plugin hinein, baut es und hängt es in Discord ein. Das dauert ein paar Minuten. Deine Vencord-Einstellungen, Themes und anderen Plugins bleiben erhalten."
+    "Im Tab Einrichtung lädt Orbek Node.js und Vencord, legt das Plugin hinein, baut es und hängt es in Discord ein. Das dauert ein paar Minuten. Vencord wird aus dem Quellcode neu gebaut, aber nichts Vorhandenes geht kaputt: Vencord-Einstellungen, Themes, die in den Vencord-Einstellungen eingeschalteten Plugins und deine anderen Userplugins (z. B. DMLogger) bleiben – Orbek schreibt nur seinen eigenen Ordner src/userplugins/orbQuests."
    ],
    [
     "Discord startet von selbst neu",
@@ -254,7 +260,6 @@ const SITE = {
   "lead": "Orbek affiche toutes les quêtes Discord – pour des Orbs, des cosmétiques Discord et des récompenses en jeu – triées comme tu veux, avec la progression en direct. Il installe tout ce qu'il lui faut dans Discord en un clic.",
   "dl": "Télécharger pour Windows",
   "gh": "Code sur GitHub",
-  "next": "🔥 Maintenant dans Discord Phoenix ↓",
   "dls": "téléchargements",
   "live": "Aperçu en direct – clique partout. Il tourne sur des données inventées, rien n'est réel.",
   "f1t": "Toutes les quêtes au même endroit",
@@ -269,8 +274,6 @@ const SITE = {
   "f5": "Orbek peut faire les quêtes tout seul, plusieurs à la fois. Désactivée par défaut – Discord l'interdit, donc à tes risques.",
   "f6t": "Se met à jour tout seul",
   "f6": "Les nouvelles versions viennent des releases GitHub, vérifiées par SHA-256. 12 langues.",
-  "phxT": "Discord Phoenix",
-  "phx": "Orbek fonctionne dans Phoenix – la nouvelle application de Discord réécrite en Rust – via Sunbird, un chargeur de plugins pour elle. Installe Sunbird (sunbird.tools) et lance Discord une fois avec ; le panneau d'Orbek affiche alors « Installer pour Phoenix ». Vidéos, activités et jeux y fonctionnent ; les streams demandent encore le Discord habituel, et tu récupères les récompenses sur la page Quêtes de Phoenix.",
   "tutT": "Tutoriel",
   "faqT": "Questions",
   "q1": "Est-ce autorisé ?",
@@ -291,6 +294,11 @@ const SITE = {
   "build1": "Go 1.24 ou plus récent :",
   "disclaimerT": "Avertissement",
   "disclaimer": "Faire les quêtes Discord automatiquement enfreint les règles de Discord. Orbek n'est pas affilié à Discord. Tu l'utilises à tes risques.",
+  "next": "🔥 Maintenant dans Discord Phoenix ↓",
+  "phxT": "Discord Phoenix",
+  "phx": "Orbek marche dans Phoenix – la nouvelle appli de Discord réécrite en Rust – via Sunbird, un chargeur de plugins pour elle. Installe Sunbird (sunbird.tools) et lance Discord une fois par lui ; le panneau d'Orbek affiche alors « Installer pour Phoenix ». Vidéos, activités et jeux y marchent, avec un panneau de progression au-dessus de ton compte ; les streams demandent toujours le Discord normal. Avec « Cliquer tout seul sur Récupérer » activé, les récompenses sont récupérées via l'API de Discord – si Discord veut un captcha, la page des quêtes s'ouvre pour ton clic. Avec les deux Discord ouverts, Orbek prend celui que tu utilises et change d'apparence avec lui.",
+  "f7t": "Badges Discord (optionnel)",
+  "f7": "Game Variety et Game Time, d'après BadgeFarmer de rico (aboveproof). Désactivé par défaut et seulement quand il n'y a pas de quêtes – contre les règles de Discord, à tes risques.",
   "tut": [
    [
     "Télécharge et lance Orbek",
@@ -298,7 +306,7 @@ const SITE = {
    ],
    [
     "Clique sur « Tout installer »",
-    "Dans l'onglet Installation, Orbek télécharge Node.js et Vencord, y met le plugin, le compile et le branche sur Discord. Ça prend quelques minutes. Tes réglages Vencord, thèmes et autres plugins restent tels quels."
+    "Dans l'onglet Installation, Orbek télécharge Node.js et Vencord, y met le plugin, le compile et le branche sur Discord. Ça prend quelques minutes. Vencord est recompilé depuis les sources, mais rien de ce que tu as ne casse : réglages de Vencord, thèmes, plugins activés dans les réglages de Vencord et tes autres userplugins (par ex. DMLogger) restent tels quels – Orbek n'écrit que son propre dossier src/userplugins/orbQuests."
    ],
    [
     "Discord redémarre tout seul",
@@ -336,7 +344,6 @@ const SITE = {
   "lead": "Orbek muestra todas las misiones de Discord – por Orbs, cosméticos de Discord y recompensas en juegos – ordenadas como quieras, con el progreso en directo. Instala todo lo que necesita en Discord con un clic.",
   "dl": "Descargar para Windows",
   "gh": "Código en GitHub",
-  "next": "🔥 Ya en Discord Phoenix ↓",
   "dls": "descargas",
   "live": "Vista previa en directo – pulsa donde quieras. Usa datos inventados, nada es real.",
   "f1t": "Todas las misiones en un sitio",
@@ -351,8 +358,6 @@ const SITE = {
   "f5": "Orbek puede hacer las misiones solo, varias a la vez. Desactivada por defecto – Discord lo prohíbe, así que bajo tu responsabilidad.",
   "f6t": "Se actualiza solo",
   "f6": "Las nuevas versiones vienen de los releases de GitHub, comprobadas con SHA-256. 12 idiomas.",
-  "phxT": "Discord Phoenix",
-  "phx": "Orbek funciona en Phoenix –la nueva app de Discord hecha en Rust– con Sunbird, un cargador de plugins para ella. Instala Sunbird (sunbird.tools) y abre Discord una vez con él; el panel de Orbek mostrará «Instalar para Phoenix». Allí funcionan vídeos, actividades y juegos; los streams aún necesitan el Discord normal, y las recompensas se reclaman en la página de Misiones de Phoenix.",
   "tutT": "Tutorial",
   "faqT": "Preguntas",
   "q1": "¿Está permitido?",
@@ -373,6 +378,11 @@ const SITE = {
   "build1": "Go 1.24 o más nuevo:",
   "disclaimerT": "Aviso",
   "disclaimer": "Hacer misiones de Discord automáticamente va contra sus normas. Orbek no está afiliado a Discord. Lo usas bajo tu responsabilidad.",
+  "next": "🔥 Ya en Discord Phoenix ↓",
+  "phxT": "Discord Phoenix",
+  "phx": "Orbek funciona en Phoenix – la nueva app de Discord reescrita en Rust – a través de Sunbird, un cargador de plugins para ella. Instala Sunbird (sunbird.tools) y abre Discord una vez con él; el panel de Orbek mostrará «Instalar para Phoenix». Vídeos, actividades y juegos funcionan allí, con un panel de progreso encima de tu cuenta; los streams siguen necesitando el Discord normal. Con «Pulsar Reclamar solo» activado, las recompensas se reclaman por la API de Discord; si Discord pide un captcha, se abre la página de misiones para tu clic. Con los dos Discord abiertos, Orbek elige el que usas y cambia de aspecto con él.",
+  "f7t": "Insignias de Discord (opcional)",
+  "f7": "Game Variety y Game Time, según BadgeFarmer de rico (aboveproof). Desactivado por defecto y solo cuando no hay misiones: contra las normas de Discord, bajo tu riesgo.",
   "tut": [
    [
     "Descarga y abre Orbek",
@@ -380,7 +390,7 @@ const SITE = {
    ],
    [
     "Pulsa «Instalar todo»",
-    "En la pestaña Instalación, Orbek descarga Node.js y Vencord, pone el plugin, lo compila y lo conecta a Discord. Tarda unos minutos. Tus ajustes de Vencord, temas y otros plugins se quedan como están."
+    "En la pestaña Instalación, Orbek descarga Node.js y Vencord, pone el plugin, lo compila y lo conecta a Discord. Tarda unos minutos. Vencord se vuelve a compilar desde el código, pero no se rompe nada de lo que ya tienes: los ajustes de Vencord, los temas, los plugins activados en los ajustes de Vencord y tus otros userplugins (por ejemplo DMLogger) se quedan igual – Orbek solo escribe su propia carpeta src/userplugins/orbQuests."
    ],
    [
     "Discord se reinicia solo",
@@ -418,7 +428,6 @@ const SITE = {
   "lead": "Orbek mostra tutte le missioni di Discord – per Orb, cosmetici di Discord e premi nei giochi – ordinate come vuoi, con l'avanzamento in diretta. Installa tutto ciò che gli serve in Discord con un clic.",
   "dl": "Scarica per Windows",
   "gh": "Codice su GitHub",
-  "next": "🔥 Ora in Discord Phoenix ↓",
   "dls": "download",
   "live": "Anteprima dal vivo – clicca pure. Gira su dati inventati, niente è reale.",
   "f1t": "Tutte le missioni in un posto",
@@ -433,8 +442,6 @@ const SITE = {
   "f5": "Orbek può fare le missioni da solo, più insieme. Disattivata di default – Discord lo vieta, quindi a tuo rischio.",
   "f6t": "Si aggiorna da solo",
   "f6": "Le nuove versioni arrivano dalle release di GitHub, verificate con SHA-256. 12 lingue.",
-  "phxT": "Discord Phoenix",
-  "phx": "Orbek funziona in Phoenix – la nuova app di Discord riscritta in Rust – tramite Sunbird, un caricatore di plugin per essa. Installa Sunbird (sunbird.tools) e avvia Discord una volta tramite esso; il pannello di Orbek mostrerà «Installa per Phoenix». Lì funzionano video, attività e giochi; gli stream richiedono ancora il Discord normale e i premi si riscattano nella pagina Missioni di Phoenix.",
   "tutT": "Guida",
   "faqT": "Domande",
   "q1": "È permesso?",
@@ -455,6 +462,11 @@ const SITE = {
   "build1": "Go 1.24 o più recente:",
   "disclaimerT": "Avvertenza",
   "disclaimer": "Fare le missioni di Discord automaticamente viola le regole di Discord. Orbek non è affiliato a Discord. Lo usi a tuo rischio.",
+  "next": "🔥 Ora in Discord Phoenix ↓",
+  "phxT": "Discord Phoenix",
+  "phx": "Orbek funziona in Phoenix – la nuova app di Discord riscritta in Rust – tramite Sunbird, un caricatore di plugin per essa. Installa Sunbird (sunbird.tools) e avvia Discord una volta con esso; il pannello di Orbek mostrerà «Installa per Phoenix». Video, attività e giochi funzionano lì, con un pannello di avanzamento sopra il tuo account; gli stream richiedono ancora il Discord normale. Con «Clicca Riscatta da solo» attivo, le ricompense si riscattano tramite l'API di Discord – se Discord vuole un captcha, si apre la pagina delle missioni per il tuo clic. Con entrambi i Discord aperti, Orbek sceglie quello che usi e cambia aspetto con lui.",
+  "f7t": "Badge di Discord (opzionale)",
+  "f7": "Game Variety e Game Time, sul modello di BadgeFarmer di rico (aboveproof). Disattivato di default e solo quando non ci sono missioni – contro le regole di Discord, a tuo rischio.",
   "tut": [
    [
     "Scarica e avvia Orbek",
@@ -462,7 +474,7 @@ const SITE = {
    ],
    [
     "Clicca «Installa tutto»",
-    "Nella scheda Installazione Orbek scarica Node.js e Vencord, inserisce il plugin, lo compila e lo collega a Discord. Ci vogliono pochi minuti. Impostazioni di Vencord, temi e altri plugin restano come sono."
+    "Nella scheda Installazione Orbek scarica Node.js e Vencord, inserisce il plugin, lo compila e lo collega a Discord. Ci vogliono pochi minuti. Vencord viene ricompilato dai sorgenti, ma non si rompe nulla di ciò che hai: impostazioni di Vencord, temi, plugin attivati nelle impostazioni di Vencord e gli altri tuoi userplugin (ad es. DMLogger) restano come sono – Orbek scrive solo la propria cartella src/userplugins/orbQuests."
    ],
    [
     "Discord si riavvia da solo",
@@ -500,7 +512,6 @@ const SITE = {
   "lead": "O Orbek mostra todas as missões do Discord – por Orbs, cosméticos do Discord e recompensas em jogos – ordenadas do seu jeito, com o progresso ao vivo. Ele instala tudo o que precisa no Discord com um clique.",
   "dl": "Baixar para Windows",
   "gh": "Código no GitHub",
-  "next": "🔥 Agora no Discord Phoenix ↓",
   "dls": "downloads",
   "live": "Prévia ao vivo – clique à vontade. Roda com dados inventados, nada é real.",
   "f1t": "Todas as missões em um lugar",
@@ -515,8 +526,6 @@ const SITE = {
   "f5": "O Orbek pode fazer as missões sozinho, várias ao mesmo tempo. Desligada por padrão – o Discord proíbe, então por sua conta e risco.",
   "f6t": "Atualiza sozinho",
   "f6": "Novas versões vêm dos releases do GitHub, verificadas por SHA-256. 12 idiomas.",
-  "phxT": "Discord Phoenix",
-  "phx": "O Orbek funciona no Phoenix – o novo app do Discord reescrito em Rust – pelo Sunbird, um carregador de plugins para ele. Instale o Sunbird (sunbird.tools) e abra o Discord uma vez por ele; o painel do Orbek mostrará “Instalar para o Phoenix”. Vídeos, atividades e jogos funcionam lá; streams ainda precisam do Discord normal, e você resgata as recompensas na página de Missões do Phoenix.",
   "tutT": "Tutorial",
   "faqT": "Perguntas",
   "q1": "Isso é permitido?",
@@ -537,6 +546,11 @@ const SITE = {
   "build1": "Go 1.24 ou mais novo:",
   "disclaimerT": "Aviso",
   "disclaimer": "Fazer missões do Discord automaticamente vai contra as regras do Discord. O Orbek não tem ligação com o Discord. Use por sua conta e risco.",
+  "next": "🔥 Agora no Discord Phoenix ↓",
+  "phxT": "Discord Phoenix",
+  "phx": "O Orbek funciona no Phoenix – o novo app do Discord reescrito em Rust – pelo Sunbird, um carregador de plugins para ele. Instale o Sunbird (sunbird.tools) e abra o Discord uma vez por ele; o painel do Orbek mostrará “Instalar para o Phoenix”. Vídeos, atividades e jogos funcionam lá, com um painel de progresso acima da sua conta; streams ainda precisam do Discord normal. Com “Clicar em Resgatar sozinho” ativado, as recompensas são resgatadas pela API do Discord – se o Discord pedir um captcha, a página de missões abre para o seu clique. Com os dois Discord abertos, o Orbek escolhe o que você usa e muda a aparência com ele.",
+  "f7t": "Insígnias do Discord (opcional)",
+  "f7": "Game Variety e Game Time, com base no BadgeFarmer de rico (aboveproof). Desativado por padrão e só quando não há missões – contra as regras do Discord, por sua conta e risco.",
   "tut": [
    [
     "Baixe e abra o Orbek",
@@ -544,7 +558,7 @@ const SITE = {
    ],
    [
     "Clique em “Instalar tudo”",
-    "Na aba Instalação, o Orbek baixa o Node.js e o Vencord, coloca o plugin, compila e liga ao Discord. Leva alguns minutos. Suas configurações do Vencord, temas e outros plugins continuam como estão."
+    "Na aba Instalação, o Orbek baixa o Node.js e o Vencord, coloca o plugin, compila e liga ao Discord. Leva alguns minutos. O Vencord é compilado de novo a partir do código, mas nada do que você já tem quebra: configurações do Vencord, temas, plugins ligados nas configurações do Vencord e seus outros userplugins (por exemplo o DMLogger) ficam como estão – o Orbek grava só a própria pasta src/userplugins/orbQuests."
    ],
    [
     "O Discord reinicia sozinho",
@@ -582,7 +596,6 @@ const SITE = {
   "lead": "Orbek показывает все задания Discord – за Orbs, косметику Discord и награды в играх – отсортированные как вам удобно, с прогрессом в реальном времени. Всё нужное в Discord он ставит одним нажатием.",
   "dl": "Скачать для Windows",
   "gh": "Код на GitHub",
-  "next": "🔥 Теперь в Discord Phoenix ↓",
   "dls": "загрузок",
   "live": "Живой предпросмотр – нажимайте смело. Работает на выдуманных данных, ничего настоящего.",
   "f1t": "Все задания в одном месте",
@@ -597,8 +610,6 @@ const SITE = {
   "f5": "Orbek может выполнять задания сам, по несколько сразу. По умолчанию выключено – Discord это запрещает, так что на ваш риск.",
   "f6t": "Обновляется сам",
   "f6": "Новые версии берутся из релизов GitHub и проверяются по SHA-256. 12 языков.",
-  "phxT": "Discord Phoenix",
-  "phx": "Orbek работает в Phoenix — новом приложении Discord на Rust — через Sunbird, загрузчик плагинов для него. Установите Sunbird (sunbird.tools) и один раз запустите через него Discord; в панели Orbek появится «Установить для Phoenix». Там работают видео, активности и игры; для стримов пока нужен обычный Discord, а награды забираются на странице заданий в Phoenix.",
   "tutT": "Руководство",
   "faqT": "Вопросы",
   "q1": "Это разрешено?",
@@ -619,6 +630,11 @@ const SITE = {
   "build1": "Go 1.24 или новее:",
   "disclaimerT": "Отказ от ответственности",
   "disclaimer": "Автоматическое выполнение заданий Discord нарушает его правила. Orbek не связан с Discord. Вы используете его на свой риск.",
+  "next": "🔥 Теперь в Discord Phoenix ↓",
+  "phxT": "Discord Phoenix",
+  "phx": "Orbek работает в Phoenix – новом приложении Discord, переписанном на Rust, – через Sunbird, загрузчик плагинов для него. Установи Sunbird (sunbird.tools) и один раз запусти Discord через него; в панели Orbek появится «Установить для Phoenix». Видео, активности и игры там работают, с панелью прогресса над твоим аккаунтом; для стримов по-прежнему нужен обычный Discord. С включённым «Нажимать „Получить награду“ самому» награды получаются через API Discord – если Discord просит капчу, открывается страница заданий для твоего клика. Если открыты оба Discord, Orbek выбирает тот, которым ты пользуешься, и меняет вид вместе с ним.",
+  "f7t": "Значки Discord (по желанию)",
+  "f7": "Game Variety и Game Time, по образцу BadgeFarmer от rico (aboveproof). По умолчанию выключено и только когда нет заданий – против правил Discord, на свой риск.",
   "tut": [
    [
     "Скачайте и запустите Orbek",
@@ -626,7 +642,7 @@ const SITE = {
    ],
    [
     "Нажмите «Установить всё»",
-    "На вкладке Установка Orbek скачает Node.js и Vencord, добавит плагин, соберёт его и подключит к Discord. Это займёт несколько минут. Настройки Vencord, темы и другие плагины остаются как есть."
+    "На вкладке Установка Orbek скачает Node.js и Vencord, добавит плагин, соберёт его и подключит к Discord. Это займёт несколько минут. Vencord заново собирается из исходников, но ничего из того, что у тебя есть, не ломается: настройки Vencord, темы, плагины, включённые в настройках Vencord, и другие твои userplugins (например, DMLogger) остаются как есть – Orbek пишет только свою папку src/userplugins/orbQuests."
    ],
    [
     "Discord перезапустится сам",
@@ -664,7 +680,6 @@ const SITE = {
   "lead": "Orbek показує всі завдання Discord – за Orbs, косметику Discord і нагороди в іграх – відсортовані як вам зручно, з прогресом наживо. Усе потрібне в Discord він встановлює одним натисканням.",
   "dl": "Завантажити для Windows",
   "gh": "Код на GitHub",
-  "next": "🔥 Тепер у Discord Phoenix ↓",
   "dls": "завантажень",
   "live": "Живий попередній перегляд – натискайте сміливо. Працює на вигаданих даних, нічого справжнього.",
   "f1t": "Усі завдання в одному місці",
@@ -679,8 +694,6 @@ const SITE = {
   "f5": "Orbek може виконувати завдання сам, кілька одночасно. Типово вимкнено – Discord це забороняє, тож на ваш ризик.",
   "f6t": "Оновлюється сам",
   "f6": "Нові версії беруться з релізів GitHub і перевіряються за SHA-256. 12 мов.",
-  "phxT": "Discord Phoenix",
-  "phx": "Orbek працює в Phoenix — новому застосунку Discord на Rust — через Sunbird, завантажувач плагінів для нього. Встановіть Sunbird (sunbird.tools) і один раз запустіть через нього Discord; у панелі Orbek з'явиться «Встановити для Phoenix». Там працюють відео, активності та ігри; для стрімів поки потрібен звичайний Discord, а нагороди забираються на сторінці завдань у Phoenix.",
   "tutT": "Посібник",
   "faqT": "Питання",
   "q1": "Це дозволено?",
@@ -701,6 +714,11 @@ const SITE = {
   "build1": "Go 1.24 або новіша:",
   "disclaimerT": "Застереження",
   "disclaimer": "Автоматичне виконання завдань Discord порушує його правила. Orbek не пов'язаний із Discord. Ви використовуєте його на власний ризик.",
+  "next": "🔥 Тепер у Discord Phoenix ↓",
+  "phxT": "Discord Phoenix",
+  "phx": "Orbek працює в Phoenix – новому застосунку Discord, переписаному на Rust, – через Sunbird, завантажувач плагінів для нього. Встанови Sunbird (sunbird.tools) і раз запусти Discord через нього; у панелі Orbek з'явиться «Встановити для Phoenix». Відео, активності та ігри там працюють, з панеллю прогресу над твоїм акаунтом; для стрімів і далі потрібен звичайний Discord. З увімкненим «Натискати „Отримати нагороду“ самому» нагороди отримуються через API Discord – якщо Discord просить капчу, відкривається сторінка завдань для твого кліку. Якщо відкриті обидва Discord, Orbek обирає той, яким ти користуєшся, і змінює вигляд разом із ним.",
+  "f7t": "Значки Discord (за бажанням)",
+  "f7": "Game Variety і Game Time, за зразком BadgeFarmer від rico (aboveproof). За замовчуванням вимкнено і лише коли немає завдань – проти правил Discord, на власний ризик.",
   "tut": [
    [
     "Завантажте й запустіть Orbek",
@@ -708,7 +726,7 @@ const SITE = {
    ],
    [
     "Натисніть «Встановити все»",
-    "На вкладці Встановлення Orbek завантажить Node.js і Vencord, додасть плагін, збере його й підключить до Discord. Це триває кілька хвилин. Налаштування Vencord, теми та інші плагіни залишаються як є."
+    "На вкладці Встановлення Orbek завантажить Node.js і Vencord, додасть плагін, збере його й підключить до Discord. Це триває кілька хвилин. Vencord заново збирається з вихідного коду, але нічого з того, що в тебе є, не ламається: налаштування Vencord, теми, плагіни, увімкнені в налаштуваннях Vencord, та інші твої userplugins (наприклад, DMLogger) лишаються як є – Orbek пише лише свою папку src/userplugins/orbQuests."
    ],
    [
     "Discord перезапуститься сам",
@@ -746,7 +764,6 @@ const SITE = {
   "lead": "Orbek tüm Discord görevlerini – Orbs, Discord kozmetiği ve oyun içi ödüller için – istediğin gibi sıralanmış ve canlı ilerlemeyle gösterir. Discord'da ihtiyaç duyduğu her şeyi tek tıkla kurar.",
   "dl": "Windows için indir",
   "gh": "GitHub'da kaynak",
-  "next": "🔥 Artık Discord Phoenix'te ↓",
   "dls": "indirme",
   "live": "Canlı önizleme – istediğin yere tıkla. Uydurma verilerle çalışır, hiçbiri gerçek değil.",
   "f1t": "Tüm görevler tek yerde",
@@ -761,8 +778,6 @@ const SITE = {
   "f5": "Orbek görevleri kendisi, birkaçını aynı anda yapabilir. Varsayılan olarak kapalı – Discord bunu yasaklar, risk sana ait.",
   "f6t": "Kendini günceller",
   "f6": "Yeni sürümler GitHub sürümlerinden gelir ve SHA-256 ile doğrulanır. 12 dil.",
-  "phxT": "Discord Phoenix",
-  "phx": "Orbek, Discord'un Rust ile yeniden yazılan yeni uygulaması Phoenix'te, onun için bir eklenti yükleyicisi olan Sunbird ile çalışır. Sunbird'ü kur (sunbird.tools) ve Discord'u bir kez onunla aç; Orbek panelinde \"Phoenix için kur\" görünür. Videolar, aktiviteler ve oyunlar orada çalışır; yayınlar için hâlâ normal Discord gerekir, ödülleri ise Phoenix'in Görevler sayfasından alırsın.",
   "tutT": "Rehber",
   "faqT": "Sorular",
   "q1": "Buna izin var mı?",
@@ -783,6 +798,11 @@ const SITE = {
   "build1": "Go 1.24 veya daha yeni:",
   "disclaimerT": "Sorumluluk reddi",
   "disclaimer": "Discord görevlerini otomatik yapmak Discord'un kurallarına aykırıdır. Orbek'in Discord ile bağlantısı yoktur. Kullanım riski sana aittir.",
+  "next": "🔥 Artık Discord Phoenix'te ↓",
+  "phxT": "Discord Phoenix",
+  "phx": "Orbek, Discord'un Rust ile yeniden yazılmış yeni uygulaması Phoenix'te, onun eklenti yükleyicisi Sunbird üzerinden çalışır. Sunbird'ü (sunbird.tools) kur ve Discord'u bir kez onunla aç; Orbek'in panelinde “Phoenix için kur” görünür. Videolar, etkinlikler ve oyunlar orada çalışır, hesabının üstünde bir ilerleme paneliyle; yayınlar için hâlâ normal Discord gerekir. “Ödülü al'a kendisi tıklasın” açıkken ödüller Discord API'siyle alınır – Discord captcha isterse görevler sayfası senin tıklaman için açılır. İki Discord da açıkken Orbek kullandığını seçer ve görünümünü ona göre değiştirir.",
+  "f7t": "Discord rozetleri (isteğe bağlı)",
+  "f7": "Game Variety ve Game Time, rico (aboveproof) tarafından BadgeFarmer'a dayanır. Varsayılan kapalı ve yalnızca görev yokken – Discord kurallarına aykırı, risk sende.",
   "tut": [
    [
     "Orbek'i indir ve çalıştır",
@@ -790,7 +810,7 @@ const SITE = {
    ],
    [
     "“Her şeyi kur”a tıkla",
-    "Kurulum sekmesinde Orbek, Node.js ve Vencord'u indirir, eklentiyi koyar, derler ve Discord'a bağlar. Birkaç dakika sürer. Vencord ayarların, temaların ve diğer eklentilerin olduğu gibi kalır."
+    "Kurulum sekmesinde Orbek, Node.js ve Vencord'u indirir, eklentiyi koyar, derler ve Discord'a bağlar. Birkaç dakika sürer. Vencord kaynaktan yeniden derlenir ama sahip olduğun hiçbir şey bozulmaz: Vencord ayarları, temalar, Vencord ayarlarında açtığın eklentiler ve diğer userplugin'lerin (örneğin DMLogger) olduğu gibi kalır – Orbek yalnızca kendi klasörünü, src/userplugins/orbQuests'i yazar."
    ],
    [
     "Discord kendiliğinden yeniden başlar",
@@ -828,7 +848,6 @@ const SITE = {
   "lead": "OrbekはDiscordのすべてのクエスト（Orbs、Discordコスメ、ゲーム内報酬）を好きな順に並べ、進行状況をリアルタイムで表示します。Discordに必要なものはワンクリックでインストールします。",
   "dl": "Windows版をダウンロード",
   "gh": "GitHubのソース",
-  "next": "🔥 Discord Phoenix に対応 ↓",
   "dls": "ダウンロード",
   "live": "ライブプレビュー – 自由にクリックしてください。架空のデータで動いています。",
   "f1t": "すべてのクエストを一か所に",
@@ -843,8 +862,6 @@ const SITE = {
   "f5": "Orbekにクエストを自動で、複数同時に実行させられます。初期設定はオフ – Discordが禁止しているため自己責任で。",
   "f6t": "自動でアップデート",
   "f6": "新しいバージョンはGitHubのリリースから取得し、SHA-256で確認します。12言語対応。",
-  "phxT": "Discord Phoenix",
-  "phx": "Orbek は、Rust で作り直された Discord の新アプリ Phoenix でも、プラグインローダー Sunbird 経由で動きます。Sunbird（sunbird.tools）をインストールして一度 Sunbird から Discord を起動すると、Orbek のパネルに「Phoenix にインストール」が表示されます。動画・アクティビティ・ゲームのクエストに対応。配信は通常の Discord が必要で、報酬は Phoenix のクエストページで受け取ります。",
   "tutT": "チュートリアル",
   "faqT": "よくある質問",
   "q1": "使っても大丈夫？",
@@ -865,6 +882,11 @@ const SITE = {
   "build1": "Go 1.24以降：",
   "disclaimerT": "免責事項",
   "disclaimer": "Discordのクエストを自動で実行することはDiscordのルールに反します。OrbekはDiscordとは関係ありません。自己責任でご利用ください。",
+  "next": "🔥 Discord Phoenix に対応 ↓",
+  "phxT": "Discord Phoenix",
+  "phx": "Orbek は Phoenix（Rust で作り直された Discord の新アプリ）で、そのプラグインローダー Sunbird を通じて動きます。Sunbird（sunbird.tools）をインストールして一度それで Discord を起動すると、Orbek のパネルに「Phoenix にインストール」が表示されます。動画・アクティビティ・ゲームが動作し、アカウントの上に進捗パネルが出ます。配信は通常版 Discord が必要です。「報酬受け取りを自動クリック」が有効なら Discord の API で報酬を受け取り、CAPTCHA が必要な場合はクエストページを開きます。両方の Discord が開いていると、Orbek は使っている方を選び、見た目も合わせて切り替えます。",
+  "f7t": "Discord バッジ（任意）",
+  "f7": "Game Variety と Game Time。rico (aboveproof) の BadgeFarmer を参考にしています。既定で無効、クエストがないときだけ動作 – Discord の規約違反、自己責任で。",
   "tut": [
    [
     "Orbekをダウンロードして起動",
@@ -872,7 +894,7 @@ const SITE = {
    ],
    [
     "「すべてインストール」をクリック",
-    "セットアップタブでOrbekがNode.jsとVencordをダウンロードし、プラグインを入れてビルドし、Discordに組み込みます。数分かかります。Vencordの設定、テーマ、ほかのプラグインはそのまま残ります。"
+    "セットアップタブでOrbekがNode.jsとVencordをダウンロードし、プラグインを入れてビルドし、Discordに組み込みます。数分かかります。 Vencord はソースから再ビルドされますが、既存のものは壊れません。Vencord の設定・テーマ・Vencord の設定でオンにしたプラグイン・ほかの userplugins（例: DMLogger）はそのまま残ります。Orbek が書き込むのは自分のフォルダー src/userplugins/orbQuests だけです。"
    ],
    [
     "Discordが自動で再起動",
@@ -910,7 +932,6 @@ const SITE = {
   "lead": "Orbek 显示所有 Discord 任务——可获得 Orbs、Discord 装饰和游戏内奖励——按你喜欢的方式排序，并实时显示进度。它在 Discord 中需要的一切都能一键安装。",
   "dl": "下载 Windows 版",
   "gh": "GitHub 源代码",
-  "next": "🔥 现已支持 Discord Phoenix ↓",
   "dls": "次下载",
   "live": "实时预览——随便点。使用的是虚构数据，都不是真的。",
   "f1t": "所有任务集中一处",
@@ -925,8 +946,6 @@ const SITE = {
   "f5": "Orbek 可以自动完成任务，还能多个同时进行。默认关闭——Discord 禁止这样做，风险自负。",
   "f6t": "自动更新",
   "f6": "新版本来自 GitHub 发布，并用 SHA-256 校验。支持 12 种语言。",
-  "phxT": "Discord Phoenix",
-  "phx": "Orbek 现在可以通过 Sunbird（Phoenix 的插件加载器）在 Phoenix——用 Rust 重写的 Discord 新应用——中运行。安装 Sunbird（sunbird.tools）并通过它启动一次 Discord，Orbek 面板就会出现“安装到 Phoenix”。视频、活动和游戏任务都可用；直播任务仍需普通 Discord，奖励在 Phoenix 的任务页面领取。",
   "tutT": "教程",
   "faqT": "常见问题",
   "q1": "这样做允许吗？",
@@ -947,6 +966,11 @@ const SITE = {
   "build1": "Go 1.24 或更新版本：",
   "disclaimerT": "免责声明",
   "disclaimer": "自动完成 Discord 任务违反 Discord 规则。Orbek 与 Discord 无关。使用风险自负。",
+  "next": "🔥 现已支持 Discord Phoenix ↓",
+  "phxT": "Discord Phoenix",
+  "phx": "Orbek 通过 Sunbird（Phoenix 的插件加载器）在 Phoenix——用 Rust 重写的 Discord 新应用——中运行。安装 Sunbird（sunbird.tools）并用它启动一次 Discord，Orbek 面板就会显示“安装到 Phoenix”。视频、活动和游戏都能在那里完成，账号上方会显示进度面板；直播仍需要普通版 Discord。开启“自动点击领取奖励”后，奖励通过 Discord API 领取——如果 Discord 需要验证码，会打开任务页面让你点击。两个 Discord 同时打开时，Orbek 会选择你正在用的那个，并随之切换外观。",
+  "f7t": "Discord 徽章（可选）",
+  "f7": "Game Variety 与 Game Time，参考 rico (aboveproof) 的 BadgeFarmer。默认关闭，只在没有任务时运行——违反 Discord 规则，风险自负。",
   "tut": [
    [
     "下载并运行 Orbek",
@@ -954,7 +978,7 @@ const SITE = {
    ],
    [
     "点击“全部安装”",
-    "在安装页，Orbek 会下载 Node.js 和 Vencord、放入插件、构建并接入 Discord。需要几分钟。你的 Vencord 设置、主题和其他插件都会保持不变。"
+    "在安装页，Orbek 会下载 Node.js 和 Vencord、放入插件、构建并接入 Discord。需要几分钟。 Vencord 会从源码重新构建，但不会破坏你已有的东西：Vencord 设置、主题、在 Vencord 设置中启用的插件以及你的其他 userplugins（例如 DMLogger）都保持不变——Orbek 只写入自己的文件夹 src/userplugins/orbQuests。"
    ],
    [
     "Discord 会自动重启",

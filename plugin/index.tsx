@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.5.5";
+const PLUGIN_VERSION = "0.6.0";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -1184,6 +1184,179 @@ function stopAll() {
     for (const r of [...runs.values()]) endRun(r);
 }
 
+// ---------- odznaki: Game Variety i Game Time ----------
+// The idea and the research are BadgeFarmer's, by rico (aboveproof): https://github.com/aboveproof/BadgeFarmer
+// Discord counts these profile badges from the desktop app's analytics events "launch_game" and
+// "running_game_heartbeat" (POST /science, with the account's analytics token). This is Orbek's own code for it.
+// It runs only while Orbek says "go": the badges switched on in its panel and no quest has anything to do.
+// Vencord's NoTrack lets these game events through while its "Allow Badge Tracking" is on (the default).
+interface BadgeGame { id: string; name: string; exe: string; }
+let badgeGo = false, badgeVariety = 0, badgeTime = false;
+const badgeDone = new Set<string>();
+let badgeState = "idle", badgeErr = "", badgeNewGames: string[] = [], badgeTimeMs = 0, badgeDiscord = "";
+let analyticsToken = "", analyticsAt = 0, sciSeq = Math.floor(Math.random() * 5000);
+let catalogue: BadgeGame[] | null = null, catalogueAt = 0;
+let varietyBusy = false, varietyNext = 0, badgeHoldUntil = 0, discordBadgesAt = 0;
+
+const uuid = () => (crypto as any).randomUUID ? (crypto as any).randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c: any) => (c ^ Math.random() * 16 >> c / 4).toString(16));
+const clientSession = uuid(), clientLaunch = uuid();
+function superProp(k: string): string {
+    try {
+        const m: any = find(filters.byProps("getSuperProperties"), { isIndirect: true });
+        const v = m?.getSuperProperties?.()?.[k];
+        if (typeof v === "string" && v) return v;
+    } catch { }
+    return k === "launch_signature" ? clientLaunch : clientSession;
+}
+// a binary's fingerprint as the desktop app sends one for a detected game: the same for one account and game
+function fingerprint(gameId: string): string {
+    let h = 2166136261;
+    for (const ch of `${UserStore.getCurrentUser()?.id ?? ""}:${gameId}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+    const b = new Uint8Array(146);
+    b[0] = 1; b[1] = 3;
+    for (let i = 2; i < b.length; i++) { h ^= h << 13; h >>>= 0; h ^= h >>> 17; h ^= h << 5; h >>>= 0; b[i] = h & 255; }
+    let s = ""; for (const x of b) s += String.fromCharCode(x);
+    return btoa(s);
+}
+
+async function analytics(): Promise<string> {
+    if (analyticsToken && Date.now() - analyticsAt < 6 * 3600_000) return analyticsToken;
+    const res = await RestAPI.get({ url: "/users/@me", query: { with_analytics_token: true } } as any);
+    const t = res?.body?.analytics_token;
+    if (typeof t !== "string" || !t) throw new Error("Discord nie dał tokenu analityki – włącz w Discordzie: Prywatność → „Używaj danych do personalizacji”");
+    analyticsToken = t; analyticsAt = Date.now();
+    return t;
+}
+async function science(events: any[]) {
+    const token = await analytics();
+    try { await RestAPI.post({ url: "/science", body: { token, events } }); }
+    catch (e: any) { if (e?.status === 401 || e?.status === 403) analyticsToken = ""; throw e; }
+}
+const common = (ts: number) => ({ client_track_timestamp: ts, client_send_timestamp: ts, client_heartbeat_session_id: superProp("client_heartbeat_session_id"), event_sequence_number: ++sciSeq, launch_signature: superProp("launch_signature"), client_app_state: "focused" });
+const launchEvent = (g: BadgeGame, ts: number) => ({
+    type: "launch_game",
+    properties: { ...common(ts), game: g.name, game_id: g.id, verified: true, elevated: false, is_launcher: false, game_platform: "desktop", detection_method: "verified_game", game_detection_enabled: true, executable_path: g.exe, executable_fingerprint: fingerprint(g.id), activity_status_enabled: true }
+});
+const beatEvent = (g: BadgeGame, session: string, ms: number, initial: boolean, final: boolean, ts: number) => ({
+    type: "running_game_heartbeat",
+    properties: { ...common(ts), game_id: g.id, game_name: g.name, game_executable: g.exe, game_detection_enabled: true, initial_heartbeat: initial, final_heartbeat: final, game_session_id: session, duration_tracked_ms: Math.max(0, Math.round(ms)) }
+});
+
+// Windows games Discord can detect, without the ones it has already seen on this PC or Orbek has reported
+async function badgeGames(): Promise<BadgeGame[]> {
+    if (!catalogue || Date.now() - catalogueAt > 12 * 3600_000) {
+        const res = await RestAPI.get({ url: "/applications/detectable" });
+        const list: any[] = Array.isArray(res?.body) ? res.body : [];
+        catalogue = list.map(a => ({ id: String(a?.id ?? ""), name: String(a?.name ?? ""), exe: String((a?.executables ?? []).find((x: any) => x?.os === "win32" && x?.name)?.name ?? "").replace(/^>/, "") }))
+            .filter(g => g.id && g.name && g.exe);
+        catalogueAt = Date.now();
+    }
+    let seen = new Set<string>();
+    try { seen = new Set(((findStore("RunningGameStore") as any)?.getGamesSeen?.(true) ?? []).map((g: any) => String(g?.id ?? ""))); } catch { }
+    return catalogue.filter(g => !seen.has(g.id) && !badgeDone.has(g.id));
+}
+
+// Game Variety: a batch of games reported as played, each a short session of its own in the past (one request)
+async function runVariety(n: number) {
+    varietyBusy = true; badgeState = "variety";
+    try {
+        const pool = await badgeGames();
+        const pick: BadgeGame[] = [];
+        while (pick.length < n && pool.length) pick.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+        if (!pick.length) throw new Error("brak nowych gier do zgłoszenia");
+        let cursor = Date.now() - (3 + Math.random() * 5) * 60_000;
+        const events: any[] = [];
+        for (const g of pick) {
+            const dur = (2 + Math.random() * 4) * 60_000, end = cursor, start = end - dur, s = uuid();
+            events.push(launchEvent(g, start), beatEvent(g, s, 0, true, false, start), beatEvent(g, s, dur, false, true, end));
+            cursor = start - (1 + Math.random() * 2) * 60_000;
+        }
+        await science(events);
+        for (const g of pick) { badgeDone.add(g.id); badgeNewGames.push(g.id); }
+        badgeErr = "";
+        varietyNext = Date.now() + 8000 + Math.random() * 7000; // the next batch a little later
+    } catch (e: any) {
+        badgeErr = errText(e); badgeState = "error";
+        varietyNext = Date.now() + 10 * 60_000;
+    } finally { varietyBusy = false; }
+}
+
+// Game Time: one game shown as running (Discord sends its own heartbeats for it and shows "Playing"), and every
+// 5 minutes Orbek's own heartbeat when Discord's did not come. Counted in real time only.
+let liveGame: (BadgeGame & { session: string; since: number; lastBeat: number; nativeAt: number; sentLaunch: boolean; counted: number; }) | null = null;
+const onTrack = (e: any) => {
+    if (liveGame && e?.event === "running_game_heartbeat" && String(e?.properties?.game_id ?? "") === liveGame.id) liveGame.nativeAt = Date.now();
+};
+async function startLive() {
+    const pool = await badgeGames().catch(() => [] as BadgeGame[]);
+    const g = pool[Math.floor(Math.random() * pool.length)] ?? catalogue?.[Math.floor(Math.random() * (catalogue?.length ?? 1))];
+    if (!g) throw new Error("brak gry do pokazania");
+    const pid = Math.floor(Math.random() * 15000) * 2 + 1001, name = g.name.replace(/[\\/:*?"<>|]/g, "");
+    setFake("orbek-badge", { cmdLine: `C:\\Program Files\\${name}\\${g.exe}`, exeName: g.exe, exePath: `c:/program files/${name.toLowerCase()}/${g.exe}`, hidden: false, isLauncher: false, id: g.id, name: g.name, pid, pidPath: [pid], processName: g.name, start: Date.now() });
+    liveGame = { ...g, session: uuid(), since: Date.now(), lastBeat: Date.now(), nativeAt: 0, sentLaunch: false, counted: Date.now() };
+    FluxDispatcher.subscribe("TRACK", onTrack);
+}
+function stopLive() {
+    if (!liveGame) return;
+    const g = liveGame; liveGame = null;
+    try { FluxDispatcher.unsubscribe("TRACK", onTrack); } catch { }
+    setFake("orbek-badge", null);
+    if (g.sentLaunch) science([beatEvent(g, g.session, Date.now() - g.lastBeat, false, true, Date.now())]).catch(() => { });
+}
+async function liveTick() {
+    if (!liveGame) { await startLive(); return; }
+    const now = Date.now(), g = liveGame;
+    badgeTimeMs += now - g.counted; g.counted = now;
+    if (now - g.nativeAt > 6 * 60_000 && now - g.lastBeat >= 5 * 60_000) { // no heartbeat of Discord's own: Orbek's
+        const events: any[] = [];
+        if (!g.sentLaunch) events.push(launchEvent(g, g.since), beatEvent(g, g.session, 0, true, false, g.since));
+        events.push(beatEvent(g, g.session, now - g.lastBeat, false, false, now));
+        await science(events);
+        g.sentLaunch = true; g.lastBeat = now;
+    }
+}
+
+// what Discord says about the two badges (its text), now and then
+async function readDiscordBadges() {
+    discordBadgesAt = Date.now();
+    try {
+        const id = UserStore.getCurrentUser()?.id;
+        const res = await RestAPI.get({ url: `/users/${id}/profile`, query: { with_mutual_guilds: false } } as any);
+        const out: string[] = [];
+        for (const b of res?.body?.badges ?? []) {
+            const bid = String(b?.id ?? "");
+            if (/game_variety|variety|game_time|playtime/i.test(bid)) out.push(String(b?.description ?? bid));
+        }
+        if (out.length) badgeDiscord = out.join(" · ");
+    } catch { }
+}
+
+async function badgeStep(cmd: any) {
+    const wasGo = badgeGo;
+    badgeGo = !!cmd?.go; badgeVariety = Number(cmd?.variety) || 0; badgeTime = !!cmd?.time;
+    for (const id of cmd?.done ?? []) badgeDone.add(String(id));
+    if (!badgeGo) { stopLive(); if (wasGo || badgeState !== "idle") badgeState = badgeState === "error" ? "error" : "wait"; return; }
+    if (Date.now() < badgeHoldUntil) return;
+    if (Date.now() - discordBadgesAt > 15 * 60_000) readDiscordBadges();
+    try {
+        if (badgeVariety > 0) { // Game Variety first: a minute's work
+            stopLive();
+            if (!varietyBusy && Date.now() >= varietyNext) runVariety(badgeVariety);
+            return;
+        }
+        if (badgeTime) { badgeState = "time"; await liveTick(); badgeErr = ""; return; }
+        stopLive(); badgeState = "idle";
+    } catch (e: any) {
+        badgeErr = errText(e); badgeState = "error"; stopLive();
+        badgeHoldUntil = Date.now() + 10 * 60_000; // tried again in 10 minutes
+    }
+}
+function badgeReport() {
+    const r = { state: badgeState, game: liveGame?.name ?? "", err: badgeErr, newGames: badgeNewGames, timeMs: badgeTimeMs, discord: badgeDiscord };
+    badgeNewGames = []; badgeTimeMs = 0;
+    return r;
+}
+
 // ---------- połączenie z Orbkiem ----------
 
 async function doCmd(c: any) {
@@ -1242,6 +1415,7 @@ async function tick() {
             runs: [...runs.values()].map(r => ({ id: r.id, progress: r.progress, progressAt: r.progressAt, note: r.note, since: r.since })),
             queue: [...queue],
             enrollBlockedUntil: enrollBlockedUntil > Date.now() ? enrollBlockedUntil : 0,
+            badge: badgeReport(),
             unseen: [...unreadable].filter(([id]) => !known.has(id)).map(([id, name]) => ({ id, name })),
             events: events.splice(0),
             desktop: isDesktop(),
@@ -1264,9 +1438,11 @@ async function tick() {
             // not one after another: a slow one (a list read, an enroll Discord holds back) must not hold up
             // the next, above all "Stop" (stop, stopAll and run do their part at once, before any wait)
             for (const c of res.cmds ?? []) doCmd(c).catch(e => console.warn(TAG, c.op, e));
+            badgeStep(res.badges).catch(e => console.warn(TAG, "badges", e));
             claimToast();
-        } else if (Date.now() - lastOk > 30_000 && (runs.size || queue.length)) {
-            stopAll(); // Orbek zniknął – nic nie robimy na ślepo
+        } else if (Date.now() - lastOk > 30_000) {
+            if (runs.size || queue.length) stopAll(); // Orbek zniknął – nic nie robimy na ślepo
+            if (badgeGo) { badgeGo = false; stopLive(); }
         }
     } catch (e) {
         console.warn(TAG, e);
@@ -1306,6 +1482,7 @@ export default definePlugin({
 
     stop() {
         alive = false;
+        badgeGo = false; stopLive(); // the badge game leaves Discord's list with the plugin
         FluxDispatcher.unsubscribe("QUESTS_CLAIM_REWARD_SUCCESS", onClaimed);
         FluxDispatcher.unsubscribe("QUESTS_CLAIM_REWARD_FAILURE", onClaimFail);
         claimEnd();

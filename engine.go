@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.5.8"
+var version = "0.6.0"
 
 const appName = "Orbek"
 
@@ -68,6 +68,30 @@ type Settings struct {
 	OrbTiles    map[string]string `json:"orbTiles,omitempty"` // Orbs amount → Discord's tile for it (learnt by the plugin)
 	Ambient     string            `json:"ambient"`            // themes and atmosphere (JSON, the panel's own)
 	Perf        string            `json:"perf"`               // the performance switches (JSON, the panel's own)
+	// Badges (Discord's Game Variety and Game Time profile badges): off until the user turns them on, and only
+	// when no quest has anything to do (see badgeReplyLocked). After BadgeFarmer by rico (aboveproof).
+	BadgesOn     bool `json:"badgesOn"`
+	BadgeVariety bool `json:"badgeVariety"` // Game Variety: games reported as played, up to BadgeGames
+	BadgeGames   int  `json:"badgeGames"`
+	BadgeTime    bool `json:"badgeTime"` // Game Time: a game shown as running, in real time, up to BadgeHours
+	BadgeHours   int  `json:"badgeHours"`
+	BadgeInit    bool `json:"badgeInit"`
+}
+
+// badgeLedger: what Orbek has reported for the badges so far (badges.json), so a run goes on where it was.
+type badgeLedger struct {
+	Games  []string `json:"games"`  // game ids reported as played (Game Variety)
+	TimeMs int64    `json:"timeMs"` // Game Time reported (ms)
+}
+
+// BadgeReport: the plugin's part of a report about the badges.
+type BadgeReport struct {
+	State    string   `json:"state"` // idle | variety | time | wait | error
+	Game     string   `json:"game"`  // the game shown as running now (Game Time)
+	Err      string   `json:"err"`
+	NewGames []string `json:"newGames"` // reported as played since the last report
+	TimeMs   int64    `json:"timeMs"`   // Game Time reported since the last report
+	Discord  string   `json:"discord"`  // what Discord says about the badges, when the plugin could read it
 }
 
 // Quest is what the plugin reports (already in a plain shape).
@@ -151,6 +175,7 @@ type Sync struct {
 	OrbTiles   map[string]string `json:"orbTiles,omitempty"`   // Orbs amount → the tile Discord shows with it
 	ClaimDebug json.RawMessage   `json:"claimDebug,omitempty"` // how Discord claims (learnt from a claim by hand) and the last try
 	OrbDebug   json.RawMessage   `json:"orbDebug,omitempty"`   // what the plugin saw around "Orbs" on Discord's page
+	Badge      *BadgeReport      `json:"badge,omitempty"`
 	Unseen     []Unseen          `json:"unseen"`                // quests Discord has that the plugin could not read
 	EnrollLock int64             `json:"enrollBlockedUntil"`    // Discord locked accepting quests until then (ms), 0: not
 }
@@ -226,6 +251,9 @@ type Engine struct {
 	fails      map[string]time.Time // quest → not handed out by the automat before this time
 	problems   map[string]Problem   // quest → why it did not work the last time
 	unseenLog  map[string]bool      // unreadable quests already written to the log
+	badges     badgeLedger
+	badge      BadgeReport // the plugin's last word on the badges
+	badgeIdle  bool        // no quest has anything to do: the badges may go
 	autoSent   map[string]time.Time // quests handed to the plugin by "do them by themselves"
 	upd        updState
 	setup      setupState
@@ -250,6 +278,10 @@ func newEngine(dir string) *Engine {
 	e := &Engine{dir: dir, log: newLogger(dir), fails: map[string]time.Time{}, problems: map[string]Problem{}, unseenLog: map[string]bool{}, autoSent: map[string]time.Time{}, quit: make(chan struct{})}
 	e.set = Settings{OpenOnStart: true, AutoUpdate: true}
 	readJSON(filepath.Join(dir, "settings.json"), &e.set)
+	readJSON(filepath.Join(dir, "badges.json"), &e.badges)
+	if !e.set.BadgeInit {
+		e.set.BadgeVariety, e.set.BadgeGames, e.set.BadgeTime, e.set.BadgeHours, e.set.BadgeInit = true, 100, true, 20, true
+	}
 	if !e.set.RpcInit {
 		e.set.RpcQuest, e.set.RpcOrbs, e.set.RpcToGet, e.set.RpcBtn, e.set.RpcInit = true, true, true, true, true
 	}
@@ -383,7 +415,10 @@ func (e *Engine) onSync(s Sync) map[string]any {
 	}
 	if s.Client != e.active { // the other Discord: its log lines only, nothing to do for it
 		e.noteEventsLocked(s.Events)
-		return e.replyLocked([]Cmd{})
+		e.noteBadgeLocked(s.Badge)
+		r := e.replyLocked([]Cmd{})
+		r["badges"] = map[string]any{"go": false}
+		return r
 	}
 	if !wasConnected {
 		name := ""
@@ -429,7 +464,10 @@ func (e *Engine) onSync(s Sync) map[string]any {
 			e.log.Warn("L.unseen", name)
 		}
 	}
-	e.autoQueueLocked()
+	queued := e.autoQueueLocked()
+	// quests first: the badges go only while no quest runs, waits or was just handed out
+	e.badgeIdle = len(s.Runs) == 0 && len(s.Queue) == 0 && len(e.cmds) == 0 && !queued
+	e.noteBadgeLocked(s.Badge)
 	cmds := e.cmds
 	e.cmds = nil
 	if cmds == nil {
@@ -499,7 +537,7 @@ func (e *Engine) noteEventsLocked(evs []Event) {
 }
 
 func (e *Engine) replyLocked(cmds []Cmd) map[string]any {
-	return map[string]any{"cmds": cmds, "auto": e.set.AutoMode, "parallel": e.set.Parallel, "autoClick": e.set.ClickSelf, "fastClose": e.set.FastClose, "questBar": e.set.QuestBar, "pop": map[string]any{"new": e.set.PopNew, "every": popEvery(e.set), "min": e.set.PopMin, "exp": e.set.PopExp, "expHours": max(1, e.set.ExpiryHours)}, "refresh": e.set.RefreshMin, "lang": curLang.Load()}
+	return map[string]any{"badges": e.badgeReplyLocked(), "cmds": cmds, "auto": e.set.AutoMode, "parallel": e.set.Parallel, "autoClick": e.set.ClickSelf, "fastClose": e.set.FastClose, "questBar": e.set.QuestBar, "pop": map[string]any{"new": e.set.PopNew, "every": popEvery(e.set), "min": e.set.PopMin, "exp": e.set.PopExp, "expHours": max(1, e.set.ExpiryHours)}, "refresh": e.set.RefreshMin, "lang": curLang.Load()}
 }
 
 // maxRuns: how many quests run at once. The setting, but never more than 10 ("all" included): more at once
@@ -537,12 +575,12 @@ func (e *Engine) stopAllLocked() {
 func desktopTask(t string) bool { return t == "PLAY_ON_DESKTOP" || t == "STREAM_ON_DESKTOP" }
 
 // autoQueueLocked: with "do open quests by themselves" on, hands the plugin every quest it can do.
-func (e *Engine) autoQueueLocked() {
+func (e *Engine) autoQueueLocked() bool {
 	if !e.set.AutoMode || !e.set.AutoAll || len(e.last.Queue) > 0 || len(e.cmds) > 0 || !e.last.Loaded {
-		return
+		return false
 	}
 	if len(e.last.Runs) >= maxRuns(e.set.Parallel) {
-		return
+		return false
 	}
 	running := map[string]bool{}
 	for k, c := range e.clients {
@@ -577,7 +615,7 @@ func (e *Engine) autoQueueLocked() {
 		qs = append(qs, q)
 	}
 	if len(qs) == 0 {
-		return
+		return false
 	}
 	sort.Slice(qs, func(i, j int) bool { return exp(qs[i]) < exp(qs[j]) })
 	ids := make([]string, len(qs))
@@ -587,6 +625,79 @@ func (e *Engine) autoQueueLocked() {
 	}
 	e.cmds = append(e.cmds, Cmd{Op: "run", IDs: ids})
 	e.log.Info("L.autoQueued", len(ids))
+	return true
+}
+
+// badgeReplyLocked: what the plugin may do for the badges now. Nothing unless they are on and no quest has
+// anything to do; Game Variety until BadgeGames games, Game Time until BadgeHours hours.
+func (e *Engine) badgeReplyLocked() map[string]any {
+	on := e.set.BadgesOn && e.badgeIdle && e.connectedLocked()
+	r := map[string]any{"go": on}
+	if !on {
+		return r
+	}
+	if left := e.set.BadgeGames - len(e.badges.Games); e.set.BadgeVariety && left > 0 {
+		r["variety"] = min(left, 20) // a batch at a time; the next once Orbek has it
+		r["done"] = e.badges.Games   // not reported twice
+	}
+	if e.set.BadgeTime && e.badges.TimeMs < int64(e.set.BadgeHours)*3_600_000 {
+		r["time"] = true
+	}
+	return r
+}
+
+// noteBadgeLocked takes the plugin's report about the badges: new games and time into the ledger, the state
+// for the panel, the log when something changed.
+func (e *Engine) noteBadgeLocked(b *BadgeReport) {
+	if b == nil {
+		return
+	}
+	changed := false
+	if len(b.NewGames) > 0 {
+		have := map[string]bool{}
+		for _, id := range e.badges.Games {
+			have[id] = true
+		}
+		n := 0
+		for _, id := range b.NewGames {
+			if id != "" && !have[id] {
+				have[id] = true
+				e.badges.Games = append(e.badges.Games, id)
+				n++
+			}
+		}
+		if n > 0 {
+			e.log.OK("L.badgeGames", n, len(e.badges.Games))
+			changed = true
+		}
+	}
+	if b.TimeMs > 0 {
+		e.badges.TimeMs += b.TimeMs
+		changed = true
+	}
+	if b.Err != "" && b.Err != e.badge.Err {
+		e.log.Warn("L.badgeErr", b.Err)
+	}
+	if b.State == "time" && b.Game != "" && (e.badge.State != "time" || e.badge.Game != b.Game) {
+		e.log.Info("L.badgeTime", b.Game)
+	}
+	discord := e.badge.Discord
+	e.badge = *b
+	e.badge.NewGames, e.badge.TimeMs = nil, 0
+	if e.badge.Discord == "" {
+		e.badge.Discord = discord
+	}
+	if changed {
+		writeJSON(filepath.Join(e.dir, "badges.json"), e.badges)
+	}
+}
+
+// badgeViewLocked: the Badges page's numbers.
+func (e *Engine) badgeViewLocked() map[string]any {
+	return map[string]any{
+		"games": len(e.badges.Games), "timeMs": e.badges.TimeMs, "idle": e.badgeIdle,
+		"state": e.badge.State, "game": e.badge.Game, "err": e.badge.Err, "discord": e.badge.Discord,
+	}
 }
 
 // popEvery: how often the rewards popup comes back, in minutes (0 = not at all)

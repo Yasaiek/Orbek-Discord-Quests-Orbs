@@ -9,7 +9,7 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">报告问题</a> &nbsp;·&nbsp;
   <a href="#support">☕ 支持</a>
 </p>
-> **🔥 Discord Phoenix** – Orbek 现在可以通过 Sunbird（Phoenix 的插件加载器）在 Phoenix——用 Rust 重写的 Discord 新应用——中运行。安装 Sunbird（sunbird.tools）并通过它启动一次 Discord，Orbek 面板就会出现“安装到 Phoenix”。视频、活动和游戏任务都可用；直播任务仍需普通 Discord，奖励在 Phoenix 的任务页面领取。
+> **🔥 Discord Phoenix** – Orbek 通过 Sunbird（Phoenix 的插件加载器）在 Phoenix——用 Rust 重写的 Discord 新应用——中运行。安装 Sunbird（sunbird.tools）并用它启动一次 Discord，Orbek 面板就会显示“安装到 Phoenix”。视频、活动和游戏都能在那里完成，账号上方会显示进度面板；直播仍需要普通版 Discord。开启“自动点击领取奖励”后，奖励通过 Discord API 领取——如果 Discord 需要验证码，会打开任务页面让你点击。两个 Discord 同时打开时，Orbek 会选择你正在用的那个，并随之切换外观。
 
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
@@ -26,6 +26,7 @@
 - **一键安装** – Orbek 会下载 Vencord、加入插件、构建并接入 Discord。无需手动安装任何东西。
 - **可选的自动化** – Orbek 可以自动完成任务，还能多个同时进行。默认关闭——Discord 禁止这样做，风险自负。
 - **自动更新** – 新版本来自 GitHub 发布，并用 SHA-256 校验。支持 12 种语言。
+- **Discord 徽章（可选）** – Game Variety 与 Game Time，参考 rico (aboveproof) 的 BadgeFarmer。默认关闭，只在没有任务时运行——违反 Discord 规则，风险自负。
 
 ## 教程
 

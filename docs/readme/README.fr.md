@@ -9,7 +9,7 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">Signaler un bug</a> &nbsp;·&nbsp;
   <a href="#support">☕ Soutenir</a>
 </p>
-> **🔥 Discord Phoenix** – Orbek fonctionne dans Phoenix – la nouvelle application de Discord réécrite en Rust – via Sunbird, un chargeur de plugins pour elle. Installe Sunbird (sunbird.tools) et lance Discord une fois avec ; le panneau d'Orbek affiche alors « Installer pour Phoenix ». Vidéos, activités et jeux y fonctionnent ; les streams demandent encore le Discord habituel, et tu récupères les récompenses sur la page Quêtes de Phoenix.
+> **🔥 Discord Phoenix** – Orbek marche dans Phoenix – la nouvelle appli de Discord réécrite en Rust – via Sunbird, un chargeur de plugins pour elle. Installe Sunbird (sunbird.tools) et lance Discord une fois par lui ; le panneau d'Orbek affiche alors « Installer pour Phoenix ». Vidéos, activités et jeux y marchent, avec un panneau de progression au-dessus de ton compte ; les streams demandent toujours le Discord normal. Avec « Cliquer tout seul sur Récupérer » activé, les récompenses sont récupérées via l'API de Discord – si Discord veut un captcha, la page des quêtes s'ouvre pour ton clic. Avec les deux Discord ouverts, Orbek prend celui que tu utilises et change d'apparence avec lui.
 
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
@@ -26,6 +26,7 @@
 - **Installation en un clic** – Orbek télécharge Vencord, ajoute son plugin, le compile et le branche sur Discord. Rien à installer à la main.
 - **Automatisation au choix** – Orbek peut faire les quêtes tout seul, plusieurs à la fois. Désactivée par défaut – Discord l'interdit, donc à tes risques.
 - **Se met à jour tout seul** – Les nouvelles versions viennent des releases GitHub, vérifiées par SHA-256. 12 langues.
+- **Badges Discord (optionnel)** – Game Variety et Game Time, d'après BadgeFarmer de rico (aboveproof). Désactivé par défaut et seulement quand il n'y a pas de quêtes – contre les règles de Discord, à tes risques.
 
 ## Tutoriel
 

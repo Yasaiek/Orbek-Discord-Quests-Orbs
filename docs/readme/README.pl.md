@@ -9,7 +9,7 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">Zgłoś błąd</a> &nbsp;·&nbsp;
   <a href="#support">☕ Wesprzyj</a>
 </p>
-> **🔥 Discord Feniks (Phoenix)** – Orbek działa w Feniksie (Phoenix) – nowej aplikacji Discorda napisanej w Rust – przez Sunbirda, loader wtyczek do niej. Zainstaluj Sunbirda (sunbird.tools) i raz uruchom przez niego Discorda; w panelu Orbka pojawi się „Zainstaluj do Feniksa”. Działają filmy, aktywności i gry; streamy wymagają na razie zwykłego Discorda, a nagrody odbierasz na stronie Zadań w Feniksie.
+> **🔥 Discord Feniks (Phoenix)** – Orbek działa w Feniksie – nowej aplikacji Discorda napisanej w Rust – przez Sunbirda, loader wtyczek do niej. Zainstaluj Sunbirda (sunbird.tools) i raz uruchom przez niego Discorda; panel Orbka pokaże wtedy „Zainstaluj do Feniksa”. Filmy, aktywności i gry działają tam, z panelem postępu nad Twoim kontem; streamy dalej wymagają zwykłego Discorda. Przy włączonym „Klikaj »Odbierz nagrodę« samo” nagrody odbierają się przez API Discorda – gdy Discord chce captchy, otwiera się strona zadań do kliknięcia. Gdy działają oba Discordy, Orbek wybiera ten, którego używasz, i razem z nim zmienia wygląd.
 
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
@@ -26,6 +26,7 @@
 - **Instalacja jednym kliknięciem** – Orbek pobiera Vencorda, dodaje swój plugin, buduje go i podpina do Discorda. Nic nie instalujesz ręcznie.
 - **Automat do wyboru** – Orbek może robić zadania sam, kilka naraz. Domyślnie wyłączony – Discord tego zabrania, więc na własne ryzyko.
 - **Sam się aktualizuje** – Nowe wersje pobiera z wydań na GitHubie i sprawdza ich SHA-256. 12 języków.
+- **Odznaki Discorda (opcjonalnie)** – Game Variety i Game Time, na podstawie BadgeFarmera autorstwa rico (aboveproof). Domyślnie wyłączone i tylko wtedy, gdy nie ma zadań – wbrew zasadom Discorda, na własne ryzyko.
 
 ## Poradnik
 
