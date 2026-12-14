@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.6.2"
+var version = "0.6.3"
 
 const appName = "Orbek"
 
@@ -87,6 +87,8 @@ type badgeLedger struct {
 	DiscordGames  float64 `json:"discordGames"`
 	DiscordStream float64 `json:"discordStream"`
 	DiscordAt     int64   `json:"discordAt"`
+	// how Discord shows the badges in the user's language: names, tiers, their pictures (the plugin's "look")
+	DiscordLook json.RawMessage `json:"discordLook,omitempty"`
 }
 
 // BadgeReport: the plugin's part of a report about the badges.
@@ -104,6 +106,7 @@ type BadgeReport struct {
 	DiscordGames  *float64        `json:"discordGames"`
 	DiscordStream *float64        `json:"discordStream"`
 	Debug         json.RawMessage `json:"debug,omitempty"` // a sample of what the plugin read there, once
+	Look          json.RawMessage `json:"look,omitempty"`  // names, tiers and pictures, when they changed
 }
 
 // Quest is what the plugin reports (already in a plain shape).
@@ -414,6 +417,9 @@ func (e *Engine) onSync(s Sync) map[string]any {
 	}
 	if e.plugWait != "" && s.Client == "" && !newer(e.plugWait, s.Plugin) {
 		e.plugWait = "" // the regular Discord runs the installed plugin now
+		// Discord started again after the update, often into the tray (its own "start minimized"): its window to
+		// the front, as it was before the restart
+		e.cmds = append(e.cmds, Cmd{Op: "focus"})
 	}
 	if w := e.pickClientLocked(now); w != e.active {
 		if !e.freshLocked(e.active, now) {
@@ -701,6 +707,10 @@ func (e *Engine) noteBadgeLocked(b *BadgeReport) {
 			changed = true
 		}
 	}
+	if len(b.Look) > 2 && string(b.Look) != string(e.badges.DiscordLook) {
+		e.badges.DiscordLook = append(json.RawMessage(nil), b.Look...)
+		changed = true
+	}
 	if len(b.Debug) > 2 {
 		os.WriteFile(filepath.Join(e.dir, "badge-debug.json"), b.Debug, 0o644)
 	}
@@ -712,7 +722,7 @@ func (e *Engine) noteBadgeLocked(b *BadgeReport) {
 	}
 	discord := e.badge.Discord
 	e.badge = *b
-	e.badge.NewGames, e.badge.TimeMs, e.badge.Debug = nil, 0, nil
+	e.badge.NewGames, e.badge.TimeMs, e.badge.Debug, e.badge.Look = nil, 0, nil, nil
 	if e.badge.Discord == "" {
 		e.badge.Discord = discord
 	}
@@ -727,6 +737,7 @@ func (e *Engine) badgeViewLocked() map[string]any {
 		"games": len(e.badges.Games), "timeMs": e.badges.TimeMs, "idle": e.badgeIdle,
 		"state": e.badge.State, "game": e.badge.Game, "since": e.badge.Since, "err": e.badge.Err, "discord": e.badge.Discord,
 		"discordTime": e.badges.DiscordTime, "discordGames": e.badges.DiscordGames, "discordStream": e.badges.DiscordStream, "discordAt": e.badges.DiscordAt,
+		"look": e.badges.DiscordLook,
 	}
 }
 

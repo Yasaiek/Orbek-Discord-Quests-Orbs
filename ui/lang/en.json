@@ -547,5 +547,8 @@
 "pu.doneBoth": "Done! Both Discords are starting again – Orbek connects in a moment.",
 "pu.laterPhx": "Phoenix isn't running – the plugin loads at its next start, nothing has to restart.",
 "pu.donePhxLater": "Done! The plugin is in Sunbird – it works from Phoenix's next start.",
-"bd.delay": "Discord doesn't update profile badges right away – it does so every 24–48 h (as BadgeFarmer's author says). Orbek counts live; a new tier shows on Discord only later."
+"bd.delay": "Discord doesn't update profile badges right away – it does so every 24–48 h (as BadgeFarmer's author says). Orbek counts live; a new tier shows on Discord only later.",
+"bd.noTier": "No tier yet",
+"bd.next": "Next: {name}",
+"bd.maxTier": "Top tier"
 }

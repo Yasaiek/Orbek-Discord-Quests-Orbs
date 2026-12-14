@@ -547,5 +547,8 @@
 "pu.doneBoth": "C'est fait ! Les deux Discord redémarrent – Orbek se connecte dans un instant.",
 "pu.laterPhx": "Phoenix ne tourne pas – le plugin se charge à son prochain démarrage, rien à redémarrer.",
 "pu.donePhxLater": "C'est fait ! Le plugin est dans Sunbird – il marche dès le prochain démarrage de Phoenix.",
-"bd.delay": "Discord ne met pas à jour les badges du profil tout de suite – il le fait toutes les 24–48 h (d'après l'auteur de BadgeFarmer). Orbek compte en direct ; un nouveau palier n'apparaît sur Discord que plus tard."
+"bd.delay": "Discord ne met pas à jour les badges du profil tout de suite – il le fait toutes les 24–48 h (d'après l'auteur de BadgeFarmer). Orbek compte en direct ; un nouveau palier n'apparaît sur Discord que plus tard.",
+"bd.noTier": "Pas encore de palier",
+"bd.next": "Suivant : {name}",
+"bd.maxTier": "Palier maximal"
 }

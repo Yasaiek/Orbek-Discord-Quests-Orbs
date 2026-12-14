@@ -547,5 +547,8 @@
 "pu.doneBoth": "¡Listo! Los dos Discord se están reiniciando; Orbek se conectará enseguida.",
 "pu.laterPhx": "Phoenix no está abierto: el plugin se cargará en su próximo inicio, no hay que reiniciar nada.",
 "pu.donePhxLater": "¡Listo! El plugin está en Sunbird; funcionará desde el próximo inicio de Phoenix.",
-"bd.delay": "Discord no actualiza las insignias del perfil al momento: lo hace cada 24–48 h (según el autor de BadgeFarmer). Orbek cuenta en directo; un nivel nuevo aparece en Discord más tarde."
+"bd.delay": "Discord no actualiza las insignias del perfil al momento: lo hace cada 24–48 h (según el autor de BadgeFarmer). Orbek cuenta en directo; un nivel nuevo aparece en Discord más tarde.",
+"bd.noTier": "Aún sin nivel",
+"bd.next": "Siguiente: {name}",
+"bd.maxTier": "Nivel máximo"
 }

@@ -547,5 +547,8 @@
 "pu.doneBoth": "Tamam! İki Discord da yeniden başlıyor – Orbek birazdan bağlanır.",
 "pu.laterPhx": "Phoenix çalışmıyor – eklenti bir sonraki açılışta yüklenir, hiçbir şeyi yeniden başlatmak gerekmez.",
 "pu.donePhxLater": "Tamam! Eklenti Sunbird'de – Phoenix'in bir sonraki açılışından itibaren çalışır.",
-"bd.delay": "Discord profil rozetlerini hemen güncellemez – bunu 24–48 saatte bir yapar (BadgeFarmer'ın yazarına göre). Orbek anlık sayar; yeni seviye Discord'da ancak sonra görünür."
+"bd.delay": "Discord profil rozetlerini hemen güncellemez – bunu 24–48 saatte bir yapar (BadgeFarmer'ın yazarına göre). Orbek anlık sayar; yeni seviye Discord'da ancak sonra görünür.",
+"bd.noTier": "Henüz seviye yok",
+"bd.next": "Sonraki: {name}",
+"bd.maxTier": "En yüksek seviye"
 }

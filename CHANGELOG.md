@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.3 (plugin 0.6.3)
+- After a plugin update Discord comes to the front: it started again into the tray before (its own "start minimized"); now, once it is back with the new plugin, Orbek brings its window up.
+- Badges look like Discord's and like Orbek's quest cards: each badge's card opens with the tier you are at – its picture from Discord, floating with a shine – the badge's and the tier's names in your language as Discord gives them, Discord's own words ("300 hours of games played") and a bar to the next tier. The tiers below are tiles with their pictures and names: the ones you have in colour, the rest greyed, the goal ringed, tilting under the pointer. The names, thresholds and pictures come from Discord's badge window (Phoenix keeps the English list without pictures).
+
 ## 0.6.2 (plugin 0.6.2)
 - Plugin updates: one window instead of two. Orbek asks only about the Discord you use – the Vencord plugin while the regular Discord is connected, the Phoenix plugin while Phoenix runs – and when both need it, one window updates both at once. While Phoenix is not running, its plugin is brought up to date by itself (it loads at Phoenix's next start, nothing restarts), and the window no longer says "Phoenix is starting" when it was not running.
 - Badges: the account's hours and games are now read from Discord in any language. Discord names the badges in your language and gives them number ids, so only "Streaming" was found before; they are now told apart by their tiers' keys, which are the same everywhere.

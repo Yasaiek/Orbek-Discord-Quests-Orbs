@@ -547,5 +547,8 @@
 "pu.doneBoth": "完了！両方の Discord が再起動中です – まもなく Orbek が接続します。",
 "pu.laterPhx": "Phoenix は起動していません – プラグインは次回起動時に読み込まれ、再起動は不要です。",
 "pu.donePhxLater": "完了！プラグインは Sunbird にあります – Phoenix の次回起動から動作します。",
-"bd.delay": "Discord はプロフィールのバッジをすぐには更新せず、24〜48 時間ごとに更新します（BadgeFarmer の作者による）。Orbek はリアルタイムで数えますが、新しい段階が Discord に出るのは後になります。"
+"bd.delay": "Discord はプロフィールのバッジをすぐには更新せず、24〜48 時間ごとに更新します（BadgeFarmer の作者による）。Orbek はリアルタイムで数えますが、新しい段階が Discord に出るのは後になります。",
+"bd.noTier": "まだ段階なし",
+"bd.next": "次: {name}",
+"bd.maxTier": "最高段階"
 }

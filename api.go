@@ -273,7 +273,7 @@ func (s *server) handleOp(r opReq) map[string]any {
 		}
 	case "badgeReset": // the Badges page's "Start over": Orbek forgets what it reported (Discord does not)
 		e.mu.Lock()
-		e.badges = badgeLedger{DiscordTime: e.badges.DiscordTime, DiscordGames: e.badges.DiscordGames, DiscordStream: e.badges.DiscordStream, DiscordAt: e.badges.DiscordAt}
+		e.badges = badgeLedger{DiscordTime: e.badges.DiscordTime, DiscordGames: e.badges.DiscordGames, DiscordStream: e.badges.DiscordStream, DiscordAt: e.badges.DiscordAt, DiscordLook: e.badges.DiscordLook}
 		writeJSON(filepath.Join(e.dir, "badges.json"), e.badges)
 		e.mu.Unlock()
 	case "clearLog":
