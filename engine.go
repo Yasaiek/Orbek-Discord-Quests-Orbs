@@ -553,6 +553,8 @@ func (e *Engine) noteEventsLocked(evs []Event) {
 			e.log.Info("L.claimHand", ev.Name)
 		case "claimFail":
 			e.log.Warn("L.claimFail", ev.Name, ev.Msg)
+		case "claimLater":
+			e.log.Warn("L.claimLater", ev.Name, ev.Msg)
 		}
 	}
 }

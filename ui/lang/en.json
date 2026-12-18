@@ -551,5 +551,6 @@
 "bd.noTier": "No tier yet",
 "bd.next": "Next: {name}",
 "bd.maxTier": "Top tier",
-"mini.back": "Full window"
+"mini.back": "Full window",
+"L.claimLater": "%s: Discord doesn't accept the claim right now – try again in %s (or refresh Discord: Ctrl+R)."
 }

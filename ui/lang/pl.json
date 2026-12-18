@@ -551,5 +551,6 @@
 "bd.noTier": "Jeszcze bez poziomu",
 "bd.next": "Następny: {name}",
 "bd.maxTier": "Najwyższy poziom",
-"mini.back": "Pełne okno"
+"mini.back": "Pełne okno",
+"L.claimLater": "%s: Discord nie przyjmuje teraz odbioru – spróbuj ponownie za %s (albo odśwież Discorda: Ctrl+R)."
 }

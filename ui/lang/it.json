@@ -551,5 +551,6 @@
 "bd.noTier": "Ancora nessun livello",
 "bd.next": "Prossimo: {name}",
 "bd.maxTier": "Livello massimo",
-"mini.back": "Finestra completa"
+"mini.back": "Finestra completa",
+"L.claimLater": "%s: Discord ora non accetta il riscatto – riprova tra %s (o ricarica Discord: Ctrl+R)."
 }

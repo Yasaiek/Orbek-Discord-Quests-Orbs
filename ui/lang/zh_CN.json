@@ -551,5 +551,6 @@
 "bd.noTier": "尚无等级",
 "bd.next": "下一级：{name}",
 "bd.maxTier": "最高等级",
-"mini.back": "完整窗口"
+"mini.back": "完整窗口",
+"L.claimLater": "%s：Discord 现在不接受领取 – 请在 %s 后重试（或刷新 Discord：Ctrl+R）。"
 }

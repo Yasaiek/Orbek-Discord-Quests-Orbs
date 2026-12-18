@@ -551,5 +551,6 @@
 "bd.noTier": "Noch keine Stufe",
 "bd.next": "Nächste: {name}",
 "bd.maxTier": "Höchste Stufe",
-"mini.back": "Großes Fenster"
+"mini.back": "Großes Fenster",
+"L.claimLater": "%s: Discord nimmt das Abholen gerade nicht an – versuch es in %s erneut (oder lade Discord neu: Strg+R)."
 }

@@ -551,5 +551,6 @@
 "bd.noTier": "まだ段階なし",
 "bd.next": "次: {name}",
 "bd.maxTier": "最高段階",
-"mini.back": "通常ウィンドウ"
+"mini.back": "通常ウィンドウ",
+"L.claimLater": "%s: Discord が今は受け取りを受け付けていません – %s 後に再試行してください（または Discord を更新: Ctrl+R）。"
 }

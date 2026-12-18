@@ -551,5 +551,6 @@
 "bd.noTier": "Pas encore de palier",
 "bd.next": "Suivant : {name}",
 "bd.maxTier": "Palier maximal",
-"mini.back": "Fenêtre complète"
+"mini.back": "Fenêtre complète",
+"L.claimLater": "%s : Discord n'accepte pas la récupération pour l'instant – réessaie dans %s (ou actualise Discord : Ctrl+R)."
 }

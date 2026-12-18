@@ -551,5 +551,6 @@
 "bd.noTier": "Henüz seviye yok",
 "bd.next": "Sonraki: {name}",
 "bd.maxTier": "En yüksek seviye",
-"mini.back": "Tam pencere"
+"mini.back": "Tam pencere",
+"L.claimLater": "%s: Discord şu an ödül almayı kabul etmiyor – %s sonra tekrar dene (ya da Discord'u yenile: Ctrl+R)."
 }

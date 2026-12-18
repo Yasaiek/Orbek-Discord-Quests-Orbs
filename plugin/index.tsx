@@ -186,6 +186,7 @@ function mediaOf(e: Element): string {
     const m = /url\(["']?([^"')]+)/.exec(getComputedStyle(e).backgroundImage || "");
     return m ? m[1] : "";
 }
+// kept for reference, not called (see tick)
 function findOrbIcon() {
     if (Date.now() - orbLook < (orbTile ? 15000 : 4000)) return;
     orbLook = Date.now();
@@ -407,7 +408,7 @@ function claimCss() {
 #orbek-sum .os-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; color: #77749a; font-size: 12px; font-weight: 700; }
 #orbek-sum .os-ok { background: linear-gradient(135deg, #5865f2, #a35bff); padding: 9px 22px; }
 @keyframes orbekPulse { 50% { box-shadow: 0 0 0 10px rgba(150,120,255,.12), 0 0 60px rgba(150,120,255,.6); } }
-html.orbek-nobar [class*="panels"] > div:has([class*="questProgressWrapper"]) { display: none !important; }
+.orbek-hidebar { display: none !important; }
 #orbek-toast { position: fixed; top: 58px; right: 18px; z-index: 998; display: flex; gap: 12px; width: 330px; padding: 14px 14px 12px; border-radius: 16px; color: #eef0ff; font-family: var(--font-primary, sans-serif); background: linear-gradient(160deg, rgba(36,31,66,.97), rgba(20,19,31,.97)); border: 1px solid rgba(169,139,255,.45); box-shadow: 0 18px 50px -14px rgba(0,0,0,.75), 0 0 40px -14px rgba(140,100,255,.7); animation: otIn .4s cubic-bezier(.2,1.3,.4,1); }
 #orbek-toast.out { animation: otOut .2s ease forwards; }
 @keyframes otIn { from { transform: translateX(30px) scale(.96); opacity: 0; } } @keyframes otOut { to { transform: translateX(30px); opacity: 0; } }
@@ -444,6 +445,17 @@ html.orbek-nobar [class*="panels"] > div:has([class*="questProgressWrapper"]) { 
 #orbek-claim .oc-row.now .oc-s { border: 2.5px solid rgba(255,255,255,.2); border-top-color: #b79bff; animation: ocSpin .8s linear infinite; }
 @keyframes ocSpin { to { transform: rotate(360deg); } }
 #orbek-claim .oc-foot { display: flex; align-items: center; gap: 8px; margin-top: 12px; } #orbek-claim .oc-hint { flex: 1; color: #8f8ab5; font-size: 12px; }
+#orbek-later { position: fixed; inset: 0; z-index: 100001; display: grid; place-items: center; background: rgba(6,6,12,.55); backdrop-filter: blur(5px); font-family: var(--font-primary, sans-serif); animation: osIn .2s ease; }
+#orbek-later .ol-card { width: min(440px, 92vw); padding: 20px 20px 16px; border-radius: 20px; color: #eef0ff; background: linear-gradient(180deg, #2a1d22, #17141d); border: 1px solid rgba(255,170,80,.45); box-shadow: 0 30px 80px -20px rgba(0,0,0,.8), 0 0 50px -20px rgba(255,150,60,.6); animation: osPop .35s cubic-bezier(.2,1.4,.4,1); }
+#orbek-later .ol-head { display: flex; align-items: center; gap: 12px; } #orbek-later .ol-head > div { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+#orbek-later .ol-ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; background: linear-gradient(135deg, #ffb347, #ff7a3d); }
+#orbek-later .ol-head b { font-size: 17px; color: #fff; } #orbek-later .ol-q { font-size: 13px; color: #ffd6a8; }
+#orbek-later p { margin: 12px 0; color: #d8d2e6; font-size: 13.5px; line-height: 1.5; }
+#orbek-later .ol-time { display: flex; align-items: baseline; gap: 10px; padding: 10px 14px; border-radius: 14px; background: rgba(255,255,255,.05); } #orbek-later .ol-left { font: 800 28px var(--font-display, sans-serif); color: #ffc46b; font-variant-numeric: tabular-nums; } #orbek-later .ol-time span { color: #b9b2c9; font-size: 13px; }
+#orbek-later .ol-acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
+#orbek-later button { all: unset; cursor: pointer; padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 13px; color: #fff; background: rgba(255,255,255,.1); } #orbek-later button:hover { background: rgba(255,255,255,.18); }
+#orbek-later .ol-again:not([disabled]) { background: linear-gradient(135deg, #5865f2, #a35bff); } #orbek-later button[disabled] { opacity: .45; cursor: default; }
+#orbek-later .ol-x { width: 28px; height: 28px; padding: 0; display: grid; place-items: center; background: none; color: #b9b2c9; }
 #orbek-claim .oc-foot .oc-reload { color: #fff; background: linear-gradient(135deg, #5865f2, #a35bff); } #orbek-claim .oc-foot button[hidden] { display: none; }
 #orbek-claim .oc-foot button { all: unset; cursor: pointer; padding: 7px 13px; border-radius: 10px; font-weight: 700; font-size: 13px; color: #e6e1ff; background: rgba(255,255,255,.08); } #orbek-claim .oc-foot button:hover { background: rgba(255,255,255,.16); }
 #orbek-claim-bar { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 99999; display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 16px; border-radius: 14px; color: #fff; font: 600 14px/1.3 var(--font-primary, sans-serif); background: linear-gradient(135deg, rgba(88,101,242,.95), rgba(163,91,255,.95)); box-shadow: 0 16px 40px -12px rgba(80,60,200,.8), inset 0 1px 0 rgba(255,255,255,.25); }
@@ -895,6 +907,44 @@ function claimErrText(e: any): string {
 // stale (the quest was done through the API). The quest list is reloaded and the claim tried once more; if that
 // fails too, the claiming window offers "Refresh Discord" – what Discord asks for – and moves on.
 const claimStale = new Set<string>();
+// rewards Discord would not give even after a reload: tried again after a wait (Discord gives no time; 10 minutes)
+const CLAIM_WAIT = 10 * 60_000;
+const claimLater = new Map<string, number>(); // quest → when to try again
+let laterT: any = 0;
+function claimLaterShow(id: string) {
+    const q = known.get(id), until = Date.now() + CLAIM_WAIT;
+    claimLater.set(id, until);
+    say("claimLater", q ?? ({ id, name: "" } as Quest), "10 min");
+    claimSkipped.add(id); // the claiming window marks it put aside, and goes on with the others
+    setTimeout(() => { if (claimCur === id) claimNext(); }, 600);
+    claimCss();
+    document.getElementById("orbek-later")?.remove();
+    const w = document.createElement("div");
+    w.id = "orbek-later";
+    w.innerHTML = `<div class="ol-card"><div class="ol-head"><span class="ol-ic">⏳</span><div><b>Discord nie przyjmuje teraz odbioru</b><span class="ol-q"></span></div><button class="ol-x" title="Zamknij">✕</button></div>
+      <p>Zadanie jest ukończone, ale Discord odmawia wydania nagrody nawet po odświeżeniu listy. Zwykle mija to samo – poczekaj i spróbuj ponownie. Nagroda nie przepadnie, dopóki zadanie się nie skończy.</p>
+      <div class="ol-time"><b class="ol-left">10:00</b><span>do ponownej próby</span></div>
+      <div class="ol-acts"><button class="ol-reload">↻ Odśwież Discorda</button><button class="ol-again" disabled>Odbierz teraz</button><button class="ol-ok">OK</button></div></div>`;
+    (w.querySelector(".ol-q") as HTMLElement).textContent = q?.name ?? "";
+    const close = () => { clearInterval(laterT); w.remove(); };
+    w.querySelector(".ol-x")!.addEventListener("click", close);
+    w.querySelector(".ol-ok")!.addEventListener("click", close);
+    w.querySelector(".ol-reload")!.addEventListener("click", () => location.reload());
+    w.querySelector(".ol-again")!.addEventListener("click", () => { close(); claimLater.delete(id); claimStale.delete(id); claimStart([id]); });
+    document.body.appendChild(w);
+    clearInterval(laterT);
+    const tickLater = () => {
+        const left = Math.max(0, until - Date.now()), m = Math.floor(left / 60000), sec = Math.floor(left / 1000) % 60;
+        (w.querySelector(".ol-left") as HTMLElement).textContent = `${m}:${String(sec).padStart(2, "0")}`;
+        if (!left) {
+            clearInterval(laterT);
+            (w.querySelector(".ol-time span") as HTMLElement).textContent = "możesz spróbować ponownie";
+            (w.querySelector(".ol-again") as HTMLButtonElement).disabled = false;
+        }
+    };
+    tickLater();
+    laterT = setInterval(tickLater, 1000);
+}
 const isStale = (e: any) => { try { const j = JSON.stringify(e); return /10008|"status":403|status 403/.test(j) || /refresh|odśwież/i.test(j); } catch { return false; } };
 function onClaimFail(e: any) {
     const id = String(e?.questId ?? "");
@@ -915,9 +965,8 @@ function onClaimFail(e: any) {
             }, 4000);
             return;
         }
-        claimHuman.add(id);
-        claimBar(`⚠️ <b>${name}</b> – Discord prosi o odświeżenie. Kliknij „Odśwież Discorda” (Ctrl+R), potem odbierz ją jeszcze raz`);
-        const rb = document.querySelector("#orbek-claim .oc-reload") as HTMLElement | null; if (rb) rb.hidden = false;
+        // twice refused: Discord does not take this claim now – a window with a countdown, and the round goes on
+        claimLaterShow(id);
         return;
     }
     let captcha = false;
@@ -1482,6 +1531,19 @@ function badgeReport() {
     return r;
 }
 
+// Discord's quest bar above the activity, hidden while Orbek's popup takes its place: found once every report
+// (one lookup), instead of a CSS :has() rule the browser re-checked on every change of the page
+function questBarHide(on: boolean) {
+    const old = document.querySelector(".orbek-hidebar");
+    if (!on) { old?.classList.remove("orbek-hidebar"); return; }
+    if (old?.isConnected && old.querySelector('[class*="questProgressWrapper"]')) return;
+    old?.classList.remove("orbek-hidebar");
+    const w = document.querySelector('[class*="panels"] [class*="questProgressWrapper"]');
+    let el = w as HTMLElement | null;
+    while (el?.parentElement && !/panels/.test(String(el.parentElement.className))) el = el.parentElement;
+    if (el?.parentElement) el.classList.add("orbek-hidebar");
+}
+
 // ---------- połączenie z Orbkiem ----------
 
 async function doCmd(c: any) {
@@ -1530,7 +1592,8 @@ async function tick() {
     try {
         if (!lastLoad || Date.now() - lastLoad > refreshMs) void loadSoon(); // never waited for: see loadSoon
         mergeLive();
-        findOrbIcon();
+        // findOrbIcon() is no longer called: Orbek draws its own Orbs picture, and that scan of Discord's Quests page
+        // (every "Orbs" text, 8 levels up, sizes measured) made the page lag badly
         fetchDecos();
         const me = UserStore.getCurrentUser();
         const body = JSON.stringify({
@@ -1560,7 +1623,7 @@ async function tick() {
             fastClose = res.fastClose !== false;
             barSwap = res.questBar !== false;
             if (res.pop) pop = { new: res.pop.new !== false, every: Math.max(0, Number(res.pop.every) || 0), min: Math.max(0, Number(res.pop.min) || 0), exp: res.pop.exp !== false, expHours: Math.max(1, Number(res.pop.expHours) || 24) };
-            document.documentElement.classList.toggle("orbek-nobar", barSwap);
+            questBarHide(barSwap);
             maxParallel = Math.max(0, Number(res.parallel ?? 1));
             if (!autoAllowed && (runs.size || queue.length)) stopAll();
             // not one after another: a slow one (a list read, an enroll Discord holds back) must not hold up
@@ -1615,7 +1678,7 @@ export default definePlugin({
         FluxDispatcher.unsubscribe("QUESTS_CLAIM_REWARD_FAILURE", onClaimFail);
         claimEnd();
         document.getElementById("orbek-toast")?.remove();
-        document.documentElement.classList.remove("orbek-nobar");
+        questBarHide(false);
         if (timer) clearTimeout(timer);
         stopAll();
     }

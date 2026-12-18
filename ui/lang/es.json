@@ -551,5 +551,6 @@
 "bd.noTier": "Aún sin nivel",
 "bd.next": "Siguiente: {name}",
 "bd.maxTier": "Nivel máximo",
-"mini.back": "Ventana completa"
+"mini.back": "Ventana completa",
+"L.claimLater": "%s: Discord no acepta reclamarla ahora: vuelve a intentarlo en %s (o recarga Discord: Ctrl+R)."
 }

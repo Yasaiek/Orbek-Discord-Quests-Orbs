@@ -551,5 +551,6 @@
 "bd.noTier": "Ainda sem nível",
 "bd.next": "Próximo: {name}",
 "bd.maxTier": "Nível máximo",
-"mini.back": "Janela completa"
+"mini.back": "Janela completa",
+"L.claimLater": "%s: o Discord não aceita o resgate agora – tente de novo em %s (ou recarregue o Discord: Ctrl+R)."
 }

@@ -1,7 +1,8 @@
 # Changelog
 
 ## 0.6.7 (plugin 0.6.7)
-- Claiming: Discord's "Reward error – refresh Discord before claiming again" (403, code 10008) is handled. Discord's own copy of a quest done through the API can be stale; Orbek now closes that window, reloads Discord's quest list and claims once more. If Discord still refuses, the claiming window shows a "Refresh Discord" button (what Discord asks for, the same as Ctrl+R); after it, claim that reward again.
+- Claiming: Discord's "Reward error – refresh Discord before claiming again" (403, code 10008) is handled. Discord's own copy of a quest done through the API can be stale; Orbek closes that window, reloads Discord's quest list and claims once more. If Discord still refuses, a window says so – "Discord doesn't accept the claim right now" – with a 10-minute countdown, "Refresh Discord" (Discord's own Ctrl+R) and, once the time is up, "Claim now"; the round goes on with the other rewards, and the Log says it.
+- Discord's Quests page no longer lags because of Orbek: the plugin scanned that page every few seconds for Discord's Orbs pictures (every "Orbs" text, eight levels up, every picture measured) – no longer needed since Orbek draws its own. Hiding Discord's quest bar is a single lookup now instead of a page-wide CSS rule the browser re-checked on every change.
 
 ## 0.6.6 (plugin 0.6.6)
 - Claiming: when Discord refuses a reward, the Log now says what Discord answered ("…: Discord did not give the reward (its words) – claim it on the Quests page"), once per reward and round, so a failed claim can be told apart from one you skipped.
