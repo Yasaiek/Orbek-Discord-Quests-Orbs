@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.7 (plugin 0.6.7)
+- Claiming: Discord's "Reward error – refresh Discord before claiming again" (403, code 10008) is handled. Discord's own copy of a quest done through the API can be stale; Orbek now closes that window, reloads Discord's quest list and claims once more. If Discord still refuses, the claiming window shows a "Refresh Discord" button (what Discord asks for, the same as Ctrl+R); after it, claim that reward again.
+
 ## 0.6.6 (plugin 0.6.6)
 - Claiming: when Discord refuses a reward, the Log now says what Discord answered ("…: Discord did not give the reward (its words) – claim it on the Quests page"), once per reward and round, so a failed claim can be told apart from one you skipped.
 - The Log no longer fills with "Badges: Game Time – playing …": with both Discords open, the one Orbek was not working with reset the badge state every two seconds and the line came again each time (18 000 times in a day). The line is written once per game now; the other Discord's state is left alone.

@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.6.6";
+const PLUGIN_VERSION = "0.6.7";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -444,6 +444,7 @@ html.orbek-nobar [class*="panels"] > div:has([class*="questProgressWrapper"]) { 
 #orbek-claim .oc-row.now .oc-s { border: 2.5px solid rgba(255,255,255,.2); border-top-color: #b79bff; animation: ocSpin .8s linear infinite; }
 @keyframes ocSpin { to { transform: rotate(360deg); } }
 #orbek-claim .oc-foot { display: flex; align-items: center; gap: 8px; margin-top: 12px; } #orbek-claim .oc-hint { flex: 1; color: #8f8ab5; font-size: 12px; }
+#orbek-claim .oc-foot .oc-reload { color: #fff; background: linear-gradient(135deg, #5865f2, #a35bff); } #orbek-claim .oc-foot button[hidden] { display: none; }
 #orbek-claim .oc-foot button { all: unset; cursor: pointer; padding: 7px 13px; border-radius: 10px; font-weight: 700; font-size: 13px; color: #e6e1ff; background: rgba(255,255,255,.08); } #orbek-claim .oc-foot button:hover { background: rgba(255,255,255,.16); }
 #orbek-claim-bar { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 99999; display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 16px; border-radius: 14px; color: #fff; font: 600 14px/1.3 var(--font-primary, sans-serif); background: linear-gradient(135deg, rgba(88,101,242,.95), rgba(163,91,255,.95)); box-shadow: 0 16px 40px -12px rgba(80,60,200,.8), inset 0 1px 0 rgba(255,255,255,.25); }
 #orbek-claim-bar b { font-weight: 800; } #orbek-claim-bar span.n { opacity: .8; font-weight: 600; }
@@ -464,8 +465,9 @@ function claimBar(text: string | null) {
         win.id = "orbek-claim";
         win.innerHTML = `<div class="oc-card"><div class="oc-head"><div class="oc-ic"></div><div class="oc-tt"><h2>Odbieram nagrody</h2><p class="oc-st"></p></div><b class="oc-n"></b></div>
           <div class="oc-bar"><i></i></div><div class="oc-list"></div>
-          <div class="oc-foot"><span class="oc-hint"></span><button class="oc-skip">Pomiń</button><button class="oc-end">Zakończ</button></div></div>`;
+          <div class="oc-foot"><span class="oc-hint"></span><button class="oc-reload" hidden>↻ Odśwież Discorda</button><button class="oc-skip">Pomiń</button><button class="oc-end">Zakończ</button></div></div>`;
         win.querySelector(".oc-skip")!.addEventListener("click", () => claimNext(true));
+        win.querySelector(".oc-reload")!.addEventListener("click", () => location.reload()); // what Discord itself asks for (Ctrl+R)
         win.querySelector(".oc-end")!.addEventListener("click", () => claimEnd());
         document.body.appendChild(win);
     }
@@ -865,7 +867,7 @@ function claimStart(ids: string[]) {
     const list = ids.filter(id => { const q = known.get(id); return q && q.completedAt && !q.claimedAt; });
     if (!list.length) { say("claimNone"); return; }
     claimQueue = list; claimTotal = list.length; clicked.clear(); claimAll = [...list]; claimSkipped = new Set();
-    claimTries.clear(); claimRequeued.clear(); claimHuman.clear(); claimFailSaid.clear();
+    claimTries.clear(); claimRequeued.clear(); claimHuman.clear(); claimFailSaid.clear(); claimStale.clear();
     openQuests();
     setTimeout(() => claimNext(), 700);
 }
@@ -889,11 +891,35 @@ function claimErrText(e: any): string {
     walk(e, 0);
     return out.slice(0, 3).join(" · ").slice(0, 200) || "?";
 }
+// Discord's "Reward error – refresh Discord before claiming again" (403, code 10008): its own copy of the quest is
+// stale (the quest was done through the API). The quest list is reloaded and the claim tried once more; if that
+// fails too, the claiming window offers "Refresh Discord" – what Discord asks for – and moves on.
+const claimStale = new Set<string>();
+const isStale = (e: any) => { try { const j = JSON.stringify(e); return /10008|"status":403|status 403/.test(j) || /refresh|odśwież/i.test(j); } catch { return false; } };
 function onClaimFail(e: any) {
     const id = String(e?.questId ?? "");
     if (id && !claimFailSaid.has(id)) { claimFailSaid.add(id); say("claimFail", known.get(id) ?? ({ id, name: "" } as Quest), claimErrText(e)); }
     if (!id || id !== claimCur) return;
     const name = esc(known.get(id)?.name ?? "");
+    if (isStale(e)) {
+        clearTimeout(claimWatchT); clearTimeout(claimRetryT); claimRetryT = 0;
+        setTimeout(() => { if (rewardDialog()) closeRewardModal(); }, 400);
+        if (!claimStale.has(id)) { // once: Discord's quest list again, then the claim
+            claimStale.add(id);
+            discordReload();
+            claimBar(`🔄 <b>${name}</b> – Discord ma nieaktualne dane, odświeżam listę zadań i próbuję jeszcze raz…`);
+            claimRetryT = setTimeout(() => {
+                claimRetryT = 0;
+                if (claimCur !== id) return;
+                clicked.delete(id); claimShow();
+            }, 4000);
+            return;
+        }
+        claimHuman.add(id);
+        claimBar(`⚠️ <b>${name}</b> – Discord prosi o odświeżenie. Kliknij „Odśwież Discorda” (Ctrl+R), potem odbierz ją jeszcze raz`);
+        const rb = document.querySelector("#orbek-claim .oc-reload") as HTMLElement | null; if (rb) rb.hidden = false;
+        return;
+    }
     let captcha = false;
     try { captcha = /captcha/i.test(JSON.stringify(e)); } catch { }
     if (captcha || !autoClick) {
