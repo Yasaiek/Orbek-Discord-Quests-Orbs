@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.6.5";
+const PLUGIN_VERSION = "0.6.6";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -865,7 +865,7 @@ function claimStart(ids: string[]) {
     const list = ids.filter(id => { const q = known.get(id); return q && q.completedAt && !q.claimedAt; });
     if (!list.length) { say("claimNone"); return; }
     claimQueue = list; claimTotal = list.length; clicked.clear(); claimAll = [...list]; claimSkipped = new Set();
-    claimTries.clear(); claimRequeued.clear(); claimHuman.clear();
+    claimTries.clear(); claimRequeued.clear(); claimHuman.clear(); claimFailSaid.clear();
     openQuests();
     setTimeout(() => claimNext(), 700);
 }
@@ -873,8 +873,25 @@ function claimStart(ids: string[]) {
 // Discord wydał nagrodę (kliknięciem w Discordzie) – następna
 // Discord nie wydał nagrody: błąd po jego stronie → Orbek klika „Spróbuj ponownie” (albo „Odbierz nagrodę”) sam,
 // kilka razy z coraz dłuższą przerwą; nierozwiązana captcha → czeka na Ciebie (captchy Orbek nie rusza)
+// Discord's own words for a failed claim, wherever its event keeps them (for Orbek's log)
+const claimFailSaid = new Set<string>(); // one log line per reward and round, not one per retry
+function claimErrText(e: any): string {
+    const seen = new Set<any>(), out: string[] = [];
+    const walk = (v: any, depth: number) => {
+        if (!v || typeof v !== "object" || seen.has(v) || depth > 4) return;
+        seen.add(v);
+        for (const [k, x] of Object.entries(v)) {
+            if (typeof x === "string" && /message|error|reason|code/i.test(k) && x && !out.includes(x)) out.push(x);
+            else if (typeof x === "number" && /^(code|status)$/i.test(k)) out.push(`${k} ${x}`);
+            else walk(x, depth + 1);
+        }
+    };
+    walk(e, 0);
+    return out.slice(0, 3).join(" · ").slice(0, 200) || "?";
+}
 function onClaimFail(e: any) {
     const id = String(e?.questId ?? "");
+    if (id && !claimFailSaid.has(id)) { claimFailSaid.add(id); say("claimFail", known.get(id) ?? ({ id, name: "" } as Quest), claimErrText(e)); }
     if (!id || id !== claimCur) return;
     const name = esc(known.get(id)?.name ?? "");
     let captcha = false;

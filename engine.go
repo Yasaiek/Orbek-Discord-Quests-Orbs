@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var version = "0.6.5"
+var version = "0.6.6"
 
 const appName = "Orbek"
 
@@ -269,6 +269,7 @@ type Engine struct {
 	badges     badgeLedger
 	badge      BadgeReport // the plugin's last word on the badges
 	badgeIdle  bool        // no quest has anything to do: the badges may go
+	badgeLogged string     // the Game Time game last written to the log
 	autoSent   map[string]time.Time // quests handed to the plugin by "do them by themselves"
 	upd        updState
 	setup      setupState
@@ -435,7 +436,7 @@ func (e *Engine) onSync(s Sync) map[string]any {
 	}
 	if s.Client != e.active { // the other Discord: its log lines only, nothing to do for it
 		e.noteEventsLocked(s.Events)
-		e.noteBadgeLocked(s.Badge)
+		e.noteBadgeLocked(s.Badge, false)
 		r := e.replyLocked([]Cmd{})
 		r["badges"] = map[string]any{"go": false}
 		return r
@@ -487,7 +488,7 @@ func (e *Engine) onSync(s Sync) map[string]any {
 	queued := e.autoQueueLocked()
 	// quests first: the badges go only while no quest runs, waits or was just handed out
 	e.badgeIdle = len(s.Runs) == 0 && len(s.Queue) == 0 && len(e.cmds) == 0 && !queued
-	e.noteBadgeLocked(s.Badge)
+	e.noteBadgeLocked(s.Badge, true)
 	cmds := e.cmds
 	e.cmds = nil
 	if cmds == nil {
@@ -671,7 +672,7 @@ func (e *Engine) badgeReplyLocked() map[string]any {
 
 // noteBadgeLocked takes the plugin's report about the badges: new games and time into the ledger, the state
 // for the panel, the log when something changed.
-func (e *Engine) noteBadgeLocked(b *BadgeReport) {
+func (e *Engine) noteBadgeLocked(b *BadgeReport, active bool) {
 	if b == nil {
 		return
 	}
@@ -715,10 +716,17 @@ func (e *Engine) noteBadgeLocked(b *BadgeReport) {
 	if len(b.Debug) > 2 {
 		os.WriteFile(filepath.Join(e.dir, "badge-debug.json"), b.Debug, 0o644)
 	}
+	if !active { // the other Discord: its reported games and time count, its state does not (it only waits)
+		if changed {
+			writeJSON(filepath.Join(e.dir, "badges.json"), e.badges)
+		}
+		return
+	}
 	if b.Err != "" && b.Err != e.badge.Err {
 		e.log.Warn("L.badgeErr", b.Err)
 	}
-	if b.State == "time" && b.Game != "" && (e.badge.State != "time" || e.badge.Game != b.Game) {
+	if b.State == "time" && b.Game != "" && b.Game != e.badgeLogged { // once per game, not on every report
+		e.badgeLogged = b.Game
 		e.log.Info("L.badgeTime", b.Game)
 	}
 	discord := e.badge.Discord

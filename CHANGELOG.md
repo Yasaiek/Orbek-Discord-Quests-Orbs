@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.6 (plugin 0.6.6)
+- Claiming: when Discord refuses a reward, the Log now says what Discord answered ("…: Discord did not give the reward (its words) – claim it on the Quests page"), once per reward and round, so a failed claim can be told apart from one you skipped.
+- The Log no longer fills with "Badges: Game Time – playing …": with both Discords open, the one Orbek was not working with reset the badge state every two seconds and the line came again each time (18 000 times in a day). The line is written once per game now; the other Discord's state is left alone.
+
 ## 0.6.5 (plugin 0.6.5)
 - The small window no longer shows "What's new" again: it has a browser profile of its own, so it did not know you had seen it in the panel.
 - An avatar decoration in the small window is shown on your own avatar, as on the cards, instead of an empty square.
