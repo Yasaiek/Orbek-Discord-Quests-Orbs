@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.8 (plugin 0.6.8)
+- Discord's Quests page is lighter: Discord plays every quest card's video at once, also the ones off screen. The plugin now pauses the videos out of sight and plays them again when you scroll to them (Orbek's own windows are left alone).
+
 ## 0.6.7 (plugin 0.6.7)
 - Claiming: Discord's "Reward error – refresh Discord before claiming again" (403, code 10008) is handled. Discord's own copy of a quest done through the API can be stale; Orbek closes that window, reloads Discord's quest list and claims once more. If Discord still refuses, a window says so – "Discord doesn't accept the claim right now" – with a 10-minute countdown, "Refresh Discord" (Discord's own Ctrl+R) and, once the time is up, "Claim now"; the round goes on with the other rewards, and the Log says it.
 - Discord's Quests page no longer lags because of Orbek: the plugin scanned that page every few seconds for Discord's Orbs pictures (every "Orbs" text, eight levels up, every picture measured) – no longer needed since Orbek draws its own. Hiding Discord's quest bar is a single lookup now instead of a page-wide CSS rule the browser re-checked on every change.

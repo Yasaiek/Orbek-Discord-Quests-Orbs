@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.6.7";
+const PLUGIN_VERSION = "0.6.8";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -1531,6 +1531,28 @@ function badgeReport() {
     return r;
 }
 
+// Discord's Quests page plays every card's video at once, the ones off screen too, and that is what makes it heavy:
+// the videos out of sight are paused and play again when scrolled to (only ones Orbek paused). Orbek's own windows
+// are left alone. Checked on each report; leaving the page lets everything go.
+let vidObs: IntersectionObserver | null = null;
+const vidSeen = new WeakSet<Element>();
+function questPageLight() {
+    const onPage = /quest/i.test(location.pathname);
+    if (!onPage) { if (vidObs) { vidObs.disconnect(); vidObs = null; } return; }
+    vidObs ??= new IntersectionObserver(entries => {
+        for (const en of entries) {
+            const v = en.target as HTMLVideoElement & { orbekPaused?: boolean; };
+            if (!en.isIntersecting) { if (!v.paused) { v.pause(); v.orbekPaused = true; } }
+            else if (v.orbekPaused) { v.orbekPaused = false; v.play().catch(() => { }); }
+        }
+    }, { rootMargin: "200px 0px" });
+    for (const v of document.querySelectorAll("video")) {
+        if (vidSeen.has(v) || v.closest("#orbek-claim, #orbek-sum, #orbek-toast, #orbek-later")) continue;
+        vidSeen.add(v);
+        vidObs.observe(v);
+    }
+}
+
 // Discord's quest bar above the activity, hidden while Orbek's popup takes its place: found once every report
 // (one lookup), instead of a CSS :has() rule the browser re-checked on every change of the page
 function questBarHide(on: boolean) {
@@ -1624,6 +1646,7 @@ async function tick() {
             barSwap = res.questBar !== false;
             if (res.pop) pop = { new: res.pop.new !== false, every: Math.max(0, Number(res.pop.every) || 0), min: Math.max(0, Number(res.pop.min) || 0), exp: res.pop.exp !== false, expHours: Math.max(1, Number(res.pop.expHours) || 24) };
             questBarHide(barSwap);
+            questPageLight();
             maxParallel = Math.max(0, Number(res.parallel ?? 1));
             if (!autoAllowed && (runs.size || queue.length)) stopAll();
             // not one after another: a slow one (a list read, an enroll Discord holds back) must not hold up
@@ -1679,6 +1702,7 @@ export default definePlugin({
         claimEnd();
         document.getElementById("orbek-toast")?.remove();
         questBarHide(false);
+        if (vidObs) { vidObs.disconnect(); vidObs = null; }
         if (timer) clearTimeout(timer);
         stopAll();
     }
