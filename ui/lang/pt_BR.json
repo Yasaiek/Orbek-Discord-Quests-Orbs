@@ -354,6 +354,8 @@
 "th.autumn": "Outono",
 "th.winter": "Inverno",
 "th.graphite": "Grafite",
+"amb.santa": "Papai Noel atrás do cursor",
+"amb.santaHint": "Um trenó com renas segue o cursor e solta estrelas douradas. Em dezembro liga sozinho; o botão funciona o ano todo.",
 "amb.fx": "Tempo na janela",
 "amb.fxHint": "Neve, chuva, folhas, pétalas ou vaga-lumes sobre o painel. Os cliques passam normalmente.",
 "amb.weather": "Tempo",

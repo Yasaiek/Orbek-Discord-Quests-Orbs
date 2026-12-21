@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.10
+- ✨ **Santa follows your pointer.** A sleigh with three reindeer (and Orbek in the sack) flies after the pointer in the panel and leaves golden stars; a click makes sparks. In December it is on by itself – Settings → Themes and atmosphere switches it off, or on at any time of the year.
+
 ## 0.6.9
 - ✨ **A tray window.** A right click on the icon next to the clock opens Orbek's own window: the quests being done with pictures and live progress, what comes next, your Orbs and how many are left to earn.
 - ✨ **Claim from the tray.** Rewards waiting in Discord are listed at the top of that window; one click claims them.

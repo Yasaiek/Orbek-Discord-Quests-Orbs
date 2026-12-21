@@ -354,6 +354,8 @@
 "th.autumn": "秋",
 "th.winter": "冬",
 "th.graphite": "石墨",
+"amb.santa": "跟随光标的圣诞老人",
+"amb.santaHint": "驯鹿雪橇跟着光标飞，洒下金色星星。12 月自动开启，开关全年可用。",
 "amb.fx": "窗口天气",
 "amb.fxHint": "面板上方飘雪、下雨、落叶、花瓣或萤火虫。点击照常穿透。",
 "amb.weather": "天气",

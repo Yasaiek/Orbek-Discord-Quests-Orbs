@@ -354,6 +354,8 @@
 "th.autumn": "Autumn",
 "th.winter": "Winter",
 "th.graphite": "Graphite",
+"amb.santa": "Santa behind the pointer",
+"amb.santaHint": "A sleigh with reindeer flies after the pointer and leaves golden stars. In December it turns on by itself; the switch works all year.",
 "amb.fx": "Weather in the window",
 "amb.fxHint": "Snow, rain, leaves, petals or fireflies over the panel. Clicks go through it as usual.",
 "amb.weather": "Weather",

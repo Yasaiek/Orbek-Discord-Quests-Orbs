@@ -354,6 +354,8 @@
 "th.autumn": "Otoño",
 "th.winter": "Invierno",
 "th.graphite": "Grafito",
+"amb.santa": "Papá Noel tras el cursor",
+"amb.santaHint": "Un trineo con renos sigue al cursor y deja estrellas doradas. En diciembre se activa solo; el interruptor funciona todo el año.",
 "amb.fx": "Clima en la ventana",
 "amb.fxHint": "Nieve, lluvia, hojas, pétalos o luciérnagas sobre el panel. Los clics pasan a través.",
 "amb.weather": "Clima",

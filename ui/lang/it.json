@@ -354,6 +354,8 @@
 "th.autumn": "Autunno",
 "th.winter": "Inverno",
 "th.graphite": "Grafite",
+"amb.santa": "Babbo Natale dietro al cursore",
+"amb.santaHint": "Una slitta con le renne segue il cursore e lascia stelle dorate. A dicembre si attiva da sola; l'interruttore vale tutto l'anno.",
 "amb.fx": "Meteo nella finestra",
 "amb.fxHint": "Neve, pioggia, foglie, petali o lucciole sopra il pannello. I clic passano attraverso.",
 "amb.weather": "Meteo",

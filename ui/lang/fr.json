@@ -354,6 +354,8 @@
 "th.autumn": "Automne",
 "th.winter": "Hiver",
 "th.graphite": "Graphite",
+"amb.santa": "Père Noël derrière le curseur",
+"amb.santaHint": "Un traîneau et ses rennes suivent le curseur en semant des étoiles dorées. Activé tout seul en décembre ; l'interrupteur marche toute l'année.",
 "amb.fx": "Météo dans la fenêtre",
 "amb.fxHint": "Neige, pluie, feuilles, pétales ou lucioles sur le panneau. Les clics passent au travers.",
 "amb.weather": "Météo",

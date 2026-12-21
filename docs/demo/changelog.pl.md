@@ -2,6 +2,9 @@
 
 Polskie opisy ostatnich wersji (okno „Co nowego” w Orbku). Pełna lista: CHANGELOG.md.
 
+## 0.6.10
+- ✨ **Mikołaj leci za kursorem.** Sanie z trzema reniferami (i Orbkiem w worku) latają w panelu za kursorem i sypią złotymi gwiazdkami, a kliknięcie sypie iskrami. W grudniu włączają się same; wyłączysz je albo włączysz o każdej porze roku w Ustawienia → Motywy i klimat.
+
 ## 0.6.9
 - ✨ **Okienko w zasobniku.** Prawy klik na ikonce przy zegarze otwiera własne okno Orbka: zadania w toku z obrazkami i postępem na żywo, co będzie następne, Twoje Orby i ile jest jeszcze do zdobycia.
 - ✨ **Odbieranie z zasobnika.** Nagrody czekające w Discordzie są na górze tego okienka, a jedno kliknięcie je odbiera.

@@ -354,6 +354,8 @@
 "th.autumn": "Jesień",
 "th.winter": "Zima",
 "th.graphite": "Grafit",
+"amb.santa": "Mikołaj za kursorem",
+"amb.santaHint": "Sanie z reniferami latają za kursorem i sypią złotymi gwiazdkami. W grudniu włączają się same, a przełącznik działa cały rok.",
 "amb.fx": "Pogoda w oknie",
 "amb.fxHint": "Śnieg, deszcz, liście, płatki albo świetliki nad panelem. Klikanie działa normalnie – przez nie.",
 "amb.weather": "Pogoda",
