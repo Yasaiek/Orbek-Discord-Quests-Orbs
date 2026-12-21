@@ -274,12 +274,34 @@ body.still .q, body.still .mt { animation: none; }
 .bdmaster span > span { font-weight: 700; }
 .bdstate { display: flex; align-items: center; gap: 10px; margin: 2px 0 12px; padding: 9px 12px; border-radius: 12px; background: var(--card2); color: var(--sub); font-size: 13px; }
 .bdstate .pulse { flex-shrink: 0; } .bdstate b { color: var(--text); } .bdstate.err { color: #ffd9d9; background: rgba(242,91,91,.1); }
+.bddelay { display: flex; gap: 9px; align-items: flex-start; margin: -4px 0 14px; padding: 9px 12px; border-radius: 12px; background: rgba(88,101,242,.1); border: 1px solid rgba(88,101,242,.3); color: #d6dbff; font-size: 12.5px; line-height: 1.45; }
+.bddelay svg { flex-shrink: 0; width: 16px; height: 16px; margin-top: 1px; color: #9aa6ff; }
 .bdgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .bdgrid .card { margin-bottom: 0; padding-bottom: 16px; }
 @media (max-width: 900px) { .bdgrid { grid-template-columns: 1fr; } }
 .bdgrid.off { opacity: .45; pointer-events: none; filter: saturate(.6); }
 .bdnum { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 10px; color: var(--sub); font-size: 12.5px; } .bdnum b { font: 750 26px var(--display); color: var(--text); }
 .bdnum .bar { flex: 1; height: 8px; border-radius: 6px; background: var(--card3); overflow: hidden; align-self: center; } .bdnum .bar i { display: block; height: 100%; background: var(--grad); border-radius: inherit; transition: width .5s var(--ease); }
+.bdsrc { margin: -4px 0 8px; color: var(--dim); font-size: 12px; } .bdsrc b { color: var(--sub); font-weight: 600; }
+.bdlive { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 7px 10px; border-radius: 10px; background: var(--card2); color: var(--sub); font-size: 12.5px; }
+.bdlive b { color: var(--text); } .bdlive.run { background: linear-gradient(90deg, rgba(var(--a1-rgb),.18), rgba(var(--a2-rgb),.06)); color: var(--text); }
+.bdlive.ok { background: rgba(67,209,124,.1); color: #bff3d4; } .bdlive .pulse { flex-shrink: 0; }
+/* a badge's card, like a quest's: its current tier's picture, its name and Discord's own words */
+.bdhero { position: relative; display: flex; gap: 16px; align-items: center; margin: 12px 0 6px; padding: 14px; border-radius: 16px; overflow: hidden; background: radial-gradient(120% 140% at 0% 0%, rgba(var(--a1-rgb),.28), transparent 55%), radial-gradient(120% 140% at 100% 100%, rgba(var(--a2-rgb),.2), transparent 60%), var(--card2); border: 1px solid rgba(var(--a2-rgb),.28); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); transform-style: preserve-3d; }
+.bdhero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.07) 45%, transparent 60%); background-size: 250% 100%; animation: bdShine 6s ease-in-out infinite; pointer-events: none; }
+@keyframes bdShine { 0%, 60% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+.bhimg { width: 76px; height: 76px; flex-shrink: 0; display: grid; place-items: center; border-radius: 20px; background: rgba(0,0,0,.25); box-shadow: 0 10px 30px -12px rgba(var(--a2-rgb),.9); }
+.bhimg img { width: 68px; height: 68px; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); animation: bdFloat 4s ease-in-out infinite; }
+.bhimg svg.i { width: 40px; height: 40px; color: rgb(var(--a2-rgb)); }
+@keyframes bdFloat { 50% { transform: translateY(-3px) rotate(-2deg); } }
+.bhtx { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.bhtx small { color: var(--sub); font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.bhtx b { font: 750 19px var(--display); color: #fff; } .bhtx span { color: var(--sub); font-size: 12.5px; }
+.bhtx .bhnext { margin-top: 6px; display: flex; align-items: center; gap: 8px; color: var(--dim); font-size: 11.5px; }
+.bhtx .bhnext i { flex: 1; min-width: 60px; height: 5px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; } .bhtx .bhnext i em { display: block; height: 100%; background: var(--grad); border-radius: inherit; }
 .tiers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.tier img { width: 34px; height: 34px; object-fit: contain; margin-bottom: 2px; filter: grayscale(1) brightness(.7); opacity: .55; transition: filter .3s, opacity .3s, transform .3s; }
+.tier.got img { filter: none; opacity: 1; } .tier:hover img { transform: scale(1.08); opacity: .9; }
+.tier.goal img { opacity: 1; filter: grayscale(.2); }
 .tier { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 2px; border-radius: 10px; background: var(--card2); border: 1px solid var(--line); font-size: 10.5px; color: var(--sub); text-align: center; transition: background .2s, border-color .2s, transform .15s; }
 .tier b { font: 700 12.5px var(--display); color: var(--text); } .tier:hover { transform: translateY(-1px); background: var(--card3); }
 .tier.got { background: linear-gradient(135deg, rgba(var(--a1-rgb),.35), rgba(var(--a2-rgb),.25)); border-color: rgba(var(--a2-rgb),.45); }
@@ -321,12 +343,17 @@ body.still .q, body.still .mt { animation: none; }
 .mt.live { border-color: rgba(79,163,255,.75); } .mt.done { border-color: rgba(67,209,124,.45); }
 .mt .im { width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0; background: #0d0e1a; overflow: hidden; display: grid; place-items: center; }
 .mt .im img { width: 100%; height: 100%; object-fit: cover; }
+.mt .im.dec { position: relative; overflow: visible; background: none; } .mt .im.dec img { position: absolute; object-fit: contain; }
+.mt .im.dec .av { left: 15%; top: 15%; width: 70%; height: 70%; border-radius: 50%; object-fit: cover; } .mt .im.dec .dc { inset: 0; }
 .mt .tx { flex: 1; min-width: 0; }
 .mt .rn { font-weight: 650; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mt .qn { font-size: 11px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mt .ring { width: 42px; height: 42px; }
 body.minimode aside, body.minimode .head .grow, body.minimode .tools, body.minimode .setup, body.minimode .autobar, body.minimode .banner { display: none !important; }
-body.minimode main { padding: 12px; } body.minimode .head { margin-bottom: 10px; } body.minimode .orbs { width: 100%; } body.minimode .stat { flex: 1; min-width: 0; padding: 8px 10px; }
+body.minimode main { padding: 12px; } body.minimode .head { margin-bottom: 10px; } body.minimode .stat { flex: 1; min-width: 0; padding: 8px 10px; }
+@media (max-width: 760px) { #tabs { flex-wrap: wrap; max-width: 100%; } } /* a narrow window: the quest tabs wrap instead of running off */
+.minibk { display: none; } body.minimode .minibk { display: flex; position: fixed; right: 12px; bottom: 12px; z-index: 50; align-items: center; gap: 7px; padding: 9px 14px; border: 0; border-radius: 12px; cursor: pointer; color: #fff; font: 650 13px var(--display); background: var(--grad); box-shadow: 0 10px 26px -10px rgba(var(--a1-rgb),.9); }
+body.minimode .minibk:hover { filter: brightness(1.12); } body.minimode #list { padding-bottom: 52px; }
 body.minimode .mini { grid-template-columns: 1fr; }
 
 /* dialog */
@@ -409,6 +436,7 @@ select { background: var(--card2); color: var(--text); border: 1px solid var(--l
 .plugdlg h3 .ic.pi { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--grad); color: #fff; }
 .plugdlg h3 .ic.pi svg.i { width: 18px; height: 18px; }
 .puver { display: inline-flex; align-items: center; gap: 8px; margin: 2px 0 6px; color: var(--sub); font: 600 13.5px var(--display); }
+.puver .pul { min-width: 64px; color: var(--dim); font-size: 12px; font-weight: 600; }
 .puver b { color: #fff; padding: 2px 10px; border-radius: 999px; background: var(--grad); } .puver svg.i { width: 14px; height: 14px; transform: rotate(-90deg); }
 .puwarn { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; color: #ffe2a8 !important; background: rgba(240,178,50,.1); border: 1px solid rgba(240,178,50,.3); }
 .puwarn svg.i { width: 17px; height: 17px; flex-shrink: 0; margin-top: 1px; }
@@ -592,6 +620,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
     <div class="probs" id="probs" hidden></div>
     <div class="hidnote" id="hidNote" hidden></div>
     <div id="list"></div>
+    <button type="button" class="minibk" id="miniBack"><i data-ic="grid"></i><span data-i="mini.back"></span></button>
   </section>
 
   <section class="page" id="p-setup">
@@ -619,18 +648,23 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
     <div class="card">
       <label class="row bdmaster"><span><span data-i="bd.on"></span><small data-i="bd.onHint"></small></span><input type="checkbox" class="sw" id="bdOn"></label>
       <div class="bdstate" id="bdState"></div>
+      <div class="bddelay"><i data-ic="clock"></i><span data-i="bd.delay"></span></div>
     </div>
     <div class="bdgrid" id="bdBody">
       <div class="card bdc">
-        <h3><i data-ic="grid"></i><span data-i="bd.var"></span></h3>
+        <div class="bdhero" id="bdVarHero"></div>
         <label class="row"><span><span data-i="bd.varOn"></span><small data-i="bd.varHint"></small></span><input type="checkbox" class="sw" data-set="badgeVariety"></label>
         <div class="bdnum" id="bdVarNum"></div>
+        <div class="bdsrc" id="bdVarSrc"></div>
+        <div class="bdlive" id="bdVarLive"></div>
         <div class="tiers" id="bdVarTiers"></div>
       </div>
       <div class="card bdc">
-        <h3><i data-ic="clock"></i><span data-i="bd.time"></span></h3>
+        <div class="bdhero" id="bdTimeHero"></div>
         <label class="row"><span><span data-i="bd.timeOn"></span><small data-i="bd.timeHint"></small></span><input type="checkbox" class="sw" data-set="badgeTime"></label>
         <div class="bdnum" id="bdTimeNum"></div>
+        <div class="bdsrc" id="bdTimeSrc"></div>
+        <div class="bdlive" id="bdTimeLive"></div>
         <div class="tiers" id="bdTimeTiers"></div>
       </div>
     </div>
@@ -741,7 +775,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
     </div>
   </section>
 </main>
-<script>window.ORBEK_VERSION = "0.6.0"; window.ORBEK_DEMO = true;</script>
+<script>window.ORBEK_VERSION = "0.6.9"; window.ORBEK_DEMO = true;</script>
 <script src="sim.js"></script>
 <script>
 const KEY = 'demo';
@@ -911,6 +945,14 @@ function rewardImg(r) {
 const rewardName = (r) => (r.type === 4 && r.orbs ? t('r.orbsN', { n: fmtNum(r.orbs) }) : r.name || t('r.t' + r.type));
 
 // an avatar decoration on the user's own avatar, the way the Shop shows it (click: bigger)
+// an avatar decoration in the small list: on your own avatar, as on the cards (its film often shows nothing that small)
+function miniDeco(r) {
+  const im = el('div', 'im dec'), av = el('img', 'av'), dc = el('img', 'dc');
+  av.src = (S.user && S.user.avatar) || 'icon.svg'; av.onerror = () => { av.src = 'icon.svg'; };
+  dc.src = r.deco; dc.onerror = () => im.replaceWith(rewardImg({ ...r, deco: '' }));
+  im.append(av, dc);
+  return im;
+}
 function decoPreview(r) {
   const box = el('div', 'deco'), av = el('img', 'av'), dc = el('img', 'dc');
   av.src = (S.user && S.user.avatar) || 'icon.svg'; av.onerror = () => { av.src = 'icon.svg'; };
@@ -992,17 +1034,46 @@ function problemNote(q) {
 // The tiers as Discord's badge directory names them (games / hours to reach each).
 const VAR_TIERS = [[2, 'Sampler'], [5, 'Dabbler'], [10, 'Enthusiast'], [15, 'Ranger'], [20, 'Explorer'], [30, 'Adventurer'], [40, 'Voyager'], [60, 'Maverick'], [80, 'Polymath'], [100, 'Universalist']];
 const TIME_TIERS = [[1, 'Casual'], [5, 'Recreational'], [20, 'Dedicated'], [75, 'Committed'], [150, 'Serious'], [300, 'Devoted'], [500, 'Seasoned'], [1000, 'Ironclad'], [2000, 'Unshakeable'], [5000, 'Eternal']];
+// a badge's tiers as Discord shows them (names in the user's language, pictures), or the English list without them
+function badgeTiers(track, fallback) {
+  const lk = ((S.badges || {}).look || {})[track] || null;
+  const tiers = lk && Array.isArray(lk.tiers) && lk.tiers.length ? lk.tiers.filter((x) => x.at > 0).map((x) => ({ at: x.at, name: x.name || x.key, img: x.img || x.raster || '', owned: !!x.owned, text: x.text }))
+    : fallback.map(([n, name]) => ({ at: n, name, img: '', owned: false, text: '' }));
+  return { lk, tiers };
+}
 function tierBar(box, tiers, have, goal, key, unit) {
-  const sig = JSON.stringify([have, goal, LANG]);
+  const sig = JSON.stringify([tiers, Math.floor(have), goal, LANG]);
   if (box.dataset.sig === sig) return;
   box.dataset.sig = sig; box.textContent = '';
-  for (const [n, name] of tiers) {
-    const b = el('button', 'tier' + (have >= n ? ' got' : '') + (goal === n ? ' goal' : ''));
-    b.type = 'button'; b.title = t('bd.tierPick', { n: n.toLocaleString(LOC) + ' ' + unit, name });
-    b.append(el('b', '', n.toLocaleString(LOC)), el('span', '', name));
-    b.onclick = () => op({ op: 'settings', patch: { [key]: n } });
+  for (const x of tiers) {
+    const b = el('button', 'tier' + (have >= x.at || x.owned ? ' got' : '') + (goal === x.at ? ' goal' : ''));
+    b.type = 'button'; b.title = t('bd.tierPick', { n: x.at.toLocaleString(LOC) + ' ' + unit, name: x.name });
+    if (x.img) { const im = el('img'); im.src = x.img; im.alt = ''; im.onerror = () => im.remove(); b.append(im); }
+    b.append(el('b', '', x.name), el('span', '', x.text || x.at.toLocaleString(LOC)));
+    b.onclick = () => op({ op: 'settings', patch: { [key]: x.at } });
+    tilt(b, 10, 1.05);
     box.append(b);
   }
+}
+// the head of a badge's card: the tier it is at (its picture), the badge's name, Discord's own words, the next tier
+function badgeHero(box, title, lk, tiers, have, unit, fmt) {
+  const cur = [...tiers].reverse().find((x) => have >= x.at || x.owned) || null, next = tiers.find((x) => have < x.at && !x.owned) || null;
+  const sig = JSON.stringify([title, lk && lk.name, lk && lk.label, cur && cur.name, next && next.name, Math.floor(have * 10), LANG]);
+  if (box.dataset.sig === sig) return;
+  box.dataset.sig = sig; box.textContent = '';
+  const pic = el('div', 'bhimg');
+  if (cur && cur.img) { const im = el('img'); im.src = cur.img; im.alt = ''; im.onerror = () => { im.remove(); pic.append(icon('badge')); }; pic.append(im); } else pic.append(icon('badge'));
+  const tx = el('div', 'bhtx');
+  tx.append(el('small', '', (lk && lk.name) || title), el('b', '', cur ? cur.name : t('bd.noTier')));
+  if (lk && lk.label) tx.append(el('span', '', lk.label));
+  if (next) {
+    const from = cur ? cur.at : 0, p = Math.max(0, Math.min(100, (have - from) / Math.max(1e-9, next.at - from) * 100));
+    const row = el('div', 'bhnext'), bar = el('i'), f = el('em'); f.style.width = p + '%'; bar.append(f);
+    row.append(el('span', '', t('bd.next', { name: next.name })), bar, el('span', '', fmt(have) + ' / ' + fmt(next.at) + ' ' + unit));
+    tx.append(row);
+  } else if (cur) tx.append(el('span', '', '✓ ' + t('bd.maxTier')));
+  box.append(pic, tx);
+  if (!box.dataset.tilt) { box.dataset.tilt = '1'; tilt(box, 6, 1.01); }
 }
 function renderBadges() {
   if (!S || !S.settings) return;
@@ -1025,13 +1096,37 @@ function renderBadges() {
   else txt = t('bd.stStart');
   if (txt != null) box.append(dot, el('span', '', txt));
   if (S.client === 'phoenix' && on) box.append(el('span', '', ' · ' + t('bd.phx')));
-  // the numbers Orbek has reported, against the goal (tier)
-  const hours = (b.timeMs || 0) / 3600000, gp = Math.min(100, (b.games || 0) / Math.max(1, st.badgeGames) * 100), hp = Math.min(100, hours / Math.max(1, st.badgeHours) * 100);
+  // where the account is: Discord's own numbers (from its badge window, when the plugin could read them) plus what
+  // Orbek has added since (Discord adds it 24–48 h later, so the sum is an estimate)
+  const addH = (b.timeMs || 0) / 3600000, dT = b.discordTime >= 0 ? b.discordTime : -1, dG = b.discordGames >= 0 ? b.discordGames : -1;
+  const hours = (dT >= 0 ? dT : 0) + addH, games = (dG >= 0 ? dG : 0) + (b.games || 0);
+  const gp = Math.min(100, games / Math.max(1, st.badgeGames) * 100), hp = Math.min(100, hours / Math.max(1, st.badgeHours) * 100);
   const num = (id, big, goal, p) => { const n = $(id); n.textContent = ''; const bar = el('span', 'bar'), f = el('i'); f.style.width = p + '%'; bar.append(f); n.append(el('b', '', big), el('span', '', goal), bar); };
-  num('bdVarNum', (b.games || 0).toLocaleString(LOC), t('bd.varGoal', { n: st.badgeGames }), gp);
-  num('bdTimeNum', hours < 10 ? hours.toFixed(1) : Math.floor(hours).toLocaleString(LOC), t('bd.timeGoal', { n: st.badgeHours.toLocaleString(LOC) }), hp);
-  tierBar($('bdVarTiers'), VAR_TIERS, b.games || 0, st.badgeGames, 'badgeGames', t('bd.games'));
-  tierBar($('bdTimeTiers'), TIME_TIERS, hours, st.badgeHours, 'badgeHours', t('bd.hours'));
+  const fmtH = (h) => h < 10 ? h.toFixed(1) : Math.floor(h).toLocaleString(LOC);
+  num('bdVarNum', games.toLocaleString(LOC), t('bd.varGoal', { n: st.badgeGames }), gp);
+  num('bdTimeNum', fmtH(hours), t('bd.timeGoal', { n: st.badgeHours.toLocaleString(LOC) }), hp);
+  const src = (id, d, add, unit) => { const n = $(id); n.textContent = ''; n.append(d >= 0 ? t('bd.srcDiscord', { n: unit(d) }) : t('bd.srcNone'), ' · ', el('b', '', t('bd.srcOrbek', { n: add })), ' · ' + t('bd.srcLag')); };
+  src('bdVarSrc', dG, '+' + (b.games || 0), (v) => v.toLocaleString(LOC));
+  src('bdTimeSrc', dT, '+' + (addH < 10 ? addH.toFixed(2) : Math.floor(addH)) + ' h', (v) => fmtH(v) + ' h');
+  // is it going: one line on each card
+  const live = (id, cls, parts) => { const n = $(id); n.className = 'bdlive' + (cls ? ' ' + cls : ''); n.textContent = ''; n.append(...parts); };
+  const waitWhy = !on ? t('bd.stOff') : !S.connected ? t('bd.stNoDiscord') : !b.idle ? t('bd.stQuests') : b.state === 'error' ? t('bd.stErr', { e: b.err || '?' }) : null;
+  const varGoal = games >= st.badgeGames, timeGoal = hours >= st.badgeHours;
+  if (!st.badgeVariety) live('bdVarLive', '', [t('bd.liveOff')]);
+  else if (varGoal) live('bdVarLive', 'ok', ['✓ ' + t('bd.liveGoal')]);
+  else if (on && b.idle && b.state === 'variety') live('bdVarLive', 'run', [el('span', 'pulse'), t('bd.liveVar')]);
+  else live('bdVarLive', '', [waitWhy || t('bd.liveNext')]);
+  if (!st.badgeTime) live('bdTimeLive', '', [t('bd.liveOff')]);
+  else if (timeGoal) live('bdTimeLive', 'ok', ['✓ ' + t('bd.liveGoal')]);
+  else if (on && b.idle && b.state === 'time' && b.game) {
+    const mins = b.since ? Math.max(0, Math.round((Date.now() - b.since) / 60000)) : 0;
+    live('bdTimeLive', 'run', [el('span', 'pulse'), t('bd.liveTime') + ' ', el('b', '', b.game), ' · ' + t('bd.liveFor', { m: mins < 60 ? mins + ' min' : Math.floor(mins / 60) + ' h ' + (mins % 60) + ' min' })]);
+  } else live('bdTimeLive', '', [waitWhy || (st.badgeVariety && !varGoal ? t('bd.liveAfterVar') : t('bd.liveNext'))]);
+  const vt = badgeTiers('games', VAR_TIERS), tt = badgeTiers('time', TIME_TIERS);
+  badgeHero($('bdVarHero'), t('bd.var'), vt.lk, vt.tiers, games, t('bd.games'), (v) => Math.floor(v).toLocaleString(LOC));
+  badgeHero($('bdTimeHero'), t('bd.time'), tt.lk, tt.tiers, hours, 'h', fmtH);
+  tierBar($('bdVarTiers'), vt.tiers, games, st.badgeGames, 'badgeGames', t('bd.games'));
+  tierBar($('bdTimeTiers'), tt.tiers, hours, st.badgeHours, 'badgeHours', t('bd.hours'));
   const dc = $('bdDiscord'); dc.hidden = !b.discord; if (b.discord) dc.textContent = t('bd.discordSays', { d: b.discord });
 }
 $('bdOn').onchange = async () => {
@@ -1138,7 +1233,7 @@ function tile(q, i) {
   c.style.animationDelay = Math.min(i, 20) * 15 + 'ms';
   c.title = q.name + ((q.rewards || []).length > 1 ? '\n' + q.rewards.map(rewardName).join(' + ') : '');
   const tx = el('div', 'tx'); tx.append(el('div', 'rn', rewardName(r0) + ((q.rewards || []).length > 1 ? ' +' + (q.rewards.length - 1) : '')), el('div', 'qn', q.game || q.name));
-  c.append(rewardImg(r0), tx, ring(q, 40));
+  c.append(r0.deco ? miniDeco(r0) : rewardImg(r0), tx, ring(q, 40));
   return c;
 }
 
@@ -1605,6 +1700,7 @@ $('clearLog').onclick = () => op({ op: 'clearLog' });
 $('vCards').onclick = () => { ui.view = 'cards'; keep(); render(true); };
 $('vMini').onclick = () => { ui.view = 'mini'; keep(); render(true); };
 $('miniWin').onclick = () => op({ op: 'mini' });
+$('miniBack').onclick = () => op({ op: 'panel' }); // the full panel opens, this small window closes itself
 const goPage = (p) => document.querySelector(`nav button[data-p=${p}]`).click();
 // ---- Discord Phoenix: Orbek's plugin through Sunbird ----
 // what the Phoenix plugin needs next: site (get Sunbird) | install | update | current
@@ -1640,20 +1736,28 @@ $('plugBtnPhx').onclick = () => phxGo($('plugBtnPhx').dataset.act);
 // updating a plugin in a window: ask (it restarts Discord), then the same steps and log as the setup, live.
 // kind 'phx': the Phoenix plugin – put into Sunbird, then Phoenix restarts through Sunbird
 let plugDlg = null, askT = 0;
+// the Vencord plugin's version in the regular Discord (Phoenix may be the one Orbek works with now)
+const vencordPlugin = () => { const c = (S.clients || []).find((x) => x.client === ''); return c ? c.plugin : S.connected && S.client !== 'phoenix' ? S.plugin : ''; };
+// kind: '' (Vencord's plugin), 'phx' (Phoenix's, through Sunbird) or 'both' (one window, one click for the two)
 function plugDialog(auto, kind) {
   if (plugDlg) return;
-  const phx = kind === 'phx', sb = S.sunbird || {};
+  const phx = kind === 'phx', both = kind === 'both', sb = S.sunbird || {}, phxOn = !!S.phoenix;
   const d = el('div', 'dlg plugdlg'), box = el('div', 'box'), h = el('h3');
-  h.append(el('span', 'ic pi'), t(phx ? 'pu.titlePhx' : 'pu.title'));
+  h.append(el('span', 'ic pi'), t(both ? 'pu.titleBoth' : phx ? 'pu.titlePhx' : 'pu.title'));
   h.firstChild.append(icon('plug'));
-  const from = phx ? sb.installed : S.plugin, to = phx ? sb.latest : S.pluginLatest;
-  const ver = el('div', 'puver'); ver.append(el('span', '', 'v' + (from || '?')), icon('chev'), el('b', '', 'v' + (to || '?')));
-  const text = el('p', '', t(phx ? (auto ? 'pu.askAutoPhx' : 'pu.askPhx') : (auto ? 'pu.askAuto' : 'pu.ask'))), warn = el('p', 'puwarn'); warn.append(icon('alert'), t(phx ? 'pu.restartPhx' : 'pu.restart'));
+  const from = phx ? sb.installed : vencordPlugin(), to = phx ? sb.latest : S.pluginLatest;
+  const verRow = (label, a, b) => { const v = el('div', 'puver'); if (label) v.append(el('span', 'pul', label)); v.append(el('span', '', 'v' + (a || '?')), icon('chev'), el('b', '', 'v' + (b || '?'))); return v; };
+  const ver = el('div'); if (both) ver.append(verRow('Vencord', vencordPlugin(), S.pluginLatest), verRow('Phoenix', sb.installed, sb.latest)); else ver.append(verRow('', from, to));
+  const text = el('p', '', t(both ? 'pu.askBoth' : phx ? (auto ? 'pu.askAutoPhx' : 'pu.askPhx') : (auto ? 'pu.askAuto' : 'pu.ask'))), warn = el('p', 'puwarn');
+  warn.append(icon('alert'), t(both ? 'pu.restartBoth' : phx ? (phxOn ? 'pu.restartPhx' : 'pu.laterPhx') : 'pu.restart'));
   const steps = el('div', 'pusteps'), log = el('div', 'console pulog'); log.hidden = true; steps.hidden = true;
   const acts = el('div', 'acts'), no = el('button', 'btn', t(auto ? 'pu.later' : 'dlg.cancel')), yes = el('button', 'btn pri', t('pu.yes'));
   yes.prepend(icon('download'));
   const close = () => { d.remove(); plugDlg = null; };
-  no.onclick = () => { if (auto) try { localStorage.setItem(phx ? 'orbek.plugAskPhx' : 'orbek.plugAsk', to); } catch (e) {} close(); };
+  no.onclick = () => {
+    if (auto) try { if (phx || both) localStorage.setItem('orbek.plugAskPhx', sb.latest); if (!phx) localStorage.setItem('orbek.plugAsk', S.pluginLatest); } catch (e) {}
+    close();
+  };
   const finish = (msg, good) => { // the end of it in the window, with an OK
     text.textContent = msg; text.className = good ? 'okc' : 'bad'; steps.hidden = true; log.hidden = true; acts.textContent = '';
     const b = el('button', 'btn pri', 'OK'); b.onclick = close; acts.append(b);
@@ -1662,15 +1766,16 @@ function plugDialog(auto, kind) {
     plugDlg.started = Date.now(); text.textContent = t('inst.running'); warn.hidden = true;
     if (!phx) { steps.hidden = false; log.hidden = false; }
     acts.textContent = '';
+    if (both) await op({ op: 'sunbirdInstall' }).catch(() => null); // Phoenix's first (a moment), then Vencord's build
     const r = await op({ op: phx ? 'sunbirdInstall' : 'pluginInstall' }).catch(() => null);
     if (!plugDlg) return;
     if (r && r.ok) return;
-    if (r && r.err === 'current') finish(t('pu.current'), true); // Discord runs the newest plugin already
+    if (r && r.err === 'current') finish(t(both ? 'pu.donePhx' : 'pu.current'), true); // Discord runs the newest plugin already
     else if (!(r && r.err === 'busy') && !(S.setup || {}).running) finish(t('pu.notStarted'), false);
   };
 
   acts.append(no, yes); box.append(h, ver, text, warn, steps, log, acts); d.append(box); document.body.append(d);
-  plugDlg = { d, steps, log, text, acts, started: 0, close, phx, finish };
+  plugDlg = { d, steps, log, text, acts, started: 0, close, phx, both, phxOn, finish };
 }
 function renderPlugDialog() {
   if (!plugDlg || !plugDlg.started) return;
@@ -1678,7 +1783,8 @@ function renderPlugDialog() {
     const { text, acts } = plugDlg;
     if (Date.now() - plugDlg.started > 1500 && !S.sunbirdBusy && !acts.childNodes.length) {
       const ok = (S.sunbird || {}).installed === (S.sunbird || {}).latest;
-      text.textContent = t(ok ? 'pu.donePhx' : 'pu.failPhx'); text.className = ok ? 'okc' : 'bad';
+      // Phoenix restarts through Sunbird only when it was running; otherwise the plugin waits for its next start
+      text.textContent = t(!ok ? 'pu.failPhx' : plugDlg.phxOn ? 'pu.donePhx' : 'pu.donePhxLater'); text.className = ok ? 'okc' : 'bad';
       const b = el('button', 'btn pri', 'OK'); b.onclick = plugDlg.close; acts.append(b);
     }
     return;
@@ -1697,7 +1803,7 @@ function renderPlugDialog() {
   if (log.dataset.k !== k) { log.dataset.k = k; log.textContent = lines.slice(-14).join('\n'); log.scrollTop = log.scrollHeight; }
   if (Date.now() - plugDlg.started > 20000 && !st.running && !st.done && !st.err && !(st.steps || []).length && !acts.childNodes.length) { plugDlg.finish(t('pu.notStarted'), false); return; }
   if (Date.now() - plugDlg.started > 1500 && !st.running && (st.done || st.err) && !acts.childNodes.length) {
-    text.textContent = st.err ? t('inst.failed', { e: st.err }) : t('pu.done');
+    text.textContent = st.err ? t('inst.failed', { e: st.err }) : t(plugDlg.both ? 'pu.doneBoth' : 'pu.done');
     text.className = st.err ? 'bad' : 'okc';
     const ok = el('button', 'btn pri', 'OK'); ok.onclick = plugDlg.close; acts.append(ok);
   }
@@ -1724,13 +1830,15 @@ function renderMode() {
 // once per new plugin version: ask whether to update it now
 function maybeAskPlugin() {
   if (plugDlg || document.querySelector('.dlg')) return;
-  // the Phoenix plugin: once per new version, like the Vencord one
-  { const sb = S.sunbird || {};
-    if (phxAction() === 'update' && !S.sunbirdBusy && localStorage.getItem('orbek.plugAskPhx') !== sb.latest) { plugDialog(true, 'phx'); return; } }
-  if (!S.connected || S.client === 'phoenix' || !S.plugin || !S.pluginLatest) return;
-  if (vnum(S.plugin) >= vnum(S.pluginLatest) || (S.setup || {}).running || S.pluginWait || S.pluginStuck) return;
-  if (localStorage.getItem('orbek.plugAsk') === S.pluginLatest) return;
-  plugDialog(true);
+  const sb = S.sunbird || {};
+  // Phoenix's plugin is asked about only while Phoenix runs (an update restarts it); when it does not, Orbek
+  // updates it by itself. Vencord's only while the regular Discord with Vencord is connected. Both: one window.
+  const needP = phxAction() === 'update' && !!S.phoenix && !S.sunbirdBusy && localStorage.getItem('orbek.plugAskPhx') !== sb.latest;
+  const vp = vencordPlugin();
+  const needV = !!vp && !!S.pluginLatest && vnum(vp) < vnum(S.pluginLatest) && !(S.setup || {}).running && !S.pluginWait && !S.pluginStuck && localStorage.getItem('orbek.plugAsk') !== S.pluginLatest;
+  if (needV && needP) plugDialog(true, 'both');
+  else if (needP) plugDialog(true, 'phx');
+  else if (needV) plugDialog(true);
 }
 const installPlugin = () => plugDialog(false);
 $('plugBtn').onclick = installPlugin; $('plugBtn2').onclick = installPlugin; $('instPlug').onclick = installPlugin;
@@ -1766,10 +1874,10 @@ async function tick() {
   if (busy) return; busy = true;
   try {
     S = await api('/api/state');
-    if (gen && S.winGen > gen) { window.close(); return; } // a newer panel window took over
+    if (gen && (MINI ? S.miniGen : S.winGen) > gen) { window.close(); return; } // a newer window took over (the small one and the panel take turns)
     if (S.closing) { window.close(); return; } // the program is quitting (from the tray too)
     if (VER && S.version !== VER) { location.reload(); return; } // Orbek was updated: load the new panel
-    if (!VER) setTimeout(whatsNew, 800);
+    if (!VER && !MINI) setTimeout(whatsNew, 800); // the small window has a browser profile of its own: "what's new" stays the panel's
     VER = S.version;
     renderUpdate(); renderPlugDialog(); if (!MINI && !askT) askT = setTimeout(() => { askT = 0; maybeAskPlugin(); }, 2500);
     await loadLang(S.lang || 'en');
@@ -2355,5 +2463,6 @@ if (!MINI) settingsSections($('p-settings'), [
     <p id="uStep"></p>
   </div>
 </div>
+<script src="../santa.js"></script>
 </body>
 </html>

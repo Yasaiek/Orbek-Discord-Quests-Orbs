@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.9
+- A new tray window: a right click on the icon next to the clock opens Orbek's own window instead of the plain menu. It shows the quests being done with their pictures, rewards and live progress, what comes next, rewards waiting to be claimed (one click claims them in Discord), your Orbs and how many are left to earn, and what Orbek takes of the PC.
+- Switches in that window: automatic quests, badges, Discord activity and the reminder of rewards about to be lost. Automatic quests still have to be allowed in the panel first.
+- "Stop everything" in the tray holds the stopped quests back for a while, as the panel's button does; before, the automat could start them again at once.
+- Windows notifications (a reward about to be lost) appear again: Windows dropped them because of a wrong field in their data.
+
 ## 0.6.8 (plugin 0.6.8)
 - Discord's Quests page is lighter: Discord plays every quest card's video at once, also the ones off screen. The plugin now pauses the videos out of sight and plays them again when you scroll to them (Orbek's own windows are left alone).
 

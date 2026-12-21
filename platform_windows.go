@@ -30,8 +30,8 @@ func menuIcon(name string) []byte {
 	return b
 }
 
-// runTray puts the icon next to the clock and blocks until the user quits. Right click opens Orbek's menu:
-// state, how much of the PC it takes, the windows, stopping, updates, the website and quitting.
+// runTray puts the icon next to the clock and blocks until the user quits. Right click opens Orbek's own window
+// (traywin_windows.go); the menu made here is what is left if Windows refuses that window.
 func runTray(e *Engine, a trayActions) {
 	darkMenus()
 	systray.Run(func() {
@@ -89,6 +89,40 @@ func runTray(e *Engine, a trayActions) {
 			mQuit.SetTitle(tr("quit"))
 		}
 		refresh()
+		openDir := func() {
+			if exe, err := os.Executable(); err == nil {
+				exec.Command("explorer", filepath.Dir(exe)).Start()
+			}
+		}
+		if w, err := newTrayWin(e.trayModel, func(id string) {
+			switch id {
+			case "open", "open:quests", "open:auto":
+				a.Open()
+			case "claim":
+				a.Claim()
+			case "mini":
+				a.Mini()
+			case "stop":
+				a.StopAll()
+			case "refresh":
+				a.Refresh()
+			case "update":
+				a.Update()
+			case "site":
+				openURL(siteURL)
+			case "folder":
+				openDir()
+			case "quit":
+				a.Quit()
+			default: // a switch: the opposite of what it is now
+				if key, ok := strings.CutPrefix(id, "set:"); ok {
+					m := e.trayModel()
+					a.Set(key, !map[string]bool{"autoAll": m.Auto, "badgesOn": m.Badges, "rpcOn": m.Rpc, "expiryWarn": m.Warn}[key])
+				}
+			}
+		}); err == nil {
+			systray.SetOnSecondaryTapped(w.Toggle)
+		}
 		go func() {
 			t := time.NewTicker(2 * time.Second)
 			defer t.Stop()
@@ -111,9 +145,7 @@ func runTray(e *Engine, a trayActions) {
 				case <-mSite.ClickedCh:
 					openURL(siteURL)
 				case <-mDir.ClickedCh:
-					if exe, err := os.Executable(); err == nil {
-						exec.Command("explorer", filepath.Dir(exe)).Start()
-					}
+					openDir()
 				case <-mQuit.ClickedCh:
 					a.Quit() // closes the windows too, then the program
 

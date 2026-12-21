@@ -10,6 +10,8 @@ const siteURL = "https://yasaiek.github.io/Orbek-Discord-Quests-Orbs/"
 // trayActions are what the tray menu can do.
 type trayActions struct {
 	Open, Mini, StopAll, Update, Quit func()
+	Refresh, Claim                    func()
+	Set                               func(key string, on bool) // a switch from the settings
 }
 
 type trayInfo struct {

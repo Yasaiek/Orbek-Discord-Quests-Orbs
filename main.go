@@ -131,7 +131,12 @@ func main() {
 	runTray(e, trayActions{
 		Open:    srv.show,
 		Mini:    func() { go srv.showMini() },
-		StopAll: func() { e.push(Cmd{Op: "stopAll"}) },
+		StopAll: func() { srv.handleOp(opReq{Op: "stopAll"}) }, // as in the panel: the automat does not start them again at once
+		Refresh: func() { srv.handleOp(opReq{Op: "refresh"}) },
+		Claim:   func() { srv.handleOp(opReq{Op: "claimAll"}) },
+		Set: func(k string, on bool) {
+			srv.handleOp(opReq{Op: "settings", Patch: map[string]any{k: on}})
+		},
 		Update:  func() { go e.updateCheck(true) },
 		Quit:    func() { go e.quitApp() },
 	})
