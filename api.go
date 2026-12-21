@@ -380,6 +380,10 @@ func (s *server) routes() http.Handler {
 	mux.HandleFunc("/changelog.md", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-store")
+		if r.URL.Query().Get("lang") == "pl" {
+			io.WriteString(w, changelogPL)
+			return
+		}
 		io.WriteString(w, changelogMD)
 	})
 	mux.HandleFunc("/api/op", func(w http.ResponseWriter, r *http.Request) {

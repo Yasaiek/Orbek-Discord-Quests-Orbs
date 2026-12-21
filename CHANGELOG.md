@@ -1,54 +1,51 @@
 # Changelog
 
 ## 0.6.9
-- A new tray window: a right click on the icon next to the clock opens Orbek's own window instead of the plain menu. It shows the quests being done with their pictures, rewards and live progress, what comes next, rewards waiting to be claimed (one click claims them in Discord), your Orbs and how many are left to earn, and what Orbek takes of the PC.
-- Switches in that window: automatic quests, badges, Discord activity and the reminder of rewards about to be lost. Automatic quests still have to be allowed in the panel first.
-- "Stop everything" in the tray holds the stopped quests back for a while, as the panel's button does; before, the automat could start them again at once.
-- Windows notifications (a reward about to be lost) appear again: Windows dropped them because of a wrong field in their data.
+- ✨ **A tray window.** A right click on the icon next to the clock opens Orbek's own window: the quests being done with pictures and live progress, what comes next, your Orbs and how many are left to earn.
+- ✨ **Claim from the tray.** Rewards waiting in Discord are listed at the top of that window; one click claims them.
+- ✨ **Switches at hand.** Automatic quests, badges, Discord activity and reminders switch on and off in the tray. Automatic quests still have to be allowed in the panel first.
+- ⚡ **A readable "what's new".** Every change has an icon that says whether it is new, improved or fixed, a short title and the details under it. Open it any time from Settings → Updates.
+- 🔧 **Notifications appear again.** Windows dropped the reminder of a reward about to be lost because of a wrong field in its data.
+- 🔧 **"Stop everything" in the tray really stops.** The automat could start the same quests again at once; now it leaves them alone for 3 hours, like the panel's button.
 
 ## 0.6.8 (plugin 0.6.8)
-- Discord's Quests page is lighter: Discord plays every quest card's video at once, also the ones off screen. The plugin now pauses the videos out of sight and plays them again when you scroll to them (Orbek's own windows are left alone).
+- ⚡ **Discord's Quests page is lighter.** Discord plays every quest card's video at once, also the ones off screen. The plugin pauses the videos out of sight and plays them again when you scroll to them.
 
 ## 0.6.7 (plugin 0.6.7)
-- Claiming: Discord's "Reward error – refresh Discord before claiming again" (403, code 10008) is handled. Discord's own copy of a quest done through the API can be stale; Orbek closes that window, reloads Discord's quest list and claims once more. If Discord still refuses, a window says so – "Discord doesn't accept the claim right now" – with a 10-minute countdown, "Refresh Discord" (Discord's own Ctrl+R) and, once the time is up, "Claim now"; the round goes on with the other rewards, and the Log says it.
-- Discord's Quests page no longer lags because of Orbek: the plugin scanned that page every few seconds for Discord's Orbs pictures (every "Orbs" text, eight levels up, every picture measured) – no longer needed since Orbek draws its own. Hiding Discord's quest bar is a single lookup now instead of a page-wide CSS rule the browser re-checked on every change.
+- ✨ **A wait window when Discord refuses a claim.** On "Reward error" (403, code 10008) Orbek reloads Discord's quest list and claims once more. If Discord still refuses, a window shows a 10-minute countdown, "Refresh Discord" and then "Claim now"; the round goes on with the other rewards.
+- 🔧 **No more lag on Discord's Quests page.** The plugin no longer scans the whole page every few seconds, and hiding Discord's quest bar is a single lookup.
 
 ## 0.6.6 (plugin 0.6.6)
-- Claiming: when Discord refuses a reward, the Log now says what Discord answered ("…: Discord did not give the reward (its words) – claim it on the Quests page"), once per reward and round, so a failed claim can be told apart from one you skipped.
-- The Log no longer fills with "Badges: Game Time – playing …": with both Discords open, the one Orbek was not working with reset the badge state every two seconds and the line came again each time (18 000 times in a day). The line is written once per game now; the other Discord's state is left alone.
+- ⚡ **The Log says why a claim failed.** It quotes Discord's own answer, once per reward and round.
+- 🔧 **The Log no longer fills with badge lines.** With both Discords open the same line came back every two seconds; now it is written once per game.
 
 ## 0.6.5 (plugin 0.6.5)
-- The small window no longer shows "What's new" again: it has a browser profile of its own, so it did not know you had seen it in the panel.
-- An avatar decoration in the small window is shown on your own avatar, as on the cards, instead of an empty square.
+- ⚡ **Decorations on your own avatar in the small window.** Before, there was an empty square.
+- 🔧 **"What's new" is not shown twice.** The small window did not know you had seen it in the panel.
 
 ## 0.6.4 (plugin 0.6.4)
-- The small window shows its quests again: an old mini-mode style (for a part of the panel that is long gone) stretched the Orbs picture across the whole window, so it covered the list and the window looked empty.
-- One small window at a time, in place of the panel: opening it closes the panel and any older small window; its new "Full window" button opens the panel again and the small window closes itself.
-- A narrow panel: the quest tabs wrap instead of running off the window.
-- The plugins only take the new version number.
+- ⚡ **One window at a time.** The small window takes the panel's place, and its "Full window" button brings the panel back.
+- 🔧 **The small window shows its quests again.** An old style stretched the Orbs picture over the whole window.
+- 🔧 **A narrow panel.** The quest tabs wrap instead of running off the window.
 
 ## 0.6.3 (plugin 0.6.3)
-- After a plugin update Discord comes to the front: it started again into the tray before (its own "start minimized"); now, once it is back with the new plugin, Orbek brings its window up.
-- Badges look like Discord's and like Orbek's quest cards: each badge's card opens with the tier you are at – its picture from Discord, floating with a shine – the badge's and the tier's names in your language as Discord gives them, Discord's own words ("300 hours of games played") and a bar to the next tier. The tiers below are tiles with their pictures and names: the ones you have in colour, the rest greyed, the goal ringed, tilting under the pointer. The names, thresholds and pictures come from Discord's badge window (Phoenix keeps the English list without pictures).
+- ⚡ **Badges look like Discord's.** Each card opens with the tier you are at, its picture and names from Discord in your language, and a bar to the next tier; the tiers below are tiles, the ones you have in colour.
+- 🔧 **Discord comes to the front after a plugin update.** Before, it started again hidden in the tray.
 
 ## 0.6.2 (plugin 0.6.2)
-- Plugin updates: one window instead of two. Orbek asks only about the Discord you use – the Vencord plugin while the regular Discord is connected, the Phoenix plugin while Phoenix runs – and when both need it, one window updates both at once. While Phoenix is not running, its plugin is brought up to date by itself (it loads at Phoenix's next start, nothing restarts), and the window no longer says "Phoenix is starting" when it was not running.
-- Badges: the account's hours and games are now read from Discord in any language. Discord names the badges in your language and gives them number ids, so only "Streaming" was found before; they are now told apart by their tiers' keys, which are the same everywhere.
-- The Badges page says plainly that Discord updates profile badges only every 24–48 hours, so a new tier shows there later than in Orbek.
+- ⚡ **One plugin update window instead of two.** Orbek asks only about the Discord you use and updates both plugins at once when both need it.
+- ⚡ **When badges show up.** The Badges page says that Discord updates profile badges only every 24–48 hours.
+- 🔧 **Badges read in any language.** Before, only "Streaming" was found when Discord was not in English.
 
 ## 0.6.1 (plugin 0.6.1)
-- Badges: the cards show where your account really is. The Vencord plugin reads the hours and games from Discord's own badge window ("Your badges") now and then; a card shows the sum with what Orbek has added since (Discord adds that 24–48 h later), the tiers you have light up from it, and the goal counts it too. Before, a card showed only what Orbek itself had added (0.0 h at first even with 300 h on the account).
-- Each badge card says in one line whether it is going: "Now playing: Teeworlds · for 12 min", "Now: reporting games…", "Goal reached", or why it waits (quests first, off, an error).
-- A sample of what was read there is saved once as badge-debug.json, to check the numbers against Discord if they look wrong. Discord Phoenix cannot read that window, so there the cards still count Orbek's part only.
+- ⚡ **Badges show where your account really is.** The hours and games come from Discord's own badge window, together with what Orbek has added since. Discord Phoenix cannot read that window, so there only Orbek's part is counted.
+- ⚡ **Each badge says what it is doing.** What is being played, that the goal is reached, or why it waits.
 
 ## 0.6.0 (plugin 0.6.0)
-- New Badges tab: Discord's Game Variety and Game Time profile badges, **off by default** and behind a warning. Once on, quests always come first: the badges go only while no quest runs, waits or is about to be handed out, and stop as soon as one is.
-  - Game Variety: games Discord can detect (and has not seen on this PC) are reported as played, 20 a batch, each a short session in the past. The goal is a tier you click (Sampler 2 … Universalist 100).
-  - Game Time: one game shown as running ("Playing…"), counted in real time only; Orbek sends its own heartbeat every 5 minutes when Discord's does not come. The goal is a tier in hours (Casual 1 … Eternal 5000).
-  - Discord Phoenix: the same through Discord's API, without "Playing…" (Phoenix has no game list), and Discord may count events from Phoenix differently.
-  - Streaming is not done: Discord counts only a real Go Live someone watches.
-  - What Orbek reported is kept in badges.json (Start over clears it); Discord updates the badges 24–48 h later. This breaks Discord's terms and may cost the badges, quest rewards or the account.
-  - The idea and the research are BadgeFarmer's, by rico (aboveproof) – github.com/aboveproof/BadgeFarmer. Orbek has its own code on the same principle; the tab credits the author.
+- ✨ **The Badges tab.** Discord's Game Variety and Game Time profile badges, off by default and behind a warning: this breaks Discord's terms and may cost the badges, quest rewards or the account. Quests always come first.
+- ✨ **Game Variety.** Games Discord can detect are reported as played, 20 a batch, up to the tier you click.
+- ✨ **Game Time.** One game is shown as running and counted in real time, up to the tier you click. In Discord Phoenix it works without "Playing…". Streaming is not done: Discord counts only a real stream someone watches.
+- ✨ **Thanks to BadgeFarmer.** The idea and the research are by rico (aboveproof) – github.com/aboveproof/BadgeFarmer; Orbek has its own code on the same principle.
 
 ## 0.5.8 (plugin 0.5.5)
 - Discord locks accepting quests for a while when too many are accepted in a short time, on the whole account. Both plugins now read until when from Discord's quest list itself, and the Quests page says it in one line with the exact time ("Discord locks accepting new quests until …"). Until then Orbek tries to accept nothing (a try only makes the lock longer), then accepts by itself; quests already accepted go on. The advice no longer says to accept by hand, since that does not work during the lock either.

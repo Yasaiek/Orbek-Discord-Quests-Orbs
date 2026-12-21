@@ -291,6 +291,11 @@ func (countWriter) Write(p []byte) (int, error) { updGot.Add(int64(len(p))); ret
 //go:embed CHANGELOG.md
 var changelogMD string
 
+// changelogPL has the recent versions in Polish; the window falls back to the full list for the others.
+//
+//go:embed CHANGELOG.pl.md
+var changelogPL string
+
 // latestPath: where the newest release's version.json is. GitHub keeps serving the previous release under
 // "latest/download" for a few minutes after a new one, so the release is named by its tag when GitHub's
 // API can say which one is the newest (it answers 60 times an hour per address – plenty for this).

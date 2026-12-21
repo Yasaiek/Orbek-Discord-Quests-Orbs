@@ -88,6 +88,7 @@
     const u = String(url);
     if (u.includes('/api/state')) return Promise.resolve(json(S));
     if (u.includes('/api/op')) return Promise.resolve(json(op(JSON.parse((init && init.body) || '{}'))));
+    if (u.includes('changelog.md?lang=pl')) return real('changelog.pl.md');
     return real(url, init);
   };
   window.confirm = () => true;

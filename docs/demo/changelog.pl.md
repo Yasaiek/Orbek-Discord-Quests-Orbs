@@ -1,0 +1,50 @@
+# Lista zmian
+
+Polskie opisy ostatnich wersji (okno „Co nowego” w Orbku). Pełna lista: CHANGELOG.md.
+
+## 0.6.9
+- ✨ **Okienko w zasobniku.** Prawy klik na ikonce przy zegarze otwiera własne okno Orbka: zadania w toku z obrazkami i postępem na żywo, co będzie następne, Twoje Orby i ile jest jeszcze do zdobycia.
+- ✨ **Odbieranie z zasobnika.** Nagrody czekające w Discordzie są na górze tego okienka, a jedno kliknięcie je odbiera.
+- ✨ **Przełączniki pod ręką.** Automatyczne zadania, odznaki, status Discorda i przypomnienia włączysz i wyłączysz w zasobniku. Na automatyczne zadania trzeba najpierw zgodzić się w panelu.
+- ⚡ **Czytelne „Co nowego”.** Każda zmiana ma ikonkę (nowe, ulepszone, naprawione), krótki tytuł i opis pod spodem. Otworzysz to też w Ustawienia → Aktualizacje.
+- 🔧 **Powiadomienia znów się pokazują.** Windows odrzucał przypomnienie o nagrodzie, która zaraz przepadnie, przez błędne pole w danych.
+- 🔧 **„Zatrzymaj wszystko” w zasobniku naprawdę zatrzymuje.** Automat potrafił od razu ruszyć z tymi samymi zadaniami; teraz zostawia je na 3 godziny, tak jak przycisk w panelu.
+
+## 0.6.8
+- ⚡ **Lżejsza strona zadań Discorda.** Discord odtwarza naraz filmy ze wszystkich kart, także tych poza ekranem. Plugin zatrzymuje niewidoczne i wznawia je, gdy do nich przewiniesz.
+
+## 0.6.7
+- ✨ **Okno czekania, gdy Discord nie chce wydać nagrody.** Przy błędzie nagrody (403, kod 10008) Orbek wczytuje listę zadań od nowa i próbuje jeszcze raz. Jeśli Discord dalej odmawia, okno pokazuje 10 minut odliczania, „Odśwież Discorda”, a potem odbiór; reszta nagród idzie dalej.
+- 🔧 **Strona zadań Discorda już nie laguje.** Plugin nie przeszukuje całej strony co kilka sekund.
+
+## 0.6.6
+- ⚡ **Dziennik mówi, czemu odbiór się nie udał.** Podaje odpowiedź Discorda, raz na nagrodę i rundę.
+- 🔧 **Dziennik nie zapycha się wpisami o odznakach.** Przy dwóch otwartych Discordach ta sama linia wracała co dwie sekundy.
+
+## 0.6.5
+- ⚡ **Dekoracje na Twoim awatarze w małym oknie.** Wcześniej był tam pusty kwadrat.
+- 🔧 **„Co nowego” nie pokazuje się dwa razy.** Małe okno nie wiedziało, że widziałeś to już w panelu.
+
+## 0.6.4
+- ⚡ **Jedno okno naraz.** Małe okno wchodzi w miejsce panelu, a przycisk „Pełne okno” przywraca panel.
+- 🔧 **Małe okno znów pokazuje zadania.** Stary styl rozciągał obrazek Orbów na całe okno.
+- 🔧 **Wąski panel.** Zakładki zadań się zawijają, zamiast uciekać poza okno.
+
+## 0.6.3
+- ⚡ **Odznaki wyglądają jak w Discordzie.** Karta pokazuje Twój poziom z obrazkiem i nazwami z Discorda w Twoim języku oraz pasek do następnego; niżej są kafelki poziomów, zdobyte w kolorze.
+- 🔧 **Discord wraca na wierzch po aktualizacji pluginu.** Wcześniej startował schowany w zasobniku.
+
+## 0.6.2
+- ⚡ **Jedno okno aktualizacji pluginu zamiast dwóch.** Orbek pyta tylko o Discorda, którego używasz, a gdy trzeba, aktualizuje oba pluginy naraz.
+- ⚡ **Kiedy widać odznaki.** Strona odznak mówi, że Discord odświeża je na profilu dopiero po 24–48 godzinach.
+- 🔧 **Odznaki czytane w każdym języku.** Wcześniej poza angielskim działał tylko „Streaming”.
+
+## 0.6.1
+- ⚡ **Odznaki pokazują prawdziwy stan konta.** Godziny i gry są z okna odznak Discorda, razem z tym, co Orbek dołożył później. W Discord Phoenix nie da się odczytać tego okna, więc tam liczy się tylko część Orbka.
+- ⚡ **Każda odznaka mówi, co robi.** W co teraz gra, że cel jest osiągnięty albo dlaczego czeka.
+
+## 0.6.0
+- ✨ **Zakładka Odznaki.** Odznaki Discorda za różne gry i za czas gry, domyślnie wyłączone i z ostrzeżeniem: to łamie regulamin Discorda i może kosztować odznaki, nagrody albo konto. Zadania zawsze mają pierwszeństwo.
+- ✨ **Różne gry.** Gry, które Discord rozpoznaje, są zgłaszane jako zagrane, po 20 naraz, do poziomu, który klikniesz.
+- ✨ **Czas gry.** Jedna gra pokazuje się jako włączona i liczy się w czasie rzeczywistym, do wybranego poziomu. Streamowania Orbek nie robi, bo Discord liczy tylko prawdziwy stream, który ktoś ogląda.
+- ✨ **Podziękowania dla BadgeFarmera.** Pomysł i badania są autorstwa rico (aboveproof) – github.com/aboveproof/BadgeFarmer; Orbek ma własny kod na tej samej zasadzie.
