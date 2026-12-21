@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.11
+- 🔧 **Ready for Sunbird 0.8.7.** Newer Discord builds keep the plugins of Discord Phoenix in a new folder (Discord-PhoenixData). Orbek finds it, so the plugin installs in the right place and stays connected to the app.
+- 🔧 **Removed means removed.** Taking Orbek out of Phoenix also clears the old folders Discord sets aside, so Sunbird doesn't bring the plugin back.
+
 ## 0.6.10
 - ✨ **Santa follows your pointer.** A sleigh with three reindeer (and Orbek in the sack) flies after the pointer in the panel and leaves golden stars; a click makes sparks. In December it is on by itself – Settings → Themes and atmosphere switches it off, or on at any time of the year.
 

@@ -2,6 +2,10 @@
 
 Polskie opisy ostatnich wersji (okno „Co nowego” w Orbku). Pełna lista: CHANGELOG.md.
 
+## 0.6.11
+- 🔧 **Gotowe na Sunbirda 0.8.7.** Nowsze wersje Discorda trzymają pluginy Discord Phoenix w nowym folderze (Discord-PhoenixData). Orbek go znajduje, więc plugin instaluje się we właściwym miejscu i nie traci połączenia z aplikacją.
+- 🔧 **Usunięty znaczy usunięty.** Usunięcie Orbka z Phoenixa czyści też stare foldery odłożone przez Discorda, więc Sunbird nie przywróci pluginu.
+
 ## 0.6.10
 - ✨ **Mikołaj leci za kursorem.** Sanie z trzema reniferami (i Orbkiem w worku) latają w panelu za kursorem i sypią złotymi gwiazdkami, a kliknięcie sypie iskrami. W grudniu włączają się same; wyłączysz je albo włączysz o każdej porze roku w Ustawienia → Motywy i klimat.
 

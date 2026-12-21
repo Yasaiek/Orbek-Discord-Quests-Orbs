@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -17,8 +18,9 @@ import (
 //
 // Phoenix is Discord's new app rebuilt in Rust: no Electron, so no Vencord. Sunbird loads plugins into it, and
 // Orbek's Phoenix plugin (plugin/sunbird/orbek.js) talks to this program the same way the Vencord one does.
-// Sunbird keeps its things in its "home": %LOCALAPPDATA%\DiscordPhoenix\sunbird (Sunbird 0.8), or
-// <Discord install>\phoenix\sunbird (newer Sunbird). In the home:
+// Sunbird keeps its things in its "home": %LOCALAPPDATA%\DiscordPhoenix\sunbird (Sunbird 0.8), for
+// the Phoenix of a regular Discord install <Discord install>\phoenix\sunbird (Sunbird 0.8.2), and with newer Discord
+// builds <Discord install>-PhoenixData\sunbird (Sunbird 0.8.5). In the home:
 //   plugins\orbek.js       the plugin, started with Discord
 //   storage\orbek.json     the plugin's storage: Orbek writes {"bridge": {port, key}} there, because a Phoenix
 //                          plugin cannot read files (the Vencord plugin reads %APPDATA%\Orbek\bridge.json)
@@ -59,13 +61,13 @@ func startSunbird() {
 
 func fileExists(p string) bool { _, err := os.Stat(p); return err == nil }
 
-// activeSunbirdHome: the home Sunbird uses for the Discord its launcher starts, which it saves in
-// %LOCALAPPDATA%\Sunbird\discord.txt (a phoenix-<version> build folder, or the install holding them).
-// Since Sunbird 0.8.2 the Phoenix of a regular Discord install (its folder holds Update.exe) keeps the home in
-// that install's Phoenix data folder, <install>\phoenix\sunbird, and Sunbird does not carry the old
-// %LOCALAPPDATA%\DiscordPhoenix\sunbird over; Phoenix from Sunbird's own mirror keeps the old one.
+// discordFlavours: the folders of the regular Discord installs in %LOCALAPPDATA%.
+var discordFlavours = []string{"Discord", "DiscordPTB", "DiscordCanary", "DiscordDevelopment"}
+
+// activeDiscord: the Discord Sunbird's launcher starts, which it saves in %LOCALAPPDATA%\Sunbird\discord.txt
+// (a phoenix-<version> build folder, which may be gone after an update, or the install holding them).
 // "" when Sunbird has not saved a Discord yet.
-func activeSunbirdHome() string {
+func activeDiscord() string {
 	local := os.Getenv("LOCALAPPDATA")
 	if local == "" {
 		return ""
@@ -81,14 +83,92 @@ func activeSunbirdHome() string {
 	if fi, err := os.Stat(p); err == nil && !fi.IsDir() {
 		p = filepath.Dir(p) // the Discord.exe itself
 	}
-	root := p
-	if strings.HasPrefix(strings.ToLower(filepath.Base(p)), "phoenix-") {
-		root = filepath.Dir(p)
+	return filepath.Clean(p)
+}
+
+// activeDiscordRoot: the regular Discord install (its folder holds Update.exe) the active Discord belongs to,
+// "" for Phoenix from Sunbird's own mirror.
+func activeDiscordRoot() string {
+	root := activeDiscord()
+	if root == "" {
+		return ""
 	}
-	if fileExists(filepath.Join(root, "Update.exe")) {
-		return filepath.Join(root, "phoenix", "sunbird")
+	if strings.HasPrefix(strings.ToLower(filepath.Base(root)), "phoenix-") {
+		root = filepath.Dir(root)
 	}
-	return filepath.Join(local, "DiscordPhoenix", "sunbird")
+	if !fileExists(filepath.Join(root, "Update.exe")) {
+		return ""
+	}
+	return root
+}
+
+// activeSunbirdHome: the home Sunbird uses for the active Discord. Since Sunbird 0.8.2 the Phoenix of a regular
+// Discord install keeps it in that install's Phoenix data folder (phoenixData), and Sunbird does not carry the old
+// %LOCALAPPDATA%\DiscordPhoenix\sunbird over; Phoenix from Sunbird's own mirror keeps the old one.
+// "" when Sunbird has not saved a Discord yet.
+func activeSunbirdHome() string {
+	if activeDiscord() == "" {
+		return ""
+	}
+	if root := activeDiscordRoot(); root != "" {
+		return filepath.Join(phoenixData(root), "sunbird")
+	}
+	return filepath.Join(os.Getenv("LOCALAPPDATA"), "DiscordPhoenix", "sunbird")
+}
+
+// phoenixData: the folder Phoenix keeps the data of the Discord install root in, the parent of Sunbird's home.
+// Newer Discord builds keep it beside the install, in <install>-PhoenixData, and move <install>\phoenix there at
+// each start; Sunbird (0.8.5 and newer) follows as soon as that folder is there. Older builds: <install>\phoenix.
+func phoenixData(root string) string {
+	moved := filepath.Clean(root) + "-PhoenixData"
+	if fi, err := os.Stat(moved); err == nil && fi.IsDir() {
+		return moved
+	}
+	return filepath.Join(root, "phoenix")
+}
+
+// sunbirdSetAside: homes no longer in use, left by Discord's move to <install>-PhoenixData: <install>\phoenix\sunbird
+// made anew by an older Sunbird, and the ones Discord set aside as <install>-PhoenixData.unmerged-<n>, newest first.
+// Sunbird copies from the set-aside ones whatever its home lacks, so nothing is installed into them, but
+// a removed plugin has to go from them too, or it would come back.
+func sunbirdSetAside() []string {
+	local := os.Getenv("LOCALAPPDATA")
+	if local == "" {
+		return nil
+	}
+	roots := []string{}
+	for _, f := range discordFlavours {
+		roots = append(roots, filepath.Join(local, f))
+	}
+	if r := activeDiscordRoot(); r != "" && !strings.EqualFold(filepath.Dir(r), filepath.Clean(local)) {
+		roots = append(roots, r) // a Discord installed somewhere else
+	}
+	var out []string
+	for _, root := range roots {
+		data := filepath.Clean(root) + "-PhoenixData"
+		if phoenixData(root) != data {
+			continue
+		}
+		if h := filepath.Join(root, "phoenix", "sunbird"); fileExists(h) {
+			out = append(out, h)
+		}
+		entries, _ := os.ReadDir(filepath.Dir(data))
+		aside := map[int]string{}
+		var ns []int
+		for _, e := range entries {
+			num, ok := strings.CutPrefix(e.Name(), filepath.Base(data)+".unmerged-")
+			n, err := strconv.Atoi(num)
+			if h := filepath.Join(filepath.Dir(data), e.Name(), "sunbird"); ok && err == nil && fileExists(h) {
+				aside[n] = h
+				ns = append(ns, n)
+			}
+		}
+		sort.Sort(sort.Reverse(sort.IntSlice(ns)))
+		for _, n := range ns {
+			out = append(out, aside[n])
+		}
+	}
+	return out
 }
 
 // sunbirdHomes: the Sunbird homes on this computer, the one Sunbird uses first (even before Sunbird has made
@@ -99,8 +179,8 @@ func sunbirdHomes() []string {
 		return nil
 	}
 	cands := []string{filepath.Join(local, "DiscordPhoenix", "sunbird")}
-	for _, f := range []string{"Discord", "DiscordPTB", "DiscordCanary", "DiscordDevelopment"} {
-		cands = append(cands, filepath.Join(local, f, "phoenix", "sunbird"))
+	for _, f := range discordFlavours {
+		cands = append(cands, filepath.Join(phoenixData(filepath.Join(local, f)), "sunbird"))
 	}
 	var out []string
 	active := activeSunbirdHome()
@@ -127,7 +207,7 @@ func phoenixInstalled() bool {
 	if fileExists(filepath.Join(local, "DiscordPhoenix", "app")) {
 		return true
 	}
-	for _, f := range []string{"Discord", "DiscordPTB", "DiscordCanary", "DiscordDevelopment"} {
+	for _, f := range discordFlavours {
 		builds, _ := filepath.Glob(filepath.Join(local, f, "phoenix-*"))
 		sort.Strings(builds)
 		for _, b := range builds {
@@ -235,9 +315,9 @@ func addSunbirdRepo(home string) {
 	}
 }
 
-// removeSunbird takes the plugin out of Sunbird (its storage stays).
+// removeSunbird takes the plugin out of Sunbird, the set-aside homes too (its storage stays).
 func (e *Engine) removeSunbird() {
-	for _, h := range sunbirdHomes() {
+	for _, h := range append(sunbirdHomes(), sunbirdSetAside()...) {
 		os.Remove(filepath.Join(h, "plugins", sunbirdPlugin+".js"))
 		sources := map[string]string{}
 		if readJSON(filepath.Join(h, "plugin-sources.json"), &sources) == nil {

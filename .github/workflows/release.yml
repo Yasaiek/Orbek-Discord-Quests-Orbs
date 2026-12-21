@@ -67,7 +67,8 @@ jobs:
           # the Phoenix plugin and Sunbird's index of this repo (Sunbird updates the plugin from the latest release)
           cp plugin/sunbird/orbek.js orbek.js
           JS=$(sha256sum orbek.js | cut -d' ' -f1)
-          printf '[{"name":"orbek","description":"Links Discord Quests and Orbs with the Orbek app","url":"orbek.js","sha256":"%s"}]\n' "$JS" > external.json
+          PV=$(sed -n 's#^// @version[ \t]*\([0-9.]*\).*#\1#p' orbek.js | head -1)
+          printf '[{"name":"orbek","version":"%s","description":"Links Discord Quests and Orbs with the Orbek app","url":"orbek.js","sha256":"%s"}]\n' "$PV" "$JS" > external.json
           cat external.json
       - name: Publish release
         if: steps.v.outputs.exists != '1'
