@@ -74,10 +74,10 @@
 
 ## Збирання з вихідного коду
 
-Go 1.24 або новіша:
+Rust 1.88 або новіша:
 
 ```
-go build -trimpath -ldflags "-H=windowsgui -s -w" -o Orbek.exe .
+cargo build --release
 ```
 
 <h2 id="support">☕ Підтримати автора</h2>

@@ -74,10 +74,10 @@ Orbek 现在在两种 Discord 中能做的事。 &nbsp; <img src="../../docs/img
 
 ## 从源码构建
 
-Go 1.24 或更新版本：
+Rust 1.88 或更新版本：
 
 ```
-go build -trimpath -ldflags "-H=windowsgui -s -w" -o Orbek.exe .
+cargo build --release
 ```
 
 <h2 id="support">☕ 支持作者</h2>

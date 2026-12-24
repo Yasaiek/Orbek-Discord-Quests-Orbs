@@ -74,10 +74,10 @@ Il file non è firmato. Il codice è pubblico e ogni release viene compilata da 
 
 ## Compilare dai sorgenti
 
-Go 1.24 o più recente:
+Rust 1.88 o più recente:
 
 ```
-go build -trimpath -ldflags "-H=windowsgui -s -w" -o Orbek.exe .
+cargo build --release
 ```
 
 <h2 id="support">☕ Supporta l'autore</h2>

@@ -74,10 +74,10 @@ Plik nie jest podpisany cyfrowo. Kod jest publiczny, a każde wydanie buduje z n
 
 ## Budowanie ze źródeł
 
-Go 1.24 lub nowsze:
+Rust 1.88 lub nowsze:
 
 ```
-go build -trimpath -ldflags "-H=windowsgui -s -w" -o Orbek.exe .
+cargo build --release
 ```
 
 <h2 id="support">☕ Wesprzyj autora</h2>

@@ -24,7 +24,7 @@ T["en"] = [
  "What is Vencord?", "A popular mod for the Discord desktop app. Orbek's plugin runs in it; the setup installs it for you.",
  "Windows warns about an unknown publisher.", "The file is not code-signed. The source is public and every release is built from it by GitHub Actions.",
  "Which languages does it speak?", "Orbek is not affiliated with Discord or Vencord. MIT licence.",
- "Website", "Changelog", "Report a bug", "What it does", "Build from source", "Go 1.24 or newer:", "Disclaimer",
+ "Website", "Changelog", "Report a bug", "What it does", "Build from source", "Rust 1.88 or newer:", "Disclaimer",
  "Doing Discord quests automatically is against Discord's rules. Orbek is not affiliated with Discord. You use it at your own risk."]
 T["pl"] = [
  "Orbek – zadania i Orby z Discorda w jednym oknie", "Windows · za darmo · otwarty kod · beta",
@@ -43,7 +43,7 @@ T["pl"] = [
  "Co to jest Vencord?", "Popularny mod do aplikacji Discord na komputer. Działa w nim plugin Orbka; instalacja zakłada go za Ciebie.",
  "Windows ostrzega przed nieznanym wydawcą.", "Plik nie jest podpisany cyfrowo. Kod jest publiczny, a każde wydanie buduje z niego GitHub Actions.",
  "W jakich językach działa?", "Orbek nie jest powiązany z Discordem ani Vencordem. Licencja MIT.",
- "Strona", "Lista zmian", "Zgłoś błąd", "Co robi", "Budowanie ze źródeł", "Go 1.24 lub nowsze:", "Zastrzeżenie",
+ "Strona", "Lista zmian", "Zgłoś błąd", "Co robi", "Budowanie ze źródeł", "Rust 1.88 lub nowsze:", "Zastrzeżenie",
  "Automatyczne robienie zadań Discorda łamie jego zasady. Orbek nie jest powiązany z Discordem. Używasz go na własną odpowiedzialność."]
 T["de"] = [
  "Orbek – Discord-Quests und Orbs in einem Fenster", "Windows · kostenlos · Open Source · Beta",
@@ -62,7 +62,7 @@ T["de"] = [
  "Was ist Vencord?", "Ein beliebter Mod für die Discord-Desktop-App. Orbeks Plugin läuft darin; die Einrichtung installiert ihn für dich.",
  "Windows warnt vor einem unbekannten Herausgeber.", "Die Datei ist nicht signiert. Der Quellcode ist öffentlich und jedes Release wird von GitHub Actions daraus gebaut.",
  "Welche Sprachen spricht es?", "Orbek ist nicht mit Discord oder Vencord verbunden. MIT-Lizenz.",
- "Website", "Änderungen", "Fehler melden", "Was es kann", "Aus dem Quellcode bauen", "Go 1.24 oder neuer:", "Haftungsausschluss",
+ "Website", "Änderungen", "Fehler melden", "Was es kann", "Aus dem Quellcode bauen", "Rust 1.88 oder neuer:", "Haftungsausschluss",
  "Discord-Quests automatisch zu erledigen verstößt gegen Discords Regeln. Orbek ist nicht mit Discord verbunden. Nutzung auf eigenes Risiko."]
 T["fr"] = [
  "Orbek – quêtes et Orbs de Discord dans une seule fenêtre", "Windows · gratuit · open source · bêta",
@@ -81,7 +81,7 @@ T["fr"] = [
  "Qu'est-ce que Vencord ?", "Un mod populaire pour l'appli Discord sur ordinateur. Le plugin d'Orbek tourne dedans ; l'installation le met en place pour toi.",
  "Windows avertit d'un éditeur inconnu.", "Le fichier n'est pas signé. Le code est public et chaque release est compilée à partir de lui par GitHub Actions.",
  "Quelles langues parle-t-il ?", "Orbek n'est affilié ni à Discord ni à Vencord. Licence MIT.",
- "Site", "Changements", "Signaler un bug", "Ce qu'il fait", "Compiler depuis les sources", "Go 1.24 ou plus récent :", "Avertissement",
+ "Site", "Changements", "Signaler un bug", "Ce qu'il fait", "Compiler depuis les sources", "Rust 1.88 ou plus récent :", "Avertissement",
  "Faire les quêtes Discord automatiquement enfreint les règles de Discord. Orbek n'est pas affilié à Discord. Tu l'utilises à tes risques."]
 T["es"] = [
  "Orbek – misiones y Orbs de Discord en una sola ventana", "Windows · gratis · código abierto · beta",
@@ -100,7 +100,7 @@ T["es"] = [
  "¿Qué es Vencord?", "Un mod popular para la app de Discord de escritorio. El plugin de Orbek funciona dentro; la instalación lo pone por ti.",
  "Windows avisa de un editor desconocido.", "El archivo no está firmado. El código es público y cada release lo compila GitHub Actions.",
  "¿En qué idiomas funciona?", "Orbek no está afiliado a Discord ni a Vencord. Licencia MIT.",
- "Web", "Cambios", "Informar de un error", "Qué hace", "Compilar desde el código", "Go 1.24 o más nuevo:", "Aviso",
+ "Web", "Cambios", "Informar de un error", "Qué hace", "Compilar desde el código", "Rust 1.88 o más nuevo:", "Aviso",
  "Hacer misiones de Discord automáticamente va contra sus normas. Orbek no está afiliado a Discord. Lo usas bajo tu responsabilidad."]
 T["it"] = [
  "Orbek – missioni e Orb di Discord in una sola finestra", "Windows · gratis · open source · beta",
@@ -119,7 +119,7 @@ T["it"] = [
  "Cos'è Vencord?", "Una mod popolare per l'app Discord su computer. Il plugin di Orbek gira lì dentro; l'installazione la mette per te.",
  "Windows avvisa di un editore sconosciuto.", "Il file non è firmato. Il codice è pubblico e ogni release viene compilata da GitHub Actions.",
  "In quali lingue funziona?", "Orbek non è affiliato a Discord né a Vencord. Licenza MIT.",
- "Sito", "Novità", "Segnala un bug", "Cosa fa", "Compilare dai sorgenti", "Go 1.24 o più recente:", "Avvertenza",
+ "Sito", "Novità", "Segnala un bug", "Cosa fa", "Compilare dai sorgenti", "Rust 1.88 o più recente:", "Avvertenza",
  "Fare le missioni di Discord automaticamente viola le regole di Discord. Orbek non è affiliato a Discord. Lo usi a tuo rischio."]
 T["pt_BR"] = [
  "Orbek – missões e Orbs do Discord em uma janela", "Windows · grátis · código aberto · beta",
@@ -138,7 +138,7 @@ T["pt_BR"] = [
  "O que é o Vencord?", "Um mod popular para o app do Discord no computador. O plugin do Orbek roda nele; a instalação coloca tudo para você.",
  "O Windows avisa sobre um editor desconhecido.", "O arquivo não é assinado. O código é público e cada release é compilado dele pelo GitHub Actions.",
  "Em quais idiomas funciona?", "O Orbek não tem ligação com o Discord nem com o Vencord. Licença MIT.",
- "Site", "Mudanças", "Relatar um bug", "O que faz", "Compilar do código", "Go 1.24 ou mais novo:", "Aviso",
+ "Site", "Mudanças", "Relatar um bug", "O que faz", "Compilar do código", "Rust 1.88 ou mais novo:", "Aviso",
  "Fazer missões do Discord automaticamente vai contra as regras do Discord. O Orbek não tem ligação com o Discord. Use por sua conta e risco."]
 T["ru"] = [
  "Orbek – задания и Orbs из Discord в одном окне", "Windows · бесплатно · открытый код · бета",
@@ -157,7 +157,7 @@ T["ru"] = [
  "Что такое Vencord?", "Популярный мод для приложения Discord на компьютере. В нём работает плагин Orbek; установка ставит его за вас.",
  "Windows предупреждает о неизвестном издателе.", "Файл не подписан. Код открыт, и каждый релиз собирается из него в GitHub Actions.",
  "На каких языках он работает?", "Orbek не связан с Discord или Vencord. Лицензия MIT.",
- "Сайт", "Изменения", "Сообщить об ошибке", "Что он умеет", "Сборка из исходников", "Go 1.24 или новее:", "Отказ от ответственности",
+ "Сайт", "Изменения", "Сообщить об ошибке", "Что он умеет", "Сборка из исходников", "Rust 1.88 или новее:", "Отказ от ответственности",
  "Автоматическое выполнение заданий Discord нарушает его правила. Orbek не связан с Discord. Вы используете его на свой риск."]
 T["uk"] = [
  "Orbek – завдання та Orbs із Discord в одному вікні", "Windows · безкоштовно · відкритий код · бета",
@@ -176,7 +176,7 @@ T["uk"] = [
  "Що таке Vencord?", "Популярний мод для застосунку Discord на комп'ютері. У ньому працює плагін Orbek; встановлення ставить його за вас.",
  "Windows попереджає про невідомого видавця.", "Файл не підписаний. Код відкритий, і кожен реліз збирається з нього в GitHub Actions.",
  "Якими мовами він працює?", "Orbek не пов'язаний із Discord чи Vencord. Ліцензія MIT.",
- "Сайт", "Зміни", "Повідомити про помилку", "Що він уміє", "Збирання з вихідного коду", "Go 1.24 або новіша:", "Застереження",
+ "Сайт", "Зміни", "Повідомити про помилку", "Що він уміє", "Збирання з вихідного коду", "Rust 1.88 або новіша:", "Застереження",
  "Автоматичне виконання завдань Discord порушує його правила. Orbek не пов'язаний із Discord. Ви використовуєте його на власний ризик."]
 T["tr"] = [
  "Orbek – Discord görevleri ve Orbs tek pencerede", "Windows · ücretsiz · açık kaynak · beta",
@@ -195,7 +195,7 @@ T["tr"] = [
  "Vencord nedir?", "Bilgisayardaki Discord uygulaması için popüler bir mod. Orbek'in eklentisi onun içinde çalışır; kurulum onu senin için kurar.",
  "Windows bilinmeyen yayıncı uyarısı veriyor.", "Dosya imzalı değil. Kaynak kod açık ve her sürüm GitHub Actions tarafından ondan derlenir.",
  "Hangi dilleri konuşuyor?", "Orbek'in Discord ya da Vencord ile bir bağlantısı yoktur. MIT lisansı.",
- "Site", "Değişiklikler", "Hata bildir", "Ne yapar", "Kaynaktan derleme", "Go 1.24 veya daha yeni:", "Sorumluluk reddi",
+ "Site", "Değişiklikler", "Hata bildir", "Ne yapar", "Kaynaktan derleme", "Rust 1.88 veya daha yeni:", "Sorumluluk reddi",
  "Discord görevlerini otomatik yapmak Discord'un kurallarına aykırıdır. Orbek'in Discord ile bağlantısı yoktur. Kullanım riski sana aittir."]
 T["ja"] = [
  "Orbek – DiscordのクエストとOrbsをひとつのウィンドウで", "Windows · 無料 · オープンソース · ベータ",
@@ -214,7 +214,7 @@ T["ja"] = [
  "Vencordとは？", "PC版Discordアプリ向けの人気のMODです。Orbekのプラグインはその中で動き、セットアップが代わりにインストールします。",
  "Windowsが不明な発行元と警告します。", "ファイルにはコード署名がありません。ソースは公開されており、各リリースはGitHub Actionsでビルドされます。",
  "対応言語は？", "OrbekはDiscordやVencordとは関係ありません。MITライセンス。",
- "ウェブサイト", "変更履歴", "バグを報告", "できること", "ソースからビルド", "Go 1.24以降：", "免責事項",
+ "ウェブサイト", "変更履歴", "バグを報告", "できること", "ソースからビルド", "Rust 1.88以降：", "免責事項",
  "Discordのクエストを自動で実行することはDiscordのルールに反します。OrbekはDiscordとは関係ありません。自己責任でご利用ください。"]
 T["zh_CN"] = [
  "Orbek – 在一个窗口中查看 Discord 任务和 Orbs", "Windows · 免费 · 开源 · 测试版",
@@ -233,7 +233,7 @@ T["zh_CN"] = [
  "Vencord 是什么？", "一个流行的 Discord 电脑版模组。Orbek 的插件在其中运行；安装程序会替你装好。",
  "Windows 提示未知发布者。", "该文件没有代码签名。源代码是公开的，每个发布版本都由 GitHub Actions 从源码构建。",
  "支持哪些语言？", "Orbek 与 Discord 和 Vencord 无关。MIT 许可证。",
- "网站", "更新日志", "报告问题", "功能", "从源码构建", "Go 1.24 或更新版本：", "免责声明",
+ "网站", "更新日志", "报告问题", "功能", "从源码构建", "Rust 1.88 或更新版本：", "免责声明",
  "自动完成 Discord 任务违反 Discord 规则。Orbek 与 Discord 无关。使用风险自负。"]
 
 # the Phoenix note (site and READMEs) and the Badges feature, added to every language

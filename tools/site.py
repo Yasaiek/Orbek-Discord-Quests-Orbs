@@ -23,7 +23,7 @@ SITE = "https://yasaiek.github.io/Orbek-Discord-Quests-Orbs/"
 LANGS = [("en", "English"), ("pl", "Polski"), ("de", "Deutsch"), ("fr", "Français"), ("es", "Español"), ("it", "Italiano"),
          ("pt_BR", "Português (BR)"), ("ru", "Русский"), ("uk", "Українська"), ("tr", "Türkçe"), ("ja", "日本語"), ("zh_CN", "简体中文")]
 FLAG = lambda c: c.split("_")[0]  # docs/flags/<flag>.svg
-version = re.search(r'var version = "([0-9.]+)"', open("engine.go", encoding="utf-8").read()).group(1)
+version = re.search(r'^version = "([0-9.]+)"', open("Cargo.toml", encoding="utf-8").read(), re.M).group(1)
 
 
 def app_lang(code):
@@ -128,7 +128,7 @@ def readme(code, root):
 {d["build1"]}
 
 ```
-go build -trimpath -ldflags "-H=windowsgui -s -w" -o Orbek.exe .
+cargo build --release
 ```
 
 <h2 id="support">☕ {al["sup.t"]}</h2>

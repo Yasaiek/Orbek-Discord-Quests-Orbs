@@ -2,6 +2,10 @@
 
 Polskie opisy ostatnich wersji (okno „Co nowego” w Orbku). Pełna lista: CHANGELOG.md.
 
+## 0.7.0
+- 🚀 **Napisany od nowa w Ruście.** Orbek wygląda i działa tak samo, ale plik programu jest 3 razy mniejszy, a czekając przy zegarze, zajmuje mniej pamięci.
+- 🛡️ **Odporniejsze ustawienia.** Jeśli jedno zapisane ustawienie się uszkodzi, tylko ono wraca do domyślnego, a reszta zostaje po Twojemu.
+
 ## 0.6.11
 - 🔧 **Gotowe na Sunbirda 0.8.7.** Nowsze wersje Discorda trzymają pluginy Discord Phoenix w nowym folderze (Discord-PhoenixData). Orbek go znajduje, więc plugin instaluje się we właściwym miejscu i nie traci połączenia z aplikacją.
 - 🔧 **Usunięty znaczy usunięty.** Usunięcie Orbka z Phoenixa czyści też stare foldery odłożone przez Discorda, więc Sunbird nie przywróci pluginu.

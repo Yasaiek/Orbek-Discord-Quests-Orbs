@@ -74,10 +74,10 @@ PC版Discordアプリ向けの人気のMODです。Orbekのプラグインはそ
 
 ## ソースからビルド
 
-Go 1.24以降：
+Rust 1.88以降：
 
 ```
-go build -trimpath -ldflags "-H=windowsgui -s -w" -o Orbek.exe .
+cargo build --release
 ```
 
 <h2 id="support">☕ 作者を支援</h2>

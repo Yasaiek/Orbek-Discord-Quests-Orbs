@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0
+- 🚀 **Rewritten in Rust.** Orbek looks and works the same, but the program file is 3 times smaller and it takes less memory while it waits next to the clock.
+- 🛡️ **Tougher settings.** If one saved setting gets damaged, only that one goes back to its default and the rest stay as you set them.
+
 ## 0.6.11
 - 🔧 **Ready for Sunbird 0.8.7.** Newer Discord builds keep the plugins of Discord Phoenix in a new folder (Discord-PhoenixData). Orbek finds it, so the plugin installs in the right place and stays connected to the app.
 - 🔧 **Removed means removed.** Taking Orbek out of Phoenix also clears the old folders Discord sets aside, so Sunbird doesn't bring the plugin back.

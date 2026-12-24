@@ -74,10 +74,10 @@ Dosya imzalı değil. Kaynak kod açık ve her sürüm GitHub Actions tarafında
 
 ## Kaynaktan derleme
 
-Go 1.24 veya daha yeni:
+Rust 1.88 veya daha yeni:
 
 ```
-go build -trimpath -ldflags "-H=windowsgui -s -w" -o Orbek.exe .
+cargo build --release
 ```
 
 <h2 id="support">☕ Geliştiriciyi destekle</h2>

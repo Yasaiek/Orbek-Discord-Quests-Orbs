@@ -1,4 +1,5 @@
 data/
+target/
+__pycache__/
 Orbek.exe
 Orbek-update.bin
-*.syso.bak

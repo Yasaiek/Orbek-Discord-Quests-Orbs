@@ -74,10 +74,10 @@ Die Datei ist nicht signiert. Der Quellcode ist öffentlich und jedes Release wi
 
 ## Aus dem Quellcode bauen
 
-Go 1.24 oder neuer:
+Rust 1.88 oder neuer:
 
 ```
-go build -trimpath -ldflags "-H=windowsgui -s -w" -o Orbek.exe .
+cargo build --release
 ```
 
 <h2 id="support">☕ Unterstütze den Entwickler</h2>
