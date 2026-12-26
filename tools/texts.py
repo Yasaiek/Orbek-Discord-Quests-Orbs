@@ -738,7 +738,7 @@ for _code, _more in {
  ]
 }.items():
     T[_code] = T[_code] + _more
-CMP_ROWS = [["r1", "yes", "", "yes", ""], ["r2", "yes", "nGameV", "part", "nGameP"], ["r3", "yes", "", "yes", ""], ["r4", "yes", "nStreamV", "no", ""], ["r5", "no", "nHand", "no", "nHand"], ["r6", "yes", "nClaimV", "part", "nClaimP"], ["r7", "yes", "", "no", "nNotif"], ["r8", "yes", "", "part", "nNotif"], ["r9", "yes", "", "part", "nVarP"], ["r10", "yes", "nTimeV", "part", "nTimeP"], ["r11", "na", "nPanelV", "yes", "nPanelP"], ["r12", "yes", "nSetupV", "part", "nSetupP"]]
+CMP_ROWS = [["r1", "yes", "", "yes", ""], ["r2", "yes", "nGameV", "part", "nGameP"], ["r3", "yes", "", "yes", ""], ["r4", "yes", "nStreamV", "no", ""], ["r5", "no", "nHand", "no", "nHand"], ["r6", "yes", "nClaimV", "part", "nClaimP"], ["r7", "yes", "", "no", "nNotif"], ["r8", "yes", "", "yes", ""], ["r9", "yes", "", "part", "nVarP"], ["r10", "yes", "nTimeV", "part", "nTimeP"], ["r11", "na", "nPanelV", "yes", "nPanelP"], ["r12", "yes", "nSetupV", "part", "nSetupP"]]
 
 for k, v in T.items():
     assert len(v) == len(KEYS), (k, len(v))

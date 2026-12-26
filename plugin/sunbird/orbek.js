@@ -1,7 +1,7 @@
 // @description Orbek for Discord Phoenix: links Discord's Quests and Orbs with the Orbek app on this computer
-// @version 0.6.8
+// @version 0.6.9
 // @author Sówka (Yasaiek)
-// @permissions discord http
+// @permissions discord http gateway
 
 // Orbek for Sunbird (Discord Phoenix). The Vencord plugin lives in ../index.tsx; this is its Phoenix version and
 // talks to Orbek.exe the same way (POST 127.0.0.1:<port>/bridge/sync with the quest list, Orbek answers with what
@@ -18,13 +18,15 @@
 //   claim      with Orbek's "click Claim reward by itself" on: POST /quests/<id>/claim-reward, one at a time with a
 //              pause. When Discord wants a captcha (a plugin cannot solve it) or refuses, the Quests page opens and
 //              you click there; with that setting off, always so.
+//   quest bar  Discord's quest card above your account is hidden while Orbek's popup takes its place ("gateway" is
+//              for this): see hideBar
 // Requests go through Phoenix's own HTTP client with its session; the account's token never reaches this code.
 // Discord forbids this kind of automation – it may take rewards away or block the account.
 
 (function () {
   "use strict";
 
-  const PLUGIN_VERSION = "0.6.8"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
+  const PLUGIN_VERSION = "0.6.9"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
   const CDN = "https://cdn.discordapp.com/";
   const VIDEO = ["WATCH_VIDEO", "WATCH_VIDEO_ON_MOBILE"];
   const TASK_ORDER = ["WATCH_VIDEO", "PLAY_ON_DESKTOP", "STREAM_ON_DESKTOP", "PLAY_ACTIVITY", "WATCH_VIDEO_ON_MOBILE"];
@@ -35,6 +37,24 @@
   const warn = (...a) => phoenix.log.warn("[Orbek]", ...a);
   const errText = (e) => (e && (e.message || (e.body && e.body.message))) || String(e);
   const sleep = (ms) => phoenix.sleep(Math.max(0, Math.min(ms, 3_600_000)));
+
+  // ---- the plugin's own texts, in Orbek's language ----
+  const TEXT = {
+    en: { wait: "Rewards to claim: {n}", more: "+{n} more", soon: "{q} – lost in {t}", min: "{n} min", hour: "{n} h", claim: "Claim all", claim1: "Claim", later: "Later", busy: "Claiming rewards: {i} of {n}", got: "Rewards claimed: {n}", hand: "Click “Claim reward” on the Quests page", stop: "Stop", off: "Orbek is not running" },
+    pl: { wait: "Nagrody do odebrania: {n}", more: "i jeszcze {n}", soon: "{q} – przepada za {t}", min: "{n} min", hour: "{n} h", claim: "Odbierz wszystko", claim1: "Odbierz", later: "Później", busy: "Odbieram nagrody: {i} z {n}", got: "Odebrane nagrody: {n}", hand: "Kliknij „Odbierz nagrodę” na stronie zadań", stop: "Zatrzymaj", off: "Orbek nie jest włączony" },
+    de: { wait: "Abholbereite Belohnungen: {n}", more: "+{n} weitere", soon: "{q} – verfällt in {t}", min: "{n} Min.", hour: "{n} h", claim: "Alle abholen", claim1: "Abholen", later: "Später", busy: "Belohnungen werden abgeholt: {i} von {n}", got: "Abgeholte Belohnungen: {n}", hand: "Klicke auf der Quest-Seite auf „Belohnung abholen“", stop: "Stopp", off: "Orbek läuft nicht" },
+    es: { wait: "Recompensas por reclamar: {n}", more: "y {n} más", soon: "{q} – se pierde en {t}", min: "{n} min", hour: "{n} h", claim: "Reclamar todo", claim1: "Reclamar", later: "Más tarde", busy: "Reclamando recompensas: {i} de {n}", got: "Recompensas reclamadas: {n}", hand: "Pulsa “Reclamar recompensa” en la página de misiones", stop: "Detener", off: "Orbek no está abierto" },
+    fr: { wait: "Récompenses à récupérer : {n}", more: "et {n} de plus", soon: "{q} – perdue dans {t}", min: "{n} min", hour: "{n} h", claim: "Tout récupérer", claim1: "Récupérer", later: "Plus tard", busy: "Récupération : {i} sur {n}", got: "Récompenses récupérées : {n}", hand: "Clique sur « Récupérer la récompense » sur la page des quêtes", stop: "Arrêter", off: "Orbek n'est pas lancé" },
+    it: { wait: "Ricompense da riscattare: {n}", more: "e altre {n}", soon: "{q} – scade tra {t}", min: "{n} min", hour: "{n} h", claim: "Riscatta tutto", claim1: "Riscatta", later: "Più tardi", busy: "Riscatto ricompense: {i} di {n}", got: "Ricompense riscattate: {n}", hand: "Clicca “Riscatta ricompensa” nella pagina delle missioni", stop: "Ferma", off: "Orbek non è aperto" },
+    ja: { wait: "受け取れる報酬: {n}件", more: "ほか{n}件", soon: "{q} – あと{t}で失効", min: "{n}分", hour: "{n}時間", claim: "すべて受け取る", claim1: "受け取る", later: "あとで", busy: "報酬を受け取り中: {i}/{n}", got: "受け取った報酬: {n}件", hand: "クエストページで「報酬を受け取る」を押してください", stop: "停止", off: "Orbekが起動していません" },
+    pt_BR: { wait: "Recompensas para resgatar: {n}", more: "e mais {n}", soon: "{q} – expira em {t}", min: "{n} min", hour: "{n} h", claim: "Resgatar tudo", claim1: "Resgatar", later: "Depois", busy: "Resgatando recompensas: {i} de {n}", got: "Recompensas resgatadas: {n}", hand: "Clique em “Resgatar recompensa” na página de missões", stop: "Parar", off: "O Orbek não está aberto" },
+    ru: { wait: "Наград можно забрать: {n}", more: "и ещё {n}", soon: "{q} – пропадёт через {t}", min: "{n} мин", hour: "{n} ч", claim: "Забрать всё", claim1: "Забрать", later: "Позже", busy: "Забираю награды: {i} из {n}", got: "Получено наград: {n}", hand: "Нажми «Получить награду» на странице заданий", stop: "Стоп", off: "Orbek не запущен" },
+    tr: { wait: "Alınacak ödül: {n}", more: "ve {n} tane daha", soon: "{q} – {t} içinde kaybolur", min: "{n} dk", hour: "{n} sa", claim: "Hepsini al", claim1: "Al", later: "Sonra", busy: "Ödüller alınıyor: {i}/{n}", got: "Alınan ödül: {n}", hand: "Görevler sayfasında “Ödülü al”a tıkla", stop: "Durdur", off: "Orbek açık değil" },
+    uk: { wait: "Нагород можна забрати: {n}", more: "і ще {n}", soon: "{q} – пропаде через {t}", min: "{n} хв", hour: "{n} год", claim: "Забрати все", claim1: "Забрати", later: "Пізніше", busy: "Забираю нагороди: {i} з {n}", got: "Отримано нагород: {n}", hand: "Натисни «Отримати нагороду» на сторінці завдань", stop: "Стоп", off: "Orbek не запущено" },
+    zh_CN: { wait: "待领取奖励：{n}", more: "还有 {n} 个", soon: "{q} – {t}后过期", min: "{n} 分钟", hour: "{n} 小时", claim: "全部领取", claim1: "领取", later: "稍后", busy: "正在领取奖励：{i}/{n}", got: "已领取奖励：{n}", hand: "在任务页面点击“领取奖励”", stop: "停止", off: "Orbek 未运行" },
+  };
+  let lang = String(phoenix.storage.get("lang") || "en");
+  const t = (key, args) => (TEXT[lang] || TEXT.en)[key].replace(/\{(\w+)\}/g, (_, k) => String((args || {})[k]));
 
   // ---- Discord's API through Phoenix ----
   // An error with a reason Orbek explains in the panel (why, and what to do): rate | rateLong | enrollLock |
@@ -360,7 +380,7 @@
   }
   // claiming through the API (see the top): one by one with a pause, since many claims in a row bring a captcha;
   // at the first captcha the rest are left to your click on the Quests page, not tried again and again
-  let autoClick = true, claiming = false;
+  let autoClick = phoenix.storage.get("autoClick") !== false, claiming = false, claimAt = 0, claimOf = 0;
   const CLAIM_BODY = { platform: 0, location: 11, is_targeted: false, metadata_raw: null, metadata_sealed: null, traffic_metadata_raw: null, traffic_metadata_sealed: null };
   async function claimAll(ids) {
     if (claiming) return;
@@ -369,11 +389,12 @@
       .filter((q) => q && q.completedAt && !q.claimedAt && !(q.expiresAt && q.expiresAt <= now));
     if (!list.length) { say("claimNone"); return; }
     if (!autoClick) { claimHint(list.length); return; }
-    claiming = true;
+    claiming = true; claimOf = list.length;
     let got = 0, hand = 0;
     try {
       for (let i = 0; i < list.length; i++) {
         const q = list[i];
+        claimAt = i + 1; popup();
         if (i) await sleep(5000 + Math.random() * 3000);
         try {
           await api("POST", `/quests/${q.id}/claim-reward`, Object.assign({}, CLAIM_BODY, claimExtra.get(q.id) || {}));
@@ -392,7 +413,8 @@
           if (e.status === 429) await sleep(Math.min(60, Number(b.retry_after) || 5) * 1000);
         }
       }
-    } finally { claiming = false; }
+    } finally { claiming = false; popup(); }
+    if (got) { try { phoenix.ui.toast(`Orbek: ${t("got", { n: got })}`); } catch (_) {} }
     if (got) lastLoad = Date.now() - refreshMs + 3000; // Discord's list (and Orbs) again in a moment
     if (hand) claimHint(hand);
     else say("claimAllDone");
@@ -403,25 +425,117 @@
     if (Date.now() - toldClaim < 5000) return;
     toldClaim = Date.now();
     try {
-      phoenix.ui.notify({ title: "Orbek", body: n > 1 ? `${n} rewards to claim – click "Claim reward" on the Quests page` : `Click "Claim reward" on the Quests page`, durationMs: 8000, onPress: openQuests });
-    } catch (_) { phoenix.ui.toast("Orbek: Quests page → Claim reward"); }
+      phoenix.ui.notify({ title: n > 1 ? `Orbek · ${t("wait", { n })}` : "Orbek", body: t("hand"), durationMs: 8000, onPress: openQuests });
+    } catch (_) { try { phoenix.ui.toast(`Orbek: ${t("hand")}`); } catch (__) {} }
     openQuests();
   }
 
-  // rewards waiting: a notice when new ones come (Orbek's popup settings: new / min)
-  const told = new Set();
-  let pop = { new: true, min: 0 }, dismissNote = null;
-  function rewardsNotice() {
+  // ---- Orbek's own popup: rewards waiting to be claimed (instead of Discord's quest card) ----
+  // The same rules as in the Vencord plugin (claimToast in ../index.tsx): new / every / min / exp.
+  let barSwap = phoenix.storage.get("questBar") !== false; // Orbek's setting, kept for the next start of Discord
+  let pop = { new: true, every: 0, min: 0, exp: true, expHours: 24 };
+  const popPut = new Set(); // what the popup was put away with: quest ids, and "exp:<id>" for ending ones
+  let popLaterAt = 0, popPanel = null, popSig = "", popNote = null;
+  const popAt = () => { const p = phoenix.storage.get("popAt"); return p && isFinite(p.x) && isFinite(p.y) ? p : { x: 99999, y: 92 }; }; // the right edge: Sunbird keeps a panel inside the window
+  function popShut() {
+    const p = popPanel, n = popNote;
+    popPanel = null; popNote = null; popSig = "";
+    try { if (p) p.close(); } catch (_) {}
+    try { if (n) n(); } catch (_) {}
+  }
+  function leftText(ms) {
+    const h = Math.floor(ms / 3_600_000);
+    return h >= 1 ? t("hour", { n: h }) : t("min", { n: Math.max(1, Math.round(ms / 60_000)) });
+  }
+  function popup() {
     const now = Date.now();
     const list = [...known.values()].filter((q) => q.completedAt && !q.claimedAt && !(q.expiresAt && q.expiresAt <= now));
-    const fresh = list.filter((q) => !told.has(q.id));
-    if (!pop.new || !fresh.length || list.length < Math.max(1, pop.min)) return;
-    for (const q of list) told.add(q.id);
+    if (!alive || !barSwap || (!claiming && !list.length)) { popShut(); return; }
+    if (claiming) { // a round started here, in Orbek or in its tray: only an open popup follows it
+      if (popPanel) popDraw("busy" + claimAt, `🎁 ${t("busy", { i: claimAt, n: claimOf })}`, [{ type: "text", text: list.slice(0, 3).map((q) => q.name).join("\n") }], []);
+      return;
+    }
+    const soon = list.filter((q) => q.expiresAt && q.expiresAt - now <= pop.expHours * 3_600_000).sort((a, b) => a.expiresAt - b.expiresAt);
+    if (!popPanel && !popNote) {
+      const urgent = pop.exp && soon.some((q) => !popPut.has("exp:" + q.id));
+      const enough = list.length >= Math.max(1, pop.min);
+      const fresh = pop.new && list.some((q) => !popPut.has(q.id));
+      const due = pop.every > 0 && now - popLaterAt >= pop.every * 60_000;
+      if (!urgent && !(enough && (fresh || due))) return;
+    }
     const orbsSum = list.reduce((a, q) => a + q.rewards.reduce((b, r) => b + (r.orbs || 0), 0), 0);
+    const lines = list.slice(0, 3).map((q) => {
+      const r = q.rewards[0] || {}, what = r.orbs ? `${r.orbs} Orbs` : r.name || "";
+      return what ? `${q.name} · ${what}` : q.name;
+    });
+    if (list.length > 3) lines.push(t("more", { n: list.length - 3 }));
+    const sections = [{ type: "text", text: lines.join("\n") }];
+    if (pop.exp && soon.length) sections.push({ type: "text", text: `⏳ ${t("soon", { q: soon[0].name, t: leftText(soon[0].expiresAt - now) })}${soon.length > 1 ? ` (+${soon.length - 1})` : ""}` });
+    const later = () => {
+      for (const q of list) popPut.add(q.id);
+      for (const q of soon) popPut.add("exp:" + q.id);
+      popLaterAt = Date.now();
+      popShut();
+    };
+    sections.push({ type: "buttons", buttons: [
+      { label: t(list.length > 1 ? "claim" : "claim1"), primary: true, onPress: () => { if (!autoClick) later(); claimAll(list.map((q) => q.id)).catch((e) => warn("claim:", errText(e))); } },
+      { label: t("later"), onPress: later },
+    ] });
+    popDraw(list.map((q) => q.id).join() + JSON.stringify(sections), `🎁 ${t("wait", { n: list.length })}`, sections, orbsSum ? [{ type: "badge", text: `+${orbsSum} Orbs` }] : [], later);
+  }
+  function popDraw(sig, title, sections, header, later) {
+    sig = title + sig;
+    if (sig === popSig) return;
+    popSig = sig;
+    popLater = later || (() => {});
     try {
-      if (dismissNote) dismissNote(); // one notice with the current count, not one per reward
-      dismissNote = phoenix.ui.notify({ title: "Orbek 🎁", body: `${list.length} reward${list.length > 1 ? "s" : ""} to claim${orbsSum ? ` · +${orbsSum} Orbs` : ""}`, durationMs: 0, onPress: openQuests });
-    } catch (_) {}
+      if (popPanel) {
+        if (popPanel.update({ title, sections })) { popPanel.setHeader(header); return; }
+        popPanel = null;
+      }
+      if (typeof phoenix.ui.showFloatingPanel !== "function") throw new Error("no floating panels");
+      const at = popAt();
+      popPanel = phoenix.ui.showFloatingPanel({
+        title, sections, header, x: at.x, y: at.y, width: 340, maxHeight: "fit", minimizable: false, closable: true,
+        onClose: () => { popPanel = null; popLater(); },
+        onMove: (x, y) => { phoenix.storage.set("popAt", { x, y }); },
+      });
+    } catch (e) { // an older Sunbird: its notice in the corner, as before
+      popPanel = null;
+      if (popNote) return;
+      warn("no popup on this build:", errText(e));
+      try { popNote = phoenix.ui.notify({ title: `Orbek · ${title}`, body: sections[0].text.split("\n")[0], durationMs: 0, onPress: () => { popLater(); openQuests(); } }) || (() => {}); } catch (_) { popNote = () => {}; }
+    }
+  }
+  let popLater = () => {};
+
+  // ---- Discord's quest card above your account ----
+  // Discord leaves the card out for a quest whose user_status says it was dismissed there (dismissed_quest_content,
+  // bit 1 = the quest bar), also when the quest is done and its reward waits. That bit is set in what Discord reads
+  // here, on this computer only: nothing is sent, the Quests page and the account stay as they are. The card Discord
+  // picks as an ad (/quests/decision for the account panel, placement 1) gets "nothing to show".
+  const QUEST_BAR = 2;
+  function dismissBar(v, depth) {
+    if (!v || typeof v !== "object" || depth > 4) return false;
+    if (Array.isArray(v)) { let any = false; for (const x of v) if (dismissBar(x, depth + 1)) any = true; return any; }
+    if (typeof v.dismissed_quest_content === "number" || ("quest_id" in v && "enrolled_at" in v)) {
+      if (v.dismissed_quest_content & QUEST_BAR) return false;
+      v.dismissed_quest_content |= QUEST_BAR;
+      return true;
+    }
+    let any = false;
+    for (const k of ["quests", "quest", "user_status", "quest_user_status"]) if (dismissBar(v[k], depth + 1)) any = true;
+    return any;
+  }
+  // a reply of Discord's quest API for the client: the changed one, or nothing when there is nothing to change
+  function hideBar(path, data) {
+    if (!barSwap || !data || typeof data !== "object") return undefined;
+    if (/^\/quests\/decision\b/.test(path) && /[?&]placement=1(&|$)/.test(path)) {
+      let any = false;
+      for (const k of ["quest", "creative"]) if (data[k]) { data[k] = null; any = true; }
+      return any ? { body: data } : undefined;
+    }
+    return dismissBar(data, 0) ? { body: data } : undefined;
   }
 
   async function doCmd(c) {
@@ -581,6 +695,7 @@
     } catch (_) { return null; }
   }
 
+  const started = Date.now();
   let alive = true, lastOk = 0;
   async function tick() {
     if (!lastLoad || Date.now() - lastLoad > refreshMs) loadSoon(); // never waited for
@@ -599,18 +714,20 @@
       const res = JSON.parse(raw);
       autoAllowed = !!res.auto;
       if (Number(res.refresh) >= 1) refreshMs = Number(res.refresh) * 60_000;
-      if (res.pop) pop = { new: res.pop.new !== false, min: Math.max(0, Number(res.pop.min) || 0) };
+      if (res.pop) pop = { new: res.pop.new !== false, every: Math.max(0, Number(res.pop.every) || 0), min: Math.max(0, Number(res.pop.min) || 0), exp: res.pop.exp !== false, expHours: Math.max(1, Number(res.pop.expHours) || 24) };
+      if (res.lang && res.lang !== lang) { lang = String(res.lang); phoenix.storage.set("lang", lang); panelSig = ""; }
+      if ((res.questBar !== false) !== barSwap) { barSwap = !barSwap; phoenix.storage.set("questBar", barSwap); } // the card itself follows at Discord's next read of the quests
       maxParallel = Math.max(0, Number(res.parallel == null ? 1 : res.parallel));
-      autoClick = res.autoClick !== false;
+      if ((res.autoClick !== false) !== autoClick) { autoClick = !autoClick; phoenix.storage.set("autoClick", autoClick); }
       if (!autoAllowed && (runs.size || queue.length)) stopAll();
       for (const c of res.cmds || []) doCmd(c).catch((e) => warn(c.op, errText(e))); // a slow one must not hold up "Stop"
       badgeStep(res.badges).catch((e) => warn("badges", errText(e)));
-      if (res.questBar !== false) rewardsNotice();
     } else if (Date.now() - lastOk > 30_000) {
       if (runs.size || queue.length) stopAll(); // Orbek is gone: nothing is done blind
       if (badgeGo) { badgeGo = false; stopLive(); }
     }
     pump();
+    if (lastOk || Date.now() - started > 30_000) popup(); // with Orbek's settings; also when Orbek is not running
   }
   (async () => {
     await sleep(3000); // Phoenix's API answers once the app made a request of its own
@@ -621,27 +738,38 @@
     }
   })();
 
-  // Discord's own reads of the quest list (its Quests page): taken in as they come, no extra request
+  // Discord's own quest requests: the list (its Quests page) is taken in as it comes, no extra request; and the
+  // replies the quest card is drawn from go on without it (hideBar)
   try {
-    phoenix.discord.onResponse({ method: "GET", pathPrefix: "/quests/@me" }, (res) => {
+    phoenix.discord.onResponse({ pathPrefix: "/quests/" }, (res) => {
       try {
-        if (res.status < 200 || res.status >= 300) return;
+        if (res.status < 200 || res.status >= 300) return undefined;
         const data = res.json();
-        noteEnrollBlock(data);
-        const list = (data && data.quests) || (Array.isArray(data) ? data : null);
-        if (!list) return;
-        for (const q of readAll(list)) { const old = known.get(q.id); if (!old || !runs.has(q.id)) known.set(q.id, q); }
-        loaded = true;
-      } catch (e) { warn("quest list (Discord's):", errText(e)); }
+        if (String(res.method).toUpperCase() === "GET" && /^\/quests\/@me(\?|$)/.test(res.path)) {
+          noteEnrollBlock(data);
+          const list = (data && data.quests) || (Array.isArray(data) ? data : null);
+          if (list) {
+            for (const q of readAll(list)) { const old = known.get(q.id); if (!old || !runs.has(q.id)) known.set(q.id, q); }
+            loaded = true;
+          }
+        }
+        return hideBar(res.path, data);
+      } catch (e) { warn("quests (Discord's):", errText(e)); return undefined; }
     });
   } catch (e) { warn("no response hook on this build:", errText(e)); }
+  // progress and claims also come by themselves, without a request
+  try {
+    const sig = phoenix.gateway && phoenix.gateway.questsUserStatusUpdate;
+    if (sig) phoenix.hook(sig, { before: (p) => (barSwap && dismissBar(p, 0) ? p : undefined) });
+    else warn("no quest events on this build");
+  } catch (e) { warn("quest events:", errText(e)); }
 
   // ---- in Phoenix itself: a button to open Orbek, and while quests run a panel above your account ----
   async function openOrbek() {
     const b = bridge();
-    if (!b.key) { try { phoenix.ui.toast("Orbek is not running"); } catch (_) {} return; }
+    if (!b.key) { try { phoenix.ui.toast(t("off")); } catch (_) {} return; }
     try { await phoenix.fetch(`http://127.0.0.1:${b.port}/api/show`, { method: "POST", headers: { "X-Orbek-Key": b.key } }); }
-    catch (_) { try { phoenix.ui.toast("Orbek is not running"); } catch (__) {} }
+    catch (_) { try { phoenix.ui.toast(t("off")); } catch (__) {} }
   }
   let headerBtn = null, panel = null, panelSig = "";
   try { headerBtn = phoenix.ui.addHeaderButton({ icon: "res://ic_mana_quests_missions", label: "Orbek", onPress: () => { openOrbek(); } }); }
@@ -660,14 +788,14 @@
       const orbsN = q.rewards.reduce((a, x) => a + (x.orbs || 0), 0);
       const p = {
         title: q.name,
-        subtitle: [orbsN ? `${orbsN} Orbs` : (q.rewards[0] && q.rewards[0].name) || "", more ? `+${more} more` : ""].filter(Boolean).join("  ·  "),
+        subtitle: [orbsN ? `${orbsN} Orbs` : (q.rewards[0] && q.rewards[0].name) || "", more ? t("more", { n: more }) : ""].filter(Boolean).join("  ·  "),
         progress: { value: q.target ? Math.min(1, r.progress / q.target) : 0, start: timed ? clock(r.progress) : String(r.progress), end: timed ? clock(q.target) : String(q.target) },
-        buttons: [{ label: "Orbek", onPress: () => { openOrbek(); } }, { label: "Stop", onPress: () => { stopAll(); paintPanel(); } }],
+        buttons: [{ label: "Orbek", onPress: () => { openOrbek(); } }, { label: t("stop"), onPress: () => { stopAll(); paintPanel(); } }],
       };
       if (panel) panel.update(p); else panel = phoenix.ui.addUserPanel(p);
     } catch (e) { warn("no panel on this build:", errText(e)); panel = null; }
   }
 
-  phoenix.onUnload(() => { alive = false; stopAll(); badgeGo = false; stopLive(); try { panel && panel(); } catch (_) {} try { headerBtn && headerBtn(); } catch (_) {} });
+  phoenix.onUnload(() => { alive = false; popShut(); stopAll(); badgeGo = false; stopLive(); try { panel && panel(); } catch (_) {} try { headerBtn && headerBtn(); } catch (_) {} });
   log("Orbek " + PLUGIN_VERSION + " for Phoenix on");
 })();
