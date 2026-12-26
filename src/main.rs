@@ -38,6 +38,7 @@ fn main() {
 
     // An update comes up on the same port and with the same key, so an open panel simply carries on.
     let given = env("ORBEK_PORT").parse::<u16>().ok().filter(|p| *p > 0);
+    if let Some(p) = given.filter(|_| updated || moved) { server::drop_inherited(p) }
     let bind = |p: u16| TcpListener::bind(("127.0.0.1", p)).ok();
     let mut l = None;
     for (n, p) in given.into_iter().chain([PORT]).enumerate() {

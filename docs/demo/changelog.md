@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.2
+- 🔧 **The update window no longer freezes.** After an update an open Orbek window could stay on “Downloading… 0.1 MB” forever, although the new version was already running. Now it switches to the new version by itself.
+
 ## 0.7.1 (plugin 0.6.9)
 - ✨ **Orbek's popup in Discord Phoenix.** Rewards waiting to be claimed now show in a small window in the top right corner, with “Claim all” and “Later”, as in Discord with Vencord. It follows the same popup settings, speaks Orbek's language and stays where you drag it.
 - 🔧 **No more Discord quest card in Phoenix.** With “Orbek's popup instead of Discord's quest bar” on, the card above your account goes away, also for a finished quest. It is hidden only on this computer, and the Quests page works as before. After updating Orbek, click “Update plugin” in its panel; Phoenix restarts by itself.

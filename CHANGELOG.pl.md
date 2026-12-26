@@ -2,6 +2,9 @@
 
 Polskie opisy ostatnich wersji (okno „Co nowego” w Orbku). Pełna lista: CHANGELOG.md.
 
+## 0.7.2
+- 🔧 **Okno aktualizacji już się nie zacina.** Po aktualizacji otwarte okno Orbka potrafiło na zawsze zostać na „Pobieranie… 0.1 MB”, choć nowa wersja już działała. Teraz samo przechodzi na nową wersję.
+
 ## 0.7.1
 - ✨ **Okienko Orbka w Discord Phoenix.** Nagrody czekające na odebranie pokazują się w małym okienku w prawym górnym rogu, z przyciskami „Odbierz wszystko” i „Później”, tak jak w Discordzie z Vencordem. Działa według tych samych ustawień, mówi w języku Orbka i zostaje tam, gdzie je przeciągniesz.
 - 🔧 **Koniec z kartą zadań Discorda w Phoenixie.** Gdy włączone jest „Okienko Orbka zamiast paska zadań Discorda”, karta nad Twoim kontem znika, także przy ukończonym zadaniu. Znika tylko na tym komputerze, a strona zadań działa jak dotąd. Po aktualizacji Orbka kliknij w panelu „Zaktualizuj plugin”, a Phoenix sam uruchomi się ponownie.

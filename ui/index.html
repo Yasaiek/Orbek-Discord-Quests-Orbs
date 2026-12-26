@@ -843,7 +843,7 @@ const withIc = (n, text, cls) => { const b = el('span', cls); b.append(icon(n), 
 let DICT = {}, LANG = '', LOC = 'pl-PL';
 const LOCS = { pl: 'pl-PL', en: 'en-GB', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', it: 'it-IT', pt_BR: 'pt-BR', ru: 'ru-RU', uk: 'uk-UA', tr: 'tr-TR', ja: 'ja-JP', zh_CN: 'zh-CN' };
 const t = (k, v) => { let s = DICT[k] ?? k; if (v) for (const [a, b] of Object.entries(v)) s = s.split('{' + a + '}').join(b); return s; };
-const api = (path, body) => fetch(path, body ? { method: 'POST', headers: { 'X-Orbek-Key': KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { headers: { 'X-Orbek-Key': KEY } }).then((r) => r.json());
+const api = (path, body) => fetch(path, body ? { method: 'POST', headers: { 'X-Orbek-Key': KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { headers: { 'X-Orbek-Key': KEY }, signal: AbortSignal.timeout(10000) }).then((r) => r.json()); // no answer: asked again, never waited for forever
 const op = (o) => api('/api/op', o).then((r) => { setTimeout(tick, 250); return r; });
 
 // a dialog of our own (the browser's confirm() would say "127.0.0.1 says…")
