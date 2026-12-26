@@ -285,7 +285,7 @@
 "exp.titleUi": "Eine Belohnung verfällt gleich!",
 "set.clTitle": "Belohnungen abholen",
 "set.clickSelf": "„Belohnung abholen“ selbst drücken",
-"set.clickSelfHint": "Beim Abholen nacheinander drückt das Plugin „Belohnung abholen“. Zeigt Discord ein Captcha, löst du es – dann geht Orbek zur nächsten. In Phoenix holt Orbek über die Discord-API ab; will Discord ein Captcha, öffnet er die Quest-Seite.",
+"set.clickSelfHint": "Beim Abholen nacheinander drückt das Plugin „Belohnung abholen“. Zeigt Discord ein Captcha, löst du es – dann geht Orbek zur nächsten. In Phoenix holt Orbek über die Discord-API ab; will Discord ein Captcha, öffnet er die Quest-Seite: Du holst dort diese eine Belohnung ab und löst das Captcha, den Rest holt Orbek selbst.",
 "empty.noneT": "Gerade keine Quests",
 "empty.doneT": "Alles erledigt! 🎉",
 "empty.next": "Neue Quests erscheinen hier von selbst – Orbek schaut alle {t} bei Discord nach.",

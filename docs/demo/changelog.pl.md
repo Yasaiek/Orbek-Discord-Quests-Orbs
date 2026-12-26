@@ -2,6 +2,10 @@
 
 Polskie opisy ostatnich wersji (okno „Co nowego” w Orbku). Pełna lista: CHANGELOG.md.
 
+## 0.7.3
+- ✨ **Captcha nie przerywa już odbierania w Discord Phoenix.** Gdy Discord chce captchy, Orbek otwiera stronę zadań, a małe okienko mówi, którą nagrodę odebrać. Klikasz tam „Odbierz nagrodę” i rozwiązujesz captchę, a Orbek widzi, że nagroda wpadła, i sam odbiera resztę. Przy następnej captchy znowu na Ciebie czeka.
+- ⚡ **Pomiń albo zatrzymaj.** W tym samym okienku pominiesz nagrodę albo zakończysz odbieranie. Gdy Cię nie ma, Orbek czeka 10 minut i zostawia nagrody na później. Po aktualizacji Orbka kliknij w panelu „Zaktualizuj plugin”, a Phoenix sam uruchomi się ponownie.
+
 ## 0.7.2
 - 🔧 **Okno aktualizacji już się nie zacina.** Po aktualizacji otwarte okno Orbka potrafiło na zawsze zostać na „Pobieranie… 0.1 MB”, choć nowa wersja już działała. Teraz samo przechodzi na nową wersję.
 

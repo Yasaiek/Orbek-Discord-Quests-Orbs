@@ -285,7 +285,7 @@
 "exp.titleUi": "Uma recompensa está para se perder!",
 "set.clTitle": "Resgate de recompensas",
 "set.clickSelf": "Apertar “Resgatar recompensa” sozinho",
-"set.clickSelfHint": "No resgate um a um, o plugin aperta “Resgatar recompensa”. Se o Discord mostrar captcha, você resolve – e o Orbek passa para a próxima. No Phoenix, o Orbek resgata pela API do Discord e, se o Discord pedir um captcha, abre a página de missões.",
+"set.clickSelfHint": "No resgate um a um, o plugin aperta “Resgatar recompensa”. Se o Discord mostrar captcha, você resolve – e o Orbek passa para a próxima. No Phoenix, o Orbek resgata pela API do Discord e, se o Discord pedir um captcha, abre a página de missões: você resgata essa recompensa lá e resolve o captcha, e o Orbek resgata o resto sozinho.",
 "empty.noneT": "Sem missões agora",
 "empty.doneT": "Tudo feito! 🎉",
 "empty.next": "As novas missões aparecem aqui sozinhas – o Orbek verifica o Discord a cada {t}.",

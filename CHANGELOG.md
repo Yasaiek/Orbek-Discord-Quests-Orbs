@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.3 (plugin 0.7.3)
+- ✨ **A captcha no longer stops claiming in Discord Phoenix.** When Discord wants a captcha, Orbek opens the Quests page and a small window says which reward to claim. You click “Claim reward” there and solve the captcha; Orbek sees the reward come and claims the rest by itself. At the next captcha it waits for you again.
+- ⚡ **Skip or stop.** The same window can skip that reward or end claiming. Without you, Orbek waits 10 minutes and leaves the rewards for later. After updating Orbek, click “Update plugin” in its panel; Phoenix restarts by itself.
+
 ## 0.7.2
 - 🔧 **The update window no longer freezes.** After an update an open Orbek window could stay on “Downloading… 0.1 MB” forever, although the new version was already running. Now it switches to the new version by itself.
 

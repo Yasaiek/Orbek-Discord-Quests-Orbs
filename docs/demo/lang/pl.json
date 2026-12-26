@@ -285,7 +285,7 @@
 "exp.titleUi": "Nagroda zaraz przepadnie!",
 "set.clTitle": "Odbieranie nagród",
 "set.clickSelf": "Klikaj „Odbierz nagrodę” samo",
-"set.clickSelfHint": "Przy odbieraniu po kolei plugin sam naciska „Odbierz nagrodę”. Jeśli Discord pokaże captchę, rozwiązujesz ją Ty – potem Orbek przechodzi do następnej. W Feniksie Orbek odbiera przez API Discorda, a gdy Discord zechce captchy, otwiera stronę zadań.",
+"set.clickSelfHint": "Przy odbieraniu po kolei plugin sam naciska „Odbierz nagrodę”. Jeśli Discord pokaże captchę, rozwiązujesz ją Ty – potem Orbek przechodzi do następnej. W Feniksie Orbek odbiera przez API Discorda, a gdy Discord zechce captchy, otwiera stronę zadań: odbierasz tam tę jedną nagrodę i rozwiązujesz captchę, a resztę Orbek odbiera sam.",
 "empty.noneT": "Brak zadań na teraz",
 "empty.doneT": "Wszystko zrobione! 🎉",
 "empty.next": "Nowe zadania pojawią się tutaj same – Orbek sprawdza Discorda co {t}.",

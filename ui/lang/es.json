@@ -285,7 +285,7 @@
 "exp.titleUi": "¡Una recompensa está por perderse!",
 "set.clTitle": "Reclamar recompensas",
 "set.clickSelf": "Pulsar «Reclamar recompensa» solo",
-"set.clickSelfHint": "Al reclamar una a una, el plugin pulsa «Reclamar recompensa». Si Discord muestra un captcha, lo resuelves tú y Orbek pasa a la siguiente. En Phoenix, Orbek reclama mediante la API de Discord y, si Discord pide un captcha, abre la página de misiones.",
+"set.clickSelfHint": "Al reclamar una a una, el plugin pulsa «Reclamar recompensa». Si Discord muestra un captcha, lo resuelves tú y Orbek pasa a la siguiente. En Phoenix, Orbek reclama mediante la API de Discord y, si Discord pide un captcha, abre la página de misiones: reclamas allí esa recompensa y resuelves el captcha, y Orbek reclama el resto solo.",
 "empty.noneT": "Ahora no hay misiones",
 "empty.doneT": "¡Todo hecho! 🎉",
 "empty.next": "Las misiones nuevas aparecerán aquí solas – Orbek revisa Discord cada {t}.",

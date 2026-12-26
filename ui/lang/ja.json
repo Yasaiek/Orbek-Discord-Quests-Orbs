@@ -285,7 +285,7 @@
 "exp.titleUi": "報酬がまもなく失われます！",
 "set.clTitle": "報酬の受け取り",
 "set.clickSelf": "「報酬を受け取る」を自動で押す",
-"set.clickSelfHint": "順番に受け取るとき、プラグインが「報酬を受け取る」を押します。DiscordがCAPTCHAを表示したらあなたが解き、その後Orbekが次に進みます。 Phoenix では Orbek が Discord の API で受け取り、CAPTCHA が必要な場合はクエストページを開きます。",
+"set.clickSelfHint": "順番に受け取るとき、プラグインが「報酬を受け取る」を押します。DiscordがCAPTCHAを表示したらあなたが解き、その後Orbekが次に進みます。 Phoenix では Orbek が Discord の API で受け取り、CAPTCHA が必要な場合はクエストページを開きます。そこでその報酬を受け取ってCAPTCHAを解くと、残りはOrbekが自動で受け取ります。",
 "empty.noneT": "現在クエストはありません",
 "empty.doneT": "すべて完了！🎉",
 "empty.next": "新しいクエストは自動でここに表示されます – Orbekは{t}ごとにDiscordを確認します。",

@@ -285,7 +285,7 @@
 "exp.titleUi": "Une récompense va être perdue !",
 "set.clTitle": "Récupérer les récompenses",
 "set.clickSelf": "Appuyer sur « Récupérer » tout seul",
-"set.clickSelfHint": "En récupérant une par une, le plugin appuie sur « Récupérer la récompense ». Si Discord affiche un captcha, tu le résous – puis Orbek passe à la suivante. Dans Phoenix, Orbek récupère via l'API de Discord ; si Discord demande un captcha, il ouvre la page des quêtes.",
+"set.clickSelfHint": "En récupérant une par une, le plugin appuie sur « Récupérer la récompense ». Si Discord affiche un captcha, tu le résous – puis Orbek passe à la suivante. Dans Phoenix, Orbek récupère via l'API de Discord ; si Discord demande un captcha, il ouvre la page des quêtes : tu y récupères cette récompense et résous le captcha, puis Orbek récupère le reste tout seul.",
 "empty.noneT": "Pas de quêtes pour l'instant",
 "empty.doneT": "Tout est fait ! 🎉",
 "empty.next": "Les nouvelles quêtes apparaîtront ici toutes seules – Orbek vérifie Discord toutes les {t}.",

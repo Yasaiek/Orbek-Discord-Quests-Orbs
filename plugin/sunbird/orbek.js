@@ -1,5 +1,5 @@
 // @description Orbek for Discord Phoenix: links Discord's Quests and Orbs with the Orbek app on this computer
-// @version 0.6.9
+// @version 0.7.3
 // @author Sówka (Yasaiek)
 // @permissions discord http gateway
 
@@ -16,8 +16,10 @@
 //              instead; Phoenix has no game list to add one to)
 //   stream     not on Phoenix yet: there is no stream to point the quest at
 //   claim      with Orbek's "click Claim reward by itself" on: POST /quests/<id>/claim-reward, one at a time with a
-//              pause. When Discord wants a captcha (a plugin cannot solve it) or refuses, the Quests page opens and
-//              you click there; with that setting off, always so.
+//              pause. When Discord wants a captcha, the Quests page opens: you claim that reward there and solve
+//              Discord's own captcha, Orbek waits, sees the reward come and claims the rest by itself. A plugin
+//              can neither press Discord's buttons nor show or solve a captcha here. With that setting off, or
+//              when Discord refuses, the Quests page opens and you click there.
 //   quest bar  Discord's quest card above your account is hidden while Orbek's popup takes its place ("gateway" is
 //              for this): see hideBar
 // Requests go through Phoenix's own HTTP client with its session; the account's token never reaches this code.
@@ -26,7 +28,7 @@
 (function () {
   "use strict";
 
-  const PLUGIN_VERSION = "0.6.9"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
+  const PLUGIN_VERSION = "0.7.3"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
   const CDN = "https://cdn.discordapp.com/";
   const VIDEO = ["WATCH_VIDEO", "WATCH_VIDEO_ON_MOBILE"];
   const TASK_ORDER = ["WATCH_VIDEO", "PLAY_ON_DESKTOP", "STREAM_ON_DESKTOP", "PLAY_ACTIVITY", "WATCH_VIDEO_ON_MOBILE"];
@@ -40,18 +42,18 @@
 
   // ---- the plugin's own texts, in Orbek's language ----
   const TEXT = {
-    en: { wait: "Rewards to claim: {n}", more: "+{n} more", soon: "{q} – lost in {t}", min: "{n} min", hour: "{n} h", claim: "Claim all", claim1: "Claim", later: "Later", busy: "Claiming rewards: {i} of {n}", got: "Rewards claimed: {n}", hand: "Click “Claim reward” on the Quests page", stop: "Stop", off: "Orbek is not running" },
-    pl: { wait: "Nagrody do odebrania: {n}", more: "i jeszcze {n}", soon: "{q} – przepada za {t}", min: "{n} min", hour: "{n} h", claim: "Odbierz wszystko", claim1: "Odbierz", later: "Później", busy: "Odbieram nagrody: {i} z {n}", got: "Odebrane nagrody: {n}", hand: "Kliknij „Odbierz nagrodę” na stronie zadań", stop: "Zatrzymaj", off: "Orbek nie jest włączony" },
-    de: { wait: "Abholbereite Belohnungen: {n}", more: "+{n} weitere", soon: "{q} – verfällt in {t}", min: "{n} Min.", hour: "{n} h", claim: "Alle abholen", claim1: "Abholen", later: "Später", busy: "Belohnungen werden abgeholt: {i} von {n}", got: "Abgeholte Belohnungen: {n}", hand: "Klicke auf der Quest-Seite auf „Belohnung abholen“", stop: "Stopp", off: "Orbek läuft nicht" },
-    es: { wait: "Recompensas por reclamar: {n}", more: "y {n} más", soon: "{q} – se pierde en {t}", min: "{n} min", hour: "{n} h", claim: "Reclamar todo", claim1: "Reclamar", later: "Más tarde", busy: "Reclamando recompensas: {i} de {n}", got: "Recompensas reclamadas: {n}", hand: "Pulsa “Reclamar recompensa” en la página de misiones", stop: "Detener", off: "Orbek no está abierto" },
-    fr: { wait: "Récompenses à récupérer : {n}", more: "et {n} de plus", soon: "{q} – perdue dans {t}", min: "{n} min", hour: "{n} h", claim: "Tout récupérer", claim1: "Récupérer", later: "Plus tard", busy: "Récupération : {i} sur {n}", got: "Récompenses récupérées : {n}", hand: "Clique sur « Récupérer la récompense » sur la page des quêtes", stop: "Arrêter", off: "Orbek n'est pas lancé" },
-    it: { wait: "Ricompense da riscattare: {n}", more: "e altre {n}", soon: "{q} – scade tra {t}", min: "{n} min", hour: "{n} h", claim: "Riscatta tutto", claim1: "Riscatta", later: "Più tardi", busy: "Riscatto ricompense: {i} di {n}", got: "Ricompense riscattate: {n}", hand: "Clicca “Riscatta ricompensa” nella pagina delle missioni", stop: "Ferma", off: "Orbek non è aperto" },
-    ja: { wait: "受け取れる報酬: {n}件", more: "ほか{n}件", soon: "{q} – あと{t}で失効", min: "{n}分", hour: "{n}時間", claim: "すべて受け取る", claim1: "受け取る", later: "あとで", busy: "報酬を受け取り中: {i}/{n}", got: "受け取った報酬: {n}件", hand: "クエストページで「報酬を受け取る」を押してください", stop: "停止", off: "Orbekが起動していません" },
-    pt_BR: { wait: "Recompensas para resgatar: {n}", more: "e mais {n}", soon: "{q} – expira em {t}", min: "{n} min", hour: "{n} h", claim: "Resgatar tudo", claim1: "Resgatar", later: "Depois", busy: "Resgatando recompensas: {i} de {n}", got: "Recompensas resgatadas: {n}", hand: "Clique em “Resgatar recompensa” na página de missões", stop: "Parar", off: "O Orbek não está aberto" },
-    ru: { wait: "Наград можно забрать: {n}", more: "и ещё {n}", soon: "{q} – пропадёт через {t}", min: "{n} мин", hour: "{n} ч", claim: "Забрать всё", claim1: "Забрать", later: "Позже", busy: "Забираю награды: {i} из {n}", got: "Получено наград: {n}", hand: "Нажми «Получить награду» на странице заданий", stop: "Стоп", off: "Orbek не запущен" },
-    tr: { wait: "Alınacak ödül: {n}", more: "ve {n} tane daha", soon: "{q} – {t} içinde kaybolur", min: "{n} dk", hour: "{n} sa", claim: "Hepsini al", claim1: "Al", later: "Sonra", busy: "Ödüller alınıyor: {i}/{n}", got: "Alınan ödül: {n}", hand: "Görevler sayfasında “Ödülü al”a tıkla", stop: "Durdur", off: "Orbek açık değil" },
-    uk: { wait: "Нагород можна забрати: {n}", more: "і ще {n}", soon: "{q} – пропаде через {t}", min: "{n} хв", hour: "{n} год", claim: "Забрати все", claim1: "Забрати", later: "Пізніше", busy: "Забираю нагороди: {i} з {n}", got: "Отримано нагород: {n}", hand: "Натисни «Отримати нагороду» на сторінці завдань", stop: "Стоп", off: "Orbek не запущено" },
-    zh_CN: { wait: "待领取奖励：{n}", more: "还有 {n} 个", soon: "{q} – {t}后过期", min: "{n} 分钟", hour: "{n} 小时", claim: "全部领取", claim1: "领取", later: "稍后", busy: "正在领取奖励：{i}/{n}", got: "已领取奖励：{n}", hand: "在任务页面点击“领取奖励”", stop: "停止", off: "Orbek 未运行" },
+    en: { wait: "Rewards to claim: {n}", more: "+{n} more", soon: "{q} – lost in {t}", min: "{n} min", hour: "{n} h", claim: "Claim all", claim1: "Claim", later: "Later", busy: "Claiming rewards: {i} of {n}", got: "Rewards claimed: {n}", hand: "Click “Claim reward” on the Quests page", cap: "Captcha: reward {i} of {n}", capDo: "Click “Claim reward” at “{q}” and solve the captcha.", capRest: "Orbek will claim the rest by itself.", page: "Quests page", skip: "Skip", stop: "Stop", off: "Orbek is not running" },
+    pl: { wait: "Nagrody do odebrania: {n}", more: "i jeszcze {n}", soon: "{q} – przepada za {t}", min: "{n} min", hour: "{n} h", claim: "Odbierz wszystko", claim1: "Odbierz", later: "Później", busy: "Odbieram nagrody: {i} z {n}", got: "Odebrane nagrody: {n}", hand: "Kliknij „Odbierz nagrodę” na stronie zadań", cap: "Captcha: nagroda {i} z {n}", capDo: "Kliknij „Odbierz nagrodę” przy „{q}” i rozwiąż captchę.", capRest: "Resztę Orbek odbierze sam.", page: "Strona zadań", skip: "Pomiń", stop: "Zatrzymaj", off: "Orbek nie jest włączony" },
+    de: { wait: "Abholbereite Belohnungen: {n}", more: "+{n} weitere", soon: "{q} – verfällt in {t}", min: "{n} Min.", hour: "{n} h", claim: "Alle abholen", claim1: "Abholen", later: "Später", busy: "Belohnungen werden abgeholt: {i} von {n}", got: "Abgeholte Belohnungen: {n}", hand: "Klicke auf der Quest-Seite auf „Belohnung abholen“", cap: "Captcha: Belohnung {i} von {n}", capDo: "Klicke bei „{q}“ auf „Belohnung abholen“ und löse das Captcha.", capRest: "Den Rest holt Orbek selbst ab.", page: "Quest-Seite", skip: "Überspringen", stop: "Stopp", off: "Orbek läuft nicht" },
+    es: { wait: "Recompensas por reclamar: {n}", more: "y {n} más", soon: "{q} – se pierde en {t}", min: "{n} min", hour: "{n} h", claim: "Reclamar todo", claim1: "Reclamar", later: "Más tarde", busy: "Reclamando recompensas: {i} de {n}", got: "Recompensas reclamadas: {n}", hand: "Pulsa “Reclamar recompensa” en la página de misiones", cap: "Captcha: recompensa {i} de {n}", capDo: "Pulsa “Reclamar recompensa” en “{q}” y resuelve el captcha.", capRest: "Orbek reclamará el resto solo.", page: "Misiones", skip: "Omitir", stop: "Detener", off: "Orbek no está abierto" },
+    fr: { wait: "Récompenses à récupérer : {n}", more: "et {n} de plus", soon: "{q} – perdue dans {t}", min: "{n} min", hour: "{n} h", claim: "Tout récupérer", claim1: "Récupérer", later: "Plus tard", busy: "Récupération : {i} sur {n}", got: "Récompenses récupérées : {n}", hand: "Clique sur « Récupérer la récompense » sur la page des quêtes", cap: "Captcha : récompense {i} sur {n}", capDo: "Clique sur « Récupérer la récompense » pour « {q} » et résous le captcha.", capRest: "Orbek récupérera le reste tout seul.", page: "Page des quêtes", skip: "Passer", stop: "Arrêter", off: "Orbek n'est pas lancé" },
+    it: { wait: "Ricompense da riscattare: {n}", more: "e altre {n}", soon: "{q} – scade tra {t}", min: "{n} min", hour: "{n} h", claim: "Riscatta tutto", claim1: "Riscatta", later: "Più tardi", busy: "Riscatto ricompense: {i} di {n}", got: "Ricompense riscattate: {n}", hand: "Clicca “Riscatta ricompensa” nella pagina delle missioni", cap: "Captcha: ricompensa {i} di {n}", capDo: "Clicca “Riscatta ricompensa” su “{q}” e risolvi il captcha.", capRest: "Al resto pensa Orbek.", page: "Missioni", skip: "Salta", stop: "Ferma", off: "Orbek non è aperto" },
+    ja: { wait: "受け取れる報酬: {n}件", more: "ほか{n}件", soon: "{q} – あと{t}で失効", min: "{n}分", hour: "{n}時間", claim: "すべて受け取る", claim1: "受け取る", later: "あとで", busy: "報酬を受け取り中: {i}/{n}", got: "受け取った報酬: {n}件", hand: "クエストページで「報酬を受け取る」を押してください", cap: "CAPTCHA: 報酬 {i}/{n}", capDo: "「{q}」の「報酬を受け取る」を押して、CAPTCHAを解いてください。", capRest: "残りはOrbekが自動で受け取ります。", page: "クエストページ", skip: "スキップ", stop: "停止", off: "Orbekが起動していません" },
+    pt_BR: { wait: "Recompensas para resgatar: {n}", more: "e mais {n}", soon: "{q} – expira em {t}", min: "{n} min", hour: "{n} h", claim: "Resgatar tudo", claim1: "Resgatar", later: "Depois", busy: "Resgatando recompensas: {i} de {n}", got: "Recompensas resgatadas: {n}", hand: "Clique em “Resgatar recompensa” na página de missões", cap: "Captcha: recompensa {i} de {n}", capDo: "Clique em “Resgatar recompensa” em “{q}” e resolva o captcha.", capRest: "O Orbek resgata o resto sozinho.", page: "Missões", skip: "Pular", stop: "Parar", off: "O Orbek não está aberto" },
+    ru: { wait: "Наград можно забрать: {n}", more: "и ещё {n}", soon: "{q} – пропадёт через {t}", min: "{n} мин", hour: "{n} ч", claim: "Забрать всё", claim1: "Забрать", later: "Позже", busy: "Забираю награды: {i} из {n}", got: "Получено наград: {n}", hand: "Нажми «Получить награду» на странице заданий", cap: "Капча: награда {i} из {n}", capDo: "Нажми «Получить награду» у «{q}» и реши капчу.", capRest: "Остальные Orbek заберёт сам.", page: "Задания", skip: "Пропустить", stop: "Стоп", off: "Orbek не запущен" },
+    tr: { wait: "Alınacak ödül: {n}", more: "ve {n} tane daha", soon: "{q} – {t} içinde kaybolur", min: "{n} dk", hour: "{n} sa", claim: "Hepsini al", claim1: "Al", later: "Sonra", busy: "Ödüller alınıyor: {i}/{n}", got: "Alınan ödül: {n}", hand: "Görevler sayfasında “Ödülü al”a tıkla", cap: "Captcha: ödül {i}/{n}", capDo: "“{q}” için “Ödülü al”a tıkla ve captcha'yı çöz.", capRest: "Kalanları Orbek kendisi alır.", page: "Görevler", skip: "Atla", stop: "Durdur", off: "Orbek açık değil" },
+    uk: { wait: "Нагород можна забрати: {n}", more: "і ще {n}", soon: "{q} – пропаде через {t}", min: "{n} хв", hour: "{n} год", claim: "Забрати все", claim1: "Забрати", later: "Пізніше", busy: "Забираю нагороди: {i} з {n}", got: "Отримано нагород: {n}", hand: "Натисни «Отримати нагороду» на сторінці завдань", cap: "Капча: нагорода {i} з {n}", capDo: "Натисни «Отримати нагороду» біля «{q}» і розв'яжи капчу.", capRest: "Решту Orbek забере сам.", page: "Завдання", skip: "Пропустити", stop: "Стоп", off: "Orbek не запущено" },
+    zh_CN: { wait: "待领取奖励：{n}", more: "还有 {n} 个", soon: "{q} – {t}后过期", min: "{n} 分钟", hour: "{n} 小时", claim: "全部领取", claim1: "领取", later: "稍后", busy: "正在领取奖励：{i}/{n}", got: "已领取奖励：{n}", hand: "在任务页面点击“领取奖励”", cap: "验证码：奖励 {i}/{n}", capDo: "点击“{q}”的“领取奖励”并完成验证码。", capRest: "其余奖励由 Orbek 自动领取。", page: "任务页面", skip: "跳过", stop: "停止", off: "Orbek 未运行" },
   };
   let lang = String(phoenix.storage.get("lang") || "en");
   const t = (key, args) => (TEXT[lang] || TEXT.en)[key].replace(/\{(\w+)\}/g, (_, k) => String((args || {})[k]));
@@ -378,46 +380,94 @@
   function openQuests() {
     try { phoenix.ui.openUrl && phoenix.ui.openUrl("discord://-/quest-home"); } catch (e) { warn("open quests:", errText(e)); }
   }
-  // claiming through the API (see the top): one by one with a pause, since many claims in a row bring a captcha;
-  // at the first captcha the rest are left to your click on the Quests page, not tried again and again
+  // claiming through the API (see the top): one by one with a pause, since many claims in a row bring a captcha.
+  // At a captcha the round waits for the person: that reward is claimed on the Quests page, and once it comes (seen in
+  // Discord's own reply, its event or its list) the round goes on. Nothing is sent to Discord while it waits.
   let autoClick = phoenix.storage.get("autoClick") !== false, claiming = false, claimAt = 0, claimOf = 0;
+  const HAND_WAIT = 10 * 60_000; // nobody there: the round ends, the rewards stay in the popup
+  let hand = null; // the captcha being waited for: { q, rest, hidden, skip, stop }
+  const claimedNow = new Set(); // claimed since the plugin started, by Orbek or by hand
+  const isClaimed = (id) => claimedNow.has(id) || !!(known.get(id) || {}).claimedAt;
+  function markClaimed(id) {
+    const q = known.get(id);
+    if (claimedNow.has(id)) return;
+    claimedNow.add(id);
+    if (!q || q.claimedAt) return;
+    known.set(id, Object.assign({}, q, { claimedAt: Date.now() }));
+    say("claimed", q);
+  }
+  // a quest status of Discord's that says the reward is out
+  function noteClaim(v) {
+    for (const u of [v, v && v.user_status, v && v.quest_user_status]) if (u && u.quest_id && u.claimed_at) markClaimed(String(u.quest_id));
+  }
   const CLAIM_BODY = { platform: 0, location: 11, is_targeted: false, metadata_raw: null, metadata_sealed: null, traffic_metadata_raw: null, traffic_metadata_sealed: null };
+  // the reward came → "ok"; another one of the round came (the captcha was solved there) → "other"; skip | stop | late
+  async function waitHand(q, list) {
+    const left = () => list.filter((x) => !isClaimed(x.id)).length, before = left();
+    const h = hand = { q, rest: before > 1, hidden: false, skip: false, stop: false }, until = Date.now() + HAND_WAIT;
+    try {
+      popShut(); // drawn anew, also when it was closed
+      popup(); openQuests();
+      for (;;) {
+        await sleep(700);
+        if (!alive || h.stop) return "stop";
+        if (isClaimed(q.id)) return "ok";
+        if (left() < before) return "other";
+        if (h.skip || (q.expiresAt && q.expiresAt <= Date.now())) return "skip";
+        if (Date.now() > until) return "late";
+      }
+    } finally { hand = null; if (popNote) popShut(); popup(); }
+  }
   async function claimAll(ids) {
-    if (claiming) return;
+    if (claiming) { if (hand) { hand.hidden = false; popup(); openQuests(); } return; }
     const now = Date.now();
     const list = (ids && ids.length ? ids : [...known.keys()]).map((id) => known.get(id))
-      .filter((q) => q && q.completedAt && !q.claimedAt && !(q.expiresAt && q.expiresAt <= now));
+      .filter((q) => q && q.completedAt && !isClaimed(q.id) && !(q.expiresAt && q.expiresAt <= now));
     if (!list.length) { say("claimNone"); return; }
     if (!autoClick) { claimHint(list.length); return; }
     claiming = true; claimOf = list.length;
-    let got = 0, hand = 0;
+    let failed = 0, sent = false, away = [];
+    const asked = new Set(); // a captcha in the log once per reward
     try {
-      for (let i = 0; i < list.length; i++) {
+      for (let i = 0; i < list.length && alive;) {
         const q = list[i];
         claimAt = i + 1; popup();
-        if (i) await sleep(5000 + Math.random() * 3000);
+        if (sent) await sleep(5000 + Math.random() * 3000);
+        if (!alive) break;
+        if (isClaimed(q.id)) { i++; continue; } // by hand in the meantime
+        sent = true;
         try {
           await api("POST", `/quests/${q.id}/claim-reward`, Object.assign({}, CLAIM_BODY, claimExtra.get(q.id) || {}));
-          known.set(q.id, Object.assign({}, known.get(q.id) || q, { claimedAt: Date.now() }));
-          say("claimed", q);
-          got++;
+          markClaimed(q.id);
+          i++;
         } catch (e) {
           const b = e.body || {};
           if (b.captcha_sitekey || b.captcha_key || b.captcha_service) {
-            for (const r of list.slice(i)) say("claimHand", r); // a captcha: these by your click
-            hand += list.length - i;
-            break;
+            if (!asked.has(q.id)) { asked.add(q.id); say("claimHand", q); }
+            const how = await waitHand(q, list);
+            if (how === "other") continue; // this one again, after the usual pause
+            if (how === "stop") { away.push(...list.slice(i)); break; }
+            if (how === "late") break;
+            if (how === "skip") { say("claimSkip", q); away.push(q); }
+            i++;
+            continue;
           }
           say("claimFail", q, errText(e));
-          hand++;
+          failed++; i++;
           if (e.status === 429) await sleep(Math.min(60, Number(b.retry_after) || 5) * 1000);
         }
       }
-    } finally { claiming = false; popup(); }
+    } finally {
+      claiming = false;
+      away = away.filter((q) => !isClaimed(q.id));
+      if (away.length) putAway(away);
+      popup();
+    }
+    const got = list.filter((q) => isClaimed(q.id)).length;
     if (got) { try { phoenix.ui.toast(`Orbek: ${t("got", { n: got })}`); } catch (_) {} }
     if (got) lastLoad = Date.now() - refreshMs + 3000; // Discord's list (and Orbs) again in a moment
-    if (hand) claimHint(hand);
-    else say("claimAllDone");
+    if (failed) claimHint(failed);
+    else if (got === list.length) say("claimAllDone");
   }
 
   let toldClaim = 0;
@@ -447,9 +497,29 @@
     const h = Math.floor(ms / 3_600_000);
     return h >= 1 ? t("hour", { n: h }) : t("min", { n: Math.max(1, Math.round(ms / 60_000)) });
   }
+  // "Later" for these: the popup leaves them alone until its rules bring it back
+  function putAway(list) {
+    const now = Date.now();
+    for (const q of list) { popPut.add(q.id); if (q.expiresAt && q.expiresAt - now <= pop.expHours * 3_600_000) popPut.add("exp:" + q.id); }
+    popLaterAt = now;
+    popShut();
+  }
   function popup() {
     const now = Date.now();
-    const list = [...known.values()].filter((q) => q.completedAt && !q.claimedAt && !(q.expiresAt && q.expiresAt <= now));
+    if (alive && hand) { // a captcha: said also when the popup is off, the round waits for it (✕ hides it, the wait goes on)
+      const h = hand;
+      if (h.hidden) return;
+      popDraw("hand" + h.q.id, `🧩 ${t("cap", { i: claimAt, n: claimOf })}`, [
+        { type: "text", text: t("capDo", { q: h.q.name }) + (h.rest ? "\n" + t("capRest") : "") },
+        { type: "buttons", buttons: [
+          { label: t("page"), primary: true, onPress: openQuests },
+          { label: t("skip"), onPress: () => { h.skip = true; } },
+          { label: t("stop"), onPress: () => { h.stop = true; } },
+        ] },
+      ], [], () => { h.hidden = true; });
+      return;
+    }
+    const list = [...known.values()].filter((q) => q.completedAt && !isClaimed(q.id) && !(q.expiresAt && q.expiresAt <= now));
     if (!alive || !barSwap || (!claiming && !list.length)) { popShut(); return; }
     if (claiming) { // a round started here, in Orbek or in its tray: only an open popup follows it
       if (popPanel) popDraw("busy" + claimAt, `🎁 ${t("busy", { i: claimAt, n: claimOf })}`, [{ type: "text", text: list.slice(0, 3).map((q) => q.name).join("\n") }], []);
@@ -471,12 +541,7 @@
     if (list.length > 3) lines.push(t("more", { n: list.length - 3 }));
     const sections = [{ type: "text", text: lines.join("\n") }];
     if (pop.exp && soon.length) sections.push({ type: "text", text: `⏳ ${t("soon", { q: soon[0].name, t: leftText(soon[0].expiresAt - now) })}${soon.length > 1 ? ` (+${soon.length - 1})` : ""}` });
-    const later = () => {
-      for (const q of list) popPut.add(q.id);
-      for (const q of soon) popPut.add("exp:" + q.id);
-      popLaterAt = Date.now();
-      popShut();
-    };
+    const later = () => putAway(list);
     sections.push({ type: "buttons", buttons: [
       { label: t(list.length > 1 ? "claim" : "claim1"), primary: true, onPress: () => { if (!autoClick) later(); claimAll(list.map((q) => q.id)).catch((e) => warn("claim:", errText(e))); } },
       { label: t("later"), onPress: later },
@@ -497,7 +562,7 @@
       const at = popAt();
       popPanel = phoenix.ui.showFloatingPanel({
         title, sections, header, x: at.x, y: at.y, width: 340, maxHeight: "fit", minimizable: false, closable: true,
-        onClose: () => { popPanel = null; popLater(); },
+        onClose: () => { popPanel = null; popSig = ""; popLater(); },
         onMove: (x, y) => { phoenix.storage.set("popAt", { x, y }); },
       });
     } catch (e) { // an older Sunbird: its notice in the corner, as before
@@ -753,6 +818,9 @@
             loaded = true;
           }
         }
+        const c = /^\/quests\/(\d+)\/claim-reward(\?|$)/.exec(res.path); // a reward claimed by hand
+        if (c && data && !(Array.isArray(data.errors) && data.errors.length)) markClaimed(c[1]);
+        else noteClaim(data);
         return hideBar(res.path, data);
       } catch (e) { warn("quests (Discord's):", errText(e)); return undefined; }
     });
@@ -760,7 +828,7 @@
   // progress and claims also come by themselves, without a request
   try {
     const sig = phoenix.gateway && phoenix.gateway.questsUserStatusUpdate;
-    if (sig) phoenix.hook(sig, { before: (p) => (barSwap && dismissBar(p, 0) ? p : undefined) });
+    if (sig) phoenix.hook(sig, { before: (p) => { try { noteClaim(p); } catch (_) {} return barSwap && dismissBar(p, 0) ? p : undefined; } });
     else warn("no quest events on this build");
   } catch (e) { warn("quest events:", errText(e)); }
 

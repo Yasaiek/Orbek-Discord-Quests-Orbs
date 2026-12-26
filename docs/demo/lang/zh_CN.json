@@ -285,7 +285,7 @@
 "exp.titleUi": "奖励即将失效！",
 "set.clTitle": "领取奖励",
 "set.clickSelf": "自动点击“领取奖励”",
-"set.clickSelfHint": "逐个领取时，插件会自己点击“领取奖励”。如果 Discord 显示验证码，由你来完成——之后 Orbek 会进入下一个。 在 Phoenix 中，Orbek 通过 Discord API 领取；如果 Discord 需要验证码，会打开任务页面。",
+"set.clickSelfHint": "逐个领取时，插件会自己点击“领取奖励”。如果 Discord 显示验证码，由你来完成——之后 Orbek 会进入下一个。 在 Phoenix 中，Orbek 通过 Discord API 领取；如果 Discord 需要验证码，会打开任务页面：你在那里领取该奖励并完成验证码，其余由 Orbek 自动领取。",
 "empty.noneT": "暂时没有任务",
 "empty.doneT": "全部完成！🎉",
 "empty.next": "新任务会自动出现在这里——Orbek 每 {t} 检查一次 Discord。",

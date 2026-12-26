@@ -285,7 +285,7 @@
 "exp.titleUi": "A reward is about to be lost!",
 "set.clTitle": "Claiming rewards",
 "set.clickSelf": "Press “Claim reward” by itself",
-"set.clickSelfHint": "When claiming one by one, the plugin presses “Claim reward”. If Discord shows a captcha, you solve it – then Orbek goes on to the next one. In Phoenix, Orbek claims through Discord's API, and when Discord wants a captcha it opens the Quests page.",
+"set.clickSelfHint": "When claiming one by one, the plugin presses “Claim reward”. If Discord shows a captcha, you solve it – then Orbek goes on to the next one. In Phoenix, Orbek claims through Discord's API, and when Discord wants a captcha it opens the Quests page: claim that reward there and solve the captcha, and Orbek claims the rest by itself.",
 "empty.noneT": "No quests right now",
 "empty.doneT": "All done! 🎉",
 "empty.next": "New quests will show up here by themselves – Orbek checks Discord every {t}.",

@@ -285,7 +285,7 @@
 "exp.titleUi": "Bir ödül kaybolmak üzere!",
 "set.clTitle": "Ödül alma",
 "set.clickSelf": "“Ödülü al”a kendisi bassın",
-"set.clickSelfHint": "Tek tek alırken eklenti “Ödülü al”a kendisi basar. Discord captcha gösterirse sen çözersin – sonra Orbek sıradakine geçer. Phoenix'te Orbek ödülleri Discord API'si üzerinden alır; Discord captcha isterse görevler sayfasını açar.",
+"set.clickSelfHint": "Tek tek alırken eklenti “Ödülü al”a kendisi basar. Discord captcha gösterirse sen çözersin – sonra Orbek sıradakine geçer. Phoenix'te Orbek ödülleri Discord API'si üzerinden alır; Discord captcha isterse görevler sayfasını açar: o ödülü orada alıp captcha'yı çözersin, kalanları Orbek kendisi alır.",
 "empty.noneT": "Şu an görev yok",
 "empty.doneT": "Hepsi tamam! 🎉",
 "empty.next": "Yeni görevler buraya kendiliğinden gelir – Orbek Discord'u her {t} kontrol eder.",
