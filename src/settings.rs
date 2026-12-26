@@ -55,6 +55,7 @@ pub struct Settings {
     pub orb_glyph: String,        // the small white sign
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub orb_tiles: BTreeMap<String, String>, // Orbs amount → Discord's tile for it (learnt by the plugin)
+    pub home_layout: String,      // the main page's tiles: order, widths, hidden ones (JSON, the panel's own; "" = as built)
     pub ambient: String,          // themes and atmosphere (JSON, the panel's own)
     pub perf: String,             // the performance switches (JSON, the panel's own)
     // Badges (Discord's Game Variety and Game Time profile badges): off until the user turns them on, and only
@@ -155,6 +156,7 @@ impl Settings {
             "popEveryOn" => self.pop_every_on = on,
             "popEvery" => within(&mut self.pop_every, v, 1, 43200),
             "popMin" => within(&mut self.pop_min, v, 0, 50),
+            "homeLayout" => if let Some(x) = v.as_str().filter(|x| x.len() < 1000) { self.home_layout = x.into() },
             "ambient" => if let Some(x) = v.as_str().filter(|x| x.len() < 2000) { self.ambient = x.into() },
             "perf" => if let Some(x) = v.as_str().filter(|x| x.len() < 1000) { self.perf = x.into() },
             "expiryWarn" => self.expiry_warn = on,

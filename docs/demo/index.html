@@ -57,14 +57,45 @@ h2 { font: 650 17px var(--display); margin: 22px 0 10px; }
 .head { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
 .head .grow { flex: 1; min-width: 260px; }
 .orbs { display: flex; gap: 10px; }
-.kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 4px 0 18px; }
+/* the tiles: moved, widened, hidden and added back with "Edit"; whatever is in a row fills it */
+.kpis { --c: 5; display: flex; flex-wrap: wrap; gap: 12px; margin: 4px 0 18px; }
+.kpis > .w { flex: 1 1 calc((100% - (var(--c) - 1) * 12px) / var(--c) - .5px); }
+.kpis > .w[data-span="2"] { flex-basis: calc((100% - 12px) / 2 - .5px); } .kpis > .w[data-span="3"] { flex-basis: 100%; }
+.kpis > .w.off { display: none; }
+.hbtns { display: flex; gap: 8px; margin-bottom: 10px; } .hbtns [hidden] { display: none; } body.minimode .hbtns, body.minimode .addtray { display: none; }
+.hbtns .btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#boardAdd.has { box-shadow: 0 0 0 2px rgba(var(--a2-rgb),.45); }
+.kpis.editing > .w { animation: jiggle .26s ease-in-out infinite alternate; animation-delay: var(--jd, 0s); cursor: grab; user-select: none; will-change: transform; }
+.kpis.editing > .w[data-span="3"] { animation-name: jiggleBig; } .kpis.editing > .w:active { cursor: grabbing; }
+.kpis.editing > .w > .kh { padding-left: 26px; }
+@keyframes jiggle { from { transform: rotate(-.9deg); } to { transform: rotate(.9deg); } }
+@keyframes jiggleBig { from { transform: rotate(-.25deg); } to { transform: rotate(.25deg); } }
+.kpis > .w.dragging { opacity: .35; animation: none !important; transform: scale(.97); }
+.kpis.dragmode > .w, .perf-noanim .kpis.editing > .w { animation: none !important; }
+.kpis > .w.bye { animation: bye .22s ease-in forwards !important; }
+@keyframes bye { to { transform: scale(.4); opacity: 0; } }
+.w .wx, .w .wz { all: unset; position: absolute; z-index: 5; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font: 800 18px/1 var(--display); box-shadow: 0 4px 12px rgba(0,0,0,.5); animation: wpop .25s cubic-bezier(.3,1.6,.5,1); }
+.w .wx { top: 7px; left: 7px; color: #fff; background: linear-gradient(135deg, #ff6a6a, #e0344d); }
+.w .wz { bottom: 7px; right: 7px; background: linear-gradient(135deg, var(--a1), var(--a2)); }
+.w .wz svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.w .wx:hover, .w .wz:hover { transform: scale(1.12); }
+@keyframes wpop { from { transform: scale(0); } }
+.addtray { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; margin: 4px 0 14px; border-radius: 14px; border: 1px dashed rgba(255,255,255,.16); background: rgba(255,255,255,.02); color: var(--sub); font-size: 13px; } .addtray[hidden] { display: none; }
+.chipadd { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 7px; border-radius: 11px; font: 600 13px var(--display); color: var(--text); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); transition: transform .15s, background .15s; }
+.chipadd:hover { transform: translateY(-2px); background: rgba(255,255,255,.1); } .chipadd:focus-visible, .w .wx:focus-visible, .w .wz:focus-visible { outline: 2px solid var(--a2); outline-offset: 2px; }
+.chipadd b { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--a1), var(--a2)); font-size: 15px; }
+.chipadd.reset { margin-left: auto; padding: 6px 12px; color: var(--sub); }
 /* narrower window: the three Orb cards in one row, CPU and RAM below them (never one lonely card in a row) */
-@media (max-width: 1240px) { .kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); } .kpis > * { grid-column: span 2; } .kpis > :nth-child(n+4) { grid-column: span 3; } }
-@media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpis > *, .kpis > :nth-child(n+4) { grid-column: span 1; } .kpis > :first-child { grid-column: span 2; } }
+@media (max-width: 1240px) { .kpis { --c: 3; } .kpis[data-n="4"], .kpis[data-n="2"] { --c: 2; } }
+@media (max-width: 640px) { .kpis { --c: 2; } .kpis > .w.wide1 { flex-basis: 100%; } }
 .kpi { min-width: 0; }
 .kpi > b { flex-wrap: wrap; }
 .kpi .mm { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; min-width: 0; }
-.spkw { position: relative; height: 40px; }
+/* CPU and RAM: the chart next to the number, so these tiles are no taller than the others */
+.kpi.k-use, .kpi.k-ram { display: grid; grid-template-columns: minmax(84px, max-content) minmax(0, 1fr); column-gap: 10px; align-content: start; } .kpis > .kpi.off { display: none; }
+.kpi.k-use > .mm, .kpi.k-ram > .mm { display: contents; }
+.kpi .spkw { grid-area: 2 / 2; align-self: center; margin-right: 5px; } .kpi .mper { grid-area: 1 / 2; justify-self: end; align-self: center; } .kpi .mrow { grid-column: 1 / -1; min-height: 22px; }
+.spkw { position: relative; height: 32px; }
 .spkw .spk { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .spkw .spkdot { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--m2), 0 0 10px var(--m2); transition: top 1s ease-in-out; animation: spkBeat 2s ease-in-out infinite; }
 .spkw.glide .sa, .spkw.glide .sl { transition: d 1s ease-in-out; }
@@ -73,7 +104,7 @@ h2 { font: 650 17px var(--display); margin: 22px 0 10px; }
 .kpi .mc { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 7px; background: rgba(255,255,255,.06); white-space: nowrap; }
 .kpi .mc i { font-style: normal; font-size: 8px; color: var(--m2); }
 .kpi .mc strong { color: var(--text); font-weight: 650; }
-.kpi .mper { margin-left: auto; font-size: 11px; color: var(--dim); white-space: nowrap; }
+.kpi .mper { font-size: 11px; color: var(--dim); white-space: nowrap; }
 .kpi.k-use { --m1: #ffcc4d; --m2: #ff8a3d; }
 .kpi.k-ram { --m1: #29d3b4; --m2: #3a8bff; border-color: rgba(41,211,180,.26); background: linear-gradient(160deg, rgba(41,211,180,.12), rgba(41,211,180,.02)); } .kpi.k-ram::after { background: radial-gradient(circle, rgba(41,211,180,.22), transparent 70%); } .kpi.k-ram .kh { color: #8ff0dc; } .kpi.k-ram > b { color: #dcfff7; }
 .kpi { position: relative; overflow: hidden; border-radius: 16px; padding: 14px 16px 13px; border: 1px solid rgba(var(--a2-rgb),.22); background: linear-gradient(160deg, rgba(var(--a1-rgb),.16), rgba(var(--a2-rgb),.05)); }
@@ -589,13 +620,15 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
   <section class="page on" id="p-quests">
     <div class="head">
       <div class="grow"><h1 data-i="q.title"></h1><p class="lead" data-i="q.lead"></p></div>
+      <div class="hbtns"><button type="button" class="btn sm" id="boardAdd" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-i="board.add"></span></button><button type="button" class="btn sm" id="boardEdit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg><span data-i="board.edit"></span></button></div>
     </div>
-    <div class="kpis">
-      <div class="kpi k-have"><div class="kh"><span data-i="q.have"></span></div><b id="kHave">–</b><div class="ks" id="kHaveSub"></div></div>
-      <div class="kpi k-claim"><div class="kh"><i data-ic="gift"></i><span data-i="k.claim"></span></div><b id="kClaim">–</b><div class="ks" id="kClaimSub"></div></div>
-      <div class="kpi k-open"><div class="kh"><i data-ic="quests"></i><span data-i="k.open"></span></div><b id="kOpen">–</b><div class="ks" id="kOpenSub"></div></div>
-      <div class="kpi k-use" id="kUse"><div class="kh"><i data-ic="cpu"></i><span>CPU</span></div><b><span id="kCpu">–</span></b><div class="mm" id="kCpuMM"></div></div>
-      <div class="kpi k-ram" id="kRam"><div class="kh"><i data-ic="ram"></i><span>RAM</span></div><b><span id="kRamV">–</span></b><div class="mm" id="kRamMM"></div></div>
+    <div class="addtray" id="addTray" hidden></div>
+    <div class="kpis" id="board">
+      <div class="kpi k-have w" data-w="have"><div class="kh"><span data-i="q.have"></span></div><b id="kHave">–</b><div class="ks" id="kHaveSub"></div></div>
+      <div class="kpi k-claim w" data-w="claim"><div class="kh"><i data-ic="gift"></i><span data-i="k.claim"></span></div><b id="kClaim">–</b><div class="ks" id="kClaimSub"></div></div>
+      <div class="kpi k-open w" data-w="open"><div class="kh"><i data-ic="quests"></i><span data-i="k.open"></span></div><b id="kOpen">–</b><div class="ks" id="kOpenSub"></div></div>
+      <div class="kpi k-use w" id="kUse" data-w="cpu"><div class="kh"><i data-ic="cpu"></i><span>CPU</span></div><b><span id="kCpu">–</span></b><div class="mm" id="kCpuMM"></div></div>
+      <div class="kpi k-ram w" id="kRam" data-w="ram"><div class="kh"><i data-ic="ram"></i><span>RAM</span></div><b><span id="kRamV">–</span></b><div class="mm" id="kRamMM"></div></div>
     </div>
     <div class="setup" id="setupCard" hidden>
       <div class="grow"><h3><i data-ic="alert"></i><span data-i="setup.title"></span></h3><p data-i="setup.text"></p></div>
@@ -786,7 +819,7 @@ html.idle *, html.idle *::before, html.idle *::after { animation-play-state: pau
     </div>
   </section>
 </main>
-<script>window.ORBEK_VERSION = "0.7.5"; window.ORBEK_DEMO = true;</script>
+<script>window.ORBEK_VERSION = "0.7.6"; window.ORBEK_DEMO = true;</script>
 <script src="sim.js"></script>
 <script>
 const KEY = 'demo';
@@ -1291,7 +1324,7 @@ function tally(list) {
 function kindBadges(box, r, n) {
   box.textContent = '';
   const ics = { cosmetic: 'spark', ingame: 'game', code: 'gift', other: 'quests' };
-  for (const k of ['cosmetic', 'ingame', 'code', 'other']) if (r[k]) { const b = el('span', 'kb k-' + k); b.append(icon(ics[k]), el('b', '', r[k]), t('f.k.' + k)); box.append(b); }
+  for (const k of ['cosmetic', 'ingame', 'code', 'other']) if (r[k]) { const b = el('span', 'kb k-' + k); b.append(icon(ics[k]), el('b', '', r[k])); b.title = t('f.k.' + k); box.append(b); }
   box.append(el('span', 'kq', t('k.quests', { n })));
 }
 // a sparkline (area chart) of recent values, with min and max chips under it
@@ -1335,7 +1368,9 @@ function spark(box, hist, fmt, lo, hi, cls) {
   const pts = hist.length ? hist : [0];
   sparkDraw(box, hist, cls);
   let row = box.querySelector('.mrow'); if (!row) { row = el('div', 'mrow'); box.append(row); }
-  row.innerHTML = `<span class="mc"><i>▼</i>min <strong>${fmt(lo)}</strong></span><span class="mc"><i>▲</i>max <strong>${fmt(hi)}</strong></span><span class="mper">${Math.round(pts.length * 2 / 60) || '<1'} min</span>`;
+  row.innerHTML = `<span class="mc" title="min"><i>▼</i><strong>${fmt(lo)}</strong></span><span class="mc" title="max"><i>▲</i><strong>${fmt(hi)}</strong></span>`;
+  let per = box.querySelector('.mper'); if (!per) { per = el('span', 'mper'); box.append(per); }
+  per.textContent = (Math.round(pts.length * 2 / 60) || '<1') + ' min';
 }
 function renderKpis(orbIcon) {
   const big = (id, v) => { $(id).textContent = ''; $(id).append(orbIcon(), v); };
@@ -1350,6 +1385,96 @@ function renderKpis(orbIcon) {
   $('kRamV').textContent = mb(u.ram); spark($('kRamMM'), u.histRam || [], mb, u.ramMin || 0, u.ramMax || 0, 'ram');
   $('kUse').title = $('kRam').title = t('use.title') + ' – ' + t('use.hint') + ' · RAM ' + f(u.ramPct) + '% PC';
 }
+// ---------- the tiles as a board: move, widen, hide and add back (like a phone's home screen; the same as in Loorek) ----------
+const BOARD = { have: 'q.have', claim: 'k.claim', open: 'k.open', cpu: 'CPU', ram: 'RAM' }, SPANS = [1, 2, 3]; // small, half, the whole row
+const bname = (id) => BOARD[id].includes('.') ? t(BOARD[id]) : BOARD[id], tileOf = (id) => $('board').querySelector(`[data-w="${id}"]`);
+let layout = null, layoutSig = null, editing = false, layoutAt = 0;
+function readLayout() {
+  let saved = []; const out = [];
+  try { saved = JSON.parse(S.settings.homeLayout || '[]'); } catch (e) {}
+  for (const x of Array.isArray(saved) ? saved : []) if (x && Object.hasOwn(BOARD, x.id) && !out.some((o) => o.id === x.id)) out.push({ id: x.id, span: SPANS.includes(x.span) ? x.span : 1, off: !!x.off });
+  for (const id in BOARD) if (!out.some((o) => o.id === id)) out.push({ id, span: 1, off: false }); // tiles added in a newer version
+  return out;
+}
+const layoutText = () => { const v = JSON.stringify(layout), std = JSON.stringify(Object.keys(BOARD).map((id) => ({ id, span: 1, off: false }))); return v === std ? '' : v; };
+function saveLayout() { const v = layoutText(); if (v === layoutSig) return; layoutSig = v; layoutAt = Date.now(); op({ op: 'settings', patch: { homeLayout: v } }); }
+function applyLayout(animate) {
+  const board = $('board'), all = () => [...board.querySelectorAll(':scope > .w')], first = animate ? new Map(all().map((n) => [n, n.getBoundingClientRect()])) : null;
+  const on = layout.filter((x) => !x.off), odd = on.length % 2 === 1 && on.every((x) => x.span === 1);
+  board.dataset.n = on.every((x) => x.span === 1) ? on.length : 0;
+  for (const x of layout) { const n = tileOf(x.id); n.dataset.span = x.span; n.classList.toggle('off', x.off); n.classList.toggle('wide1', odd && x === on[0]); }
+  if (all().map((n) => n.dataset.w).join() !== layout.map((x) => x.id).join()) for (const x of layout) board.append(tileOf(x.id));
+  if (!first) return;
+  // the tiles glide from where they were to where they land
+  for (const n of all()) if (n._flip) { n._flip.cancel(); n._flip = null; }
+  if (document.documentElement.classList.contains('perf-noanim')) return;
+  for (const n of all()) {
+    const a = first.get(n), b = n.getBoundingClientRect(); if (!a.width || !b.width || n.classList.contains('dragging')) continue;
+    const dx = a.left - b.left, dy = a.top - b.top, sx = a.width / b.width, sy = a.height / b.height;
+    if (!dx && !dy && sx === 1 && sy === 1) continue;
+    n._flip = n.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, transformOrigin: 'top left' }, { transform: 'none', transformOrigin: 'top left' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.3,1)' });
+    n._flip.onfinish = () => { n._flip = null; };
+  }
+}
+const layoutDone = () => { applyLayout(true); saveLayout(); renderTray(); };
+function boardSync() { // the saved layout may have changed elsewhere; a state read before the save landed must not undo it
+  const sig = (S.settings && S.settings.homeLayout) || '';
+  if (!layout || (sig !== layoutSig && !editing && Date.now() - layoutAt > 4000)) { layout = readLayout(); layoutSig = sig; applyLayout(false); }
+}
+function setEditing(on) {
+  if (!layout) return;
+  editing = on;
+  const board = $('board'); board.classList.toggle('editing', on);
+  $('boardEdit').classList.toggle('pri', on); $('boardEdit').querySelector('span').textContent = t(on ? 'board.done' : 'board.edit');
+  $('boardAdd').hidden = !on; $('addTray').hidden = !on || !layout.some((x) => x.off);
+  board.querySelectorAll('.wx, .wz').forEach((b) => b.remove());
+  board.querySelectorAll(':scope > .w').forEach((n, i) => {
+    n.draggable = on; n.style.setProperty('--jd', (i % 4) * -0.11 + 's');
+    if (!on) return;
+    const it = () => layout.find((l) => l.id === n.dataset.w);
+    const x = el('button', 'wx', '−'); x.type = 'button'; x.title = t('board.remove');
+    x.onclick = () => { if (n.classList.contains('bye')) return; n.classList.add('bye'); setTimeout(() => { n.classList.remove('bye'); it().off = true; layoutDone(); $('addTray').hidden = !editing; }, 220); };
+    const z = el('button', 'wz'); z.type = 'button'; z.title = t('board.size'); z.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M3 12h18"/></svg>';
+    z.onclick = () => { it().span = it().span % 3 + 1; layoutDone(); };
+    n.append(x, z);
+  });
+  renderTray();
+}
+function renderTray() {
+  const box = $('addTray'), off = layout.filter((x) => x.off); box.textContent = '';
+  $('boardAdd').classList.toggle('has', off.length > 0);
+  if (!off.length) box.append(el('span', '', t('board.empty')));
+  for (const x of off) {
+    const b = el('button', 'chipadd'); b.type = 'button'; b.append(el('b', '', '+'), el('span', '', bname(x.id)));
+    b.onclick = () => { x.off = false; layout.splice(layout.indexOf(x), 1); layout.push(x); layoutDone(); };
+    box.append(b);
+  }
+  const r = el('button', 'chipadd reset', t('board.reset')); r.type = 'button';
+  r.onclick = () => { layout = Object.keys(BOARD).map((id) => ({ id, span: 1, off: false })); layoutDone(); };
+  box.append(r);
+}
+$('boardEdit').onclick = () => setEditing(!editing);
+$('boardAdd').onclick = () => { $('addTray').hidden = !$('addTray').hidden; };
+document.addEventListener('keydown', (e) => { if (editing && e.key === 'Escape') setEditing(false); });
+// dragging a tile: the others make room as it passes over them
+let dragW = null, dragAt = 0;
+$('board').addEventListener('dragstart', (e) => {
+  const n = e.target.closest && e.target.closest('.w'); if (!editing || !n) return;
+  dragW = n; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', n.dataset.w);
+  setTimeout(() => { if (dragW) { n.classList.add('dragging'); $('board').classList.add('dragmode'); } }, 0);
+});
+$('board').addEventListener('dragend', () => { if (!dragW) return; dragW.classList.remove('dragging'); dragW = null; $('board').classList.remove('dragmode'); saveLayout(); });
+$('board').addEventListener('drop', (e) => { if (dragW) e.preventDefault(); });
+$('board').addEventListener('dragover', (e) => {
+  if (!dragW) return; e.preventDefault();
+  // at most one move per 180 ms, and only when the place really changes (no flip-flopping between two tiles)
+  const now = performance.now(), over = e.target.closest && e.target.closest('.w'); if (now - dragAt < 180 || !over || over === dragW || over._flip) return;
+  const r = over.getBoundingClientRect(), sameRow = Math.abs(r.top - dragW.getBoundingClientRect().top) < 20;
+  const after = sameRow ? e.clientX > r.left + r.width / 2 : e.clientY > r.top + r.height / 2, a = layout.findIndex((x) => x.id === dragW.dataset.w);
+  let b = layout.findIndex((x) => x.id === over.dataset.w) + (after ? 1 : 0); if (b > a) b--;
+  if (b === a) return;
+  layout.splice(b, 0, layout.splice(a, 1)[0]); dragAt = now; applyLayout(true);
+});
 const vnum = (v) => (v || '0').split('.').map(Number).reduce((a, n) => a * 1000 + n, 0);
 
 // what to say when the list is empty: no Discord yet, loading, all done, nothing new, or only the filters
@@ -1917,7 +2042,7 @@ async function tick() {
     VER = S.version;
     renderUpdate(); renderPlugDialog(); if (!MINI && !askT) askT = setTimeout(() => { askT = 0; maybeAskPlugin(); }, 2500);
     await loadLang(S.lang || 'en');
-    render(); if (!MINI) { renderLog(); renderSettings(); renderSetup(); renderGuide(); if (window.ambSync) window.ambSync(); perfSync(); }
+    render(); if (!MINI) { renderLog(); renderSettings(); renderSetup(); renderGuide(); if (window.ambSync) window.ambSync(); perfSync(); boardSync(); }
   } catch (e) { $('conn').className = 'conn off'; if (S) renderUpdate(); }
   busy = false;
 }

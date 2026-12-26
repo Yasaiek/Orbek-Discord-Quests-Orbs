@@ -348,7 +348,7 @@ dependencies = [
 
 [[package]]
 name = "orbek"
-version = "0.7.5"
+version = "0.7.6"
 dependencies = [
  "include_dir",
  "native-tls",

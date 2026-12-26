@@ -230,7 +230,7 @@
 "f.g.only": "Só escolhidos",
 "f.g.except": "Todos menos escolhidos",
 "k.claim": "Para resgatar",
-"k.open": "Em missões não feitas",
+"k.open": "Para fazer",
 "k.quests": "missões: {n}",
 "k.haveSub": "Seu saldo no Discord",
 "set.refTitle": "Procurar novas missões",
@@ -566,5 +566,12 @@
 "bd.next": "Próximo: {name}",
 "bd.maxTier": "Nível máximo",
 "mini.back": "Janela completa",
-"L.claimLater": "%s: o Discord não aceita o resgate agora – tente de novo em %s (ou recarregue o Discord: Ctrl+R)."
+"L.claimLater": "%s: o Discord não aceita o resgate agora – tente de novo em %s (ou recarregue o Discord: Ctrl+R).",
+"board.edit": "Editar",
+"board.done": "Pronto",
+"board.add": "Adicionar bloco",
+"board.remove": "Remover o bloco",
+"board.size": "Mudar a largura",
+"board.empty": "Todos os blocos já estão visíveis.",
+"board.reset": "Restaurar o layout padrão"
 }

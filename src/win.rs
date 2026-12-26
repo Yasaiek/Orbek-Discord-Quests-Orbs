@@ -293,6 +293,14 @@ fn phoenix() -> Vec<u32> {
     usage::processes().into_iter().filter(|p| matches!(p.2.as_str(), "discord.exe" | "discordptb.exe" | "discordcanary.exe" | "discorddevelopment.exe"))
         .filter(|p| path(p.0).is_some_and(|f| f.contains(r"\phoenix-") || f.contains(r"\discordphoenix\app\"))).map(|p| p.0).collect()
 }
+/// Phoenix's own window, or one of Orbek's, is the one being used now. Phoenix comes to the front when a button in it is
+/// pressed, whatever is on the screen (a full screen game goes to the desktop): nothing is pressed in it otherwise.
+pub fn phoenix_front() -> bool {
+    if cfg!(debug_assertions) { let f = env("ORBEK_FRONT"); if !f.is_empty() { return Path::new(&f).exists() } } // tests: a hidden desktop has no window in front
+    let mut pid = 0;
+    unsafe { GetWindowThreadProcessId(GetForegroundWindow(), Some(&mut pid)); }
+    pid != 0 && (phoenix().contains(&pid) || usage::ours().contains(&pid))
+}
 /// Discord Phoenix's windows on the screen now.
 pub fn phoenix_windows() -> Vec<HWND> {
     unsafe extern "system" fn add(h: HWND, to: LPARAM) -> BOOL { if IsWindowVisible(h).as_bool() && !IsIconic(h).as_bool() { (*(to.0 as *mut Vec<HWND>)).push(h) } true.into() }

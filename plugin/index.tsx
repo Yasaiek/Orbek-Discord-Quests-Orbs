@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.7.5";
+const PLUGIN_VERSION = "0.7.6";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -830,6 +830,8 @@ async function rewardSummary(got: Got[]) {
 let pop = { new: true, every: 0, min: 0, exp: true, expHours: 24 };
 const toastPut = new Set<string>(); // what the popup was put away with: quest ids, and "exp:<id>" for ending ones
 let toastLaterAt = 0;
+// the popup goes away by itself (as "Later"): after 20 s of Discord being used, or 2 minutes in all
+let toastSeen = 0, toastSince = 0, toastTick = 0;
 function leftText(ms: number) {
     const h = Math.floor(ms / 3_600_000);
     return h >= 1 ? `${h} h` : `${Math.max(1, Math.round(ms / 60_000))} min`;
@@ -849,6 +851,10 @@ function claimToast() {
         if (!urgent && !(enough && (fresh || due))) return;
     }
     const soonTxt = pop.exp && soon.length ? `⏳ ${esc(soon[0].name)} – przepada za ${leftText(soon[0].expiresAt - now)}${soon.length > 1 ? ` (+${soon.length - 1})` : ""}` : "";
+    if (!old) { toastSeen = 0; toastSince = toastTick = now; }
+    if (document.hasFocus()) toastSeen += now - toastTick;
+    toastTick = now;
+    if (old && (toastSeen > 20_000 || now - toastSince > 120_000)) { (old.querySelector(".ot-later") as HTMLElement | null)?.click(); return; }
     if (old && old.dataset.sig === sig + soonTxt) return;
     claimCss();
     const box = old ?? document.createElement("div");

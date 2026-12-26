@@ -230,7 +230,7 @@
 "f.g.only": "Solo scelti",
 "f.g.except": "Tutti tranne scelti",
 "k.claim": "Da riscattare",
-"k.open": "Nelle missioni da fare",
+"k.open": "Da fare",
 "k.quests": "missioni: {n}",
 "k.haveSub": "Il tuo saldo su Discord",
 "set.refTitle": "Controllo nuove missioni",
@@ -566,5 +566,12 @@
 "bd.next": "Prossimo: {name}",
 "bd.maxTier": "Livello massimo",
 "mini.back": "Finestra completa",
-"L.claimLater": "%s: Discord ora non accetta il riscatto – riprova tra %s (o ricarica Discord: Ctrl+R)."
+"L.claimLater": "%s: Discord ora non accetta il riscatto – riprova tra %s (o ricarica Discord: Ctrl+R).",
+"board.edit": "Modifica",
+"board.done": "Fatto",
+"board.add": "Aggiungi riquadro",
+"board.remove": "Rimuovi il riquadro",
+"board.size": "Cambia larghezza",
+"board.empty": "Tutti i riquadri sono già visibili.",
+"board.reset": "Ripristina il layout predefinito"
 }

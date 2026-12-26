@@ -230,7 +230,7 @@
 "f.g.only": "Tylko wybrane",
 "f.g.except": "Wszystkie oprócz wybranych",
 "k.claim": "Do odebrania",
-"k.open": "W niezrobionych zadaniach",
+"k.open": "Do zrobienia",
 "k.quests": "zadania: {n}",
 "k.haveSub": "Twoje saldo w Discordzie",
 "set.refTitle": "Sprawdzanie nowych zadań",
@@ -566,5 +566,12 @@
 "bd.next": "Następny: {name}",
 "bd.maxTier": "Najwyższy poziom",
 "mini.back": "Pełne okno",
-"L.claimLater": "%s: Discord nie przyjmuje teraz odbioru – spróbuj ponownie za %s (albo odśwież Discorda: Ctrl+R)."
+"L.claimLater": "%s: Discord nie przyjmuje teraz odbioru – spróbuj ponownie za %s (albo odśwież Discorda: Ctrl+R).",
+"board.edit": "Edytuj",
+"board.done": "Gotowe",
+"board.add": "Dodaj kafelek",
+"board.remove": "Usuń kafelek",
+"board.size": "Zmień szerokość",
+"board.empty": "Wszystkie kafelki są już na stronie.",
+"board.reset": "Przywróć domyślny układ"
 }

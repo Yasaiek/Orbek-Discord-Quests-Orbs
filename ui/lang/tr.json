@@ -230,7 +230,7 @@
 "f.g.only": "Yalnızca seçilenler",
 "f.g.except": "Seçilenler hariç hepsi",
 "k.claim": "Alınmayı bekleyen",
-"k.open": "Bitmemiş görevlerde",
+"k.open": "Yapılacak",
 "k.quests": "görev: {n}",
 "k.haveSub": "Discord'daki bakiyen",
 "set.refTitle": "Yeni görev kontrolü",
@@ -566,5 +566,12 @@
 "bd.next": "Sonraki: {name}",
 "bd.maxTier": "En yüksek seviye",
 "mini.back": "Tam pencere",
-"L.claimLater": "%s: Discord şu an ödül almayı kabul etmiyor – %s sonra tekrar dene (ya da Discord'u yenile: Ctrl+R)."
+"L.claimLater": "%s: Discord şu an ödül almayı kabul etmiyor – %s sonra tekrar dene (ya da Discord'u yenile: Ctrl+R).",
+"board.edit": "Düzenle",
+"board.done": "Bitti",
+"board.add": "Kutucuk ekle",
+"board.remove": "Kutucuğu kaldır",
+"board.size": "Genişliği değiştir",
+"board.empty": "Tüm kutucuklar zaten gösteriliyor.",
+"board.reset": "Varsayılan düzeni geri yükle"
 }

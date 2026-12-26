@@ -230,7 +230,7 @@
 "f.g.only": "Nur gewählte",
 "f.g.except": "Alle außer gewählten",
 "k.claim": "Zum Abholen",
-"k.open": "In offenen Quests",
+"k.open": "Noch offen",
 "k.quests": "Quests: {n}",
 "k.haveSub": "Dein Guthaben auf Discord",
 "set.refTitle": "Nach neuen Quests suchen",
@@ -566,5 +566,12 @@
 "bd.next": "Nächste: {name}",
 "bd.maxTier": "Höchste Stufe",
 "mini.back": "Großes Fenster",
-"L.claimLater": "%s: Discord nimmt das Abholen gerade nicht an – versuch es in %s erneut (oder lade Discord neu: Strg+R)."
+"L.claimLater": "%s: Discord nimmt das Abholen gerade nicht an – versuch es in %s erneut (oder lade Discord neu: Strg+R).",
+"board.edit": "Bearbeiten",
+"board.done": "Fertig",
+"board.add": "Kachel hinzufügen",
+"board.remove": "Kachel entfernen",
+"board.size": "Breite ändern",
+"board.empty": "Alle Kacheln werden schon angezeigt.",
+"board.reset": "Standardlayout wiederherstellen"
 }

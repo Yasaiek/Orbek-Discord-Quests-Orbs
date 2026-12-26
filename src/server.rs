@@ -122,7 +122,7 @@ fn answer(e: &Arc<Engine>, q: &Req, body: &[u8]) -> Answer {
             if !post { return Answer { code: 200, kind: "text/plain; charset=utf-8", body: vec![] } }
             if !known { return no() }
             match serde_json::from_slice::<J>(body).ok().and_then(|v| serde_json::from_value::<Sync>(no_nulls(v)).ok()) {
-                Some(s) => { let hand = (s.client == "phoenix").then(|| hand::step(e, &s)); let mut r = e.on_sync(s); if let Some(h) = hand { r["hand"] = h } say_json(&r) }
+                Some(s) => { let hand = (s.client == "phoenix").then(|| hand::step(e, &s)); let mut r = e.on_sync(s); if let Some(h) = hand { r["hand"] = h; r["front"] = json!(win::phoenix_front()) } say_json(&r) }
                 None => say_text(400, "bad request") }
         }
         // a second start of the program asks the running one to show its panel

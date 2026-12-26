@@ -230,7 +230,7 @@
 "f.g.only": "仅所选",
 "f.g.except": "除所选外全部",
 "k.claim": "待领取",
-"k.open": "未完成任务中",
+"k.open": "未完成",
 "k.quests": "任务：{n}",
 "k.haveSub": "你在 Discord 的余额",
 "set.refTitle": "检查新任务",
@@ -566,5 +566,12 @@
 "bd.next": "下一级：{name}",
 "bd.maxTier": "最高等级",
 "mini.back": "完整窗口",
-"L.claimLater": "%s：Discord 现在不接受领取 – 请在 %s 后重试（或刷新 Discord：Ctrl+R）。"
+"L.claimLater": "%s：Discord 现在不接受领取 – 请在 %s 后重试（或刷新 Discord：Ctrl+R）。",
+"board.edit": "编辑",
+"board.done": "完成",
+"board.add": "添加卡片",
+"board.remove": "移除卡片",
+"board.size": "更改宽度",
+"board.empty": "所有卡片均已显示。",
+"board.reset": "恢复默认布局"
 }

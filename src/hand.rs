@@ -57,6 +57,7 @@ fn press(e: &Engine, ask: &Ask, names: &[String], turn: u64) {
     let name = ask.name.to_lowercase();
     let (mut since, mut last, mut same, mut top) = (None, vec![], 0, false);
     while go() {
+        if !win::phoenix_front() { (since, same) = (None, 0); nap_ms(400); continue } // in a game or another program: the reward waits
         let mut page = None;
         for h in win::phoenix_windows() {
             let all = ui.scan(h);
@@ -67,12 +68,17 @@ fn press(e: &Engine, ask: &Ask, names: &[String], turn: u64) {
             let hit = cards.iter().filter(|c| mine(c)).find_map(|c| all.iter().find(|b| b.is(&CLAIM) && inside(&b.r, &c.r)));
             if let Some(b) = hit {
                 if !go() { return }
+                if !win::phoenix_front() { page = None; break }
                 if b.press() { set(turn, "pressed"); e.log.info(say("L.handPressed", &[&ask.name])); return }
             }
             page = Some((h, cards.iter().map(|c| (c.name.clone(), c.r.top)).collect::<Vec<_>>()));
             break;
         }
-        let Some((h, sig)) = page else { nap_ms(600); continue }; // the Quests page is not on the screen (yet)
+        let Some((h, sig)) = page else { // the Quests page is not on the screen (yet), or a reward window left open covers it
+            ui.close(Duration::ZERO, true, &go);
+            nap_ms(600);
+            continue
+        };
         if since.get_or_insert_with(Instant::now).elapsed() > PAGE || same >= 4 { break }
         // Phoenix describes only the cards near the screen: from the top down, a piece at a time
         same = if sig == last { same + 1 } else { 0 };
@@ -127,15 +133,21 @@ impl Ui {
     /// Closes the reward window; waits up to `wait` for it to come. It is a window inside Phoenix's own, and while it is open
     /// Phoenix describes nothing else of the page. sure: only one with the reward window's "Copy Quest Link" in it.
     fn close(&self, wait: Duration, sure: bool, go: &dyn Fn() -> bool) {
-        let end = Instant::now() + wait;
+        let (mut end, mut sure) = (Instant::now() + wait, sure);
         loop {
+            if !win::phoenix_front() { // back in the game: the window stays until Discord is used again
+                if wait.is_zero() || !go() { return }
+                (end, sure) = (end.max(Instant::now() + Duration::from_secs(2)), true);
+                nap_ms(400);
+                continue
+            }
             for h in win::phoenix_windows() {
                 let all = self.scan(h);
                 let hit = all.iter().filter(|w| w.kind == UIA_WindowControlTypeId).find_map(|w| {
                     let has = |names: &[&str]| all.iter().find(|b| b.is(names) && inside(&b.r, &w.r));
                     has(&CLOSE).filter(|_| !sure || has(&LINK).is_some())
                 });
-                if let Some(b) = hit { if go() && b.press() { return nap_ms(500) } }
+                if let Some(b) = hit { if go() && win::phoenix_front() && b.press() { return nap_ms(500) } }
             }
             if !go() || Instant::now() >= end { return }
             nap_ms(400);

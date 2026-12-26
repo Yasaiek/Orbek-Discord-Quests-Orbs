@@ -2,6 +2,13 @@
 
 Polskie opisy ostatnich wersji (okno „Co nowego” w Orbku). Pełna lista: CHANGELOG.md.
 
+## 0.7.6
+- ✨ **Ułóż kafelki po swojemu.** Przycisk „Edytuj” nad kafelkami na stronie Zadania działa jak w Loorku: przeciągasz je w nowe miejsce, zmieniasz szerokość, usuwasz i dodajesz z powrotem. „Przywróć domyślny układ” cofa wszystko.
+- ⚡ **Niższe kafelki.** Wykresy CPU i RAM są teraz obok liczby, więc cały rząd jest o około jedną trzecią niższy, a na ekranie mieści się więcej zadań.
+- 🔧 **Odbieranie nie wyrzuca już z gry (Discord Phoenix).** Gdy grasz, a Discord chce captchy, Orbek czeka. Stronę zadań otwiera i „Odbierz nagrodę” klika dopiero, gdy sam przejdziesz do Discorda albo do Orbka.
+- 🔧 **Okienka znikają same.** Okienko z nagrodami zamyka się po około 20 sekundach używania Discorda, najpóźniej po 2 minutach, tak jak po kliknięciu „Później”.
+- ⚡ **Krótsze przerwy między nagrodami.** Następna rusza 1–1,5 s po captchy (było 5–8 s). Orbek próbuje też każdą nagrodę najpierw odebrać bez captchy, ale o tym, czy ona wyskoczy, decyduje Discord. Po aktualizacji Orbka kliknij w panelu „Zaktualizuj plugin”.
+
 ## 0.7.5
 - 🔧 **Game Variety zostaje na Twoim celu.** Game Time po każdej przerwie losował nową grę, a Discord każdą z nich dopisywał do Game Variety, więc odznaka rosła dalej mimo osiągniętego celu. Teraz Game Time działa zawsze na tej samej grze, już policzonej, także po ponownym uruchomieniu. Gier, które Discord już policzył, nie da się cofnąć.
 - 🔧 **Żadnej partii za dużo.** Gdy do Orbka nie dotarł raport o zgłoszonych grach, mógł poprosić o jedną partię więcej. Teraz plugin powtarza taki raport. Po aktualizacji Orbka kliknij w panelu „Zaktualizuj plugin”.

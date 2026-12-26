@@ -230,7 +230,7 @@
 "f.g.only": "Only chosen",
 "f.g.except": "All but chosen",
 "k.claim": "Waiting to claim",
-"k.open": "In quests not done yet",
+"k.open": "Left to do",
 "k.quests": "quests: {n}",
 "k.haveSub": "Your balance on Discord",
 "set.refTitle": "Checking for new quests",
@@ -566,5 +566,12 @@
 "bd.next": "Next: {name}",
 "bd.maxTier": "Top tier",
 "mini.back": "Full window",
-"L.claimLater": "%s: Discord doesn't accept the claim right now – try again in %s (or refresh Discord: Ctrl+R)."
+"L.claimLater": "%s: Discord doesn't accept the claim right now – try again in %s (or refresh Discord: Ctrl+R).",
+"board.edit": "Edit",
+"board.done": "Done",
+"board.add": "Add a tile",
+"board.remove": "Remove the tile",
+"board.size": "Change the width",
+"board.empty": "All tiles are already shown.",
+"board.reset": "Restore the default layout"
 }

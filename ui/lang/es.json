@@ -230,7 +230,7 @@
 "f.g.only": "Solo elegidos",
 "f.g.except": "Todos menos elegidos",
 "k.claim": "Por reclamar",
-"k.open": "En misiones sin hacer",
+"k.open": "Por hacer",
 "k.quests": "misiones: {n}",
 "k.haveSub": "Tu saldo en Discord",
 "set.refTitle": "Buscar misiones nuevas",
@@ -566,5 +566,12 @@
 "bd.next": "Siguiente: {name}",
 "bd.maxTier": "Nivel máximo",
 "mini.back": "Ventana completa",
-"L.claimLater": "%s: Discord no acepta reclamarla ahora: vuelve a intentarlo en %s (o recarga Discord: Ctrl+R)."
+"L.claimLater": "%s: Discord no acepta reclamarla ahora: vuelve a intentarlo en %s (o recarga Discord: Ctrl+R).",
+"board.edit": "Editar",
+"board.done": "Listo",
+"board.add": "Añadir mosaico",
+"board.remove": "Quitar el mosaico",
+"board.size": "Cambiar el ancho",
+"board.empty": "Ya se muestran todos los mosaicos.",
+"board.reset": "Restaurar el diseño predeterminado"
 }

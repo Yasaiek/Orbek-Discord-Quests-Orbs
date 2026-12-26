@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.6 (plugin 0.7.6)
+- ✨ **Arrange the tiles your way.** “Edit” above the tiles on the Quests page works like in Loorek: drag them to a new place, change their width, remove them and add them back. “Restore the default layout” undoes it all.
+- ⚡ **Shorter tiles.** The CPU and RAM charts now sit next to the number, so the whole row is about a third lower and more quests fit on the screen.
+- 🔧 **Claiming no longer throws you out of a game (Discord Phoenix).** When Discord wants a captcha while you play, Orbek waits. It opens the Quests page and presses “Claim reward” only once you switch to Discord or Orbek yourself.
+- 🔧 **Popups go away by themselves.** The popup with rewards closes after about 20 seconds of using Discord, 2 minutes at most, as if you clicked “Later”.
+- ⚡ **Shorter breaks between rewards.** The next claim starts 1–1.5 s after a captcha (it was 5–8 s). Orbek now also asks for every reward without a captcha first; whether one is needed is up to Discord. After updating Orbek, click “Update plugin” in its panel.
+
 ## 0.7.5 (plugin 0.7.5)
 - 🔧 **Game Variety stays at your goal.** Game Time picked a new random game after every break, and Discord counted each of them for Game Variety, so the badge kept growing past the goal. Game Time now always runs with the same game, one that is already counted, also after a restart. Games Discord has already counted stay counted.
 - 🔧 **No batch counted twice.** When Orbek missed a report about reported games, it could ask for one batch too many. The plugin now says it again. After updating Orbek, click “Update plugin” in its panel.

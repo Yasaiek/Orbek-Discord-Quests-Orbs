@@ -230,7 +230,7 @@
 "f.g.only": "Seulement choisis",
 "f.g.except": "Tous sauf choisis",
 "k.claim": "À récupérer",
-"k.open": "Dans les quêtes pas finies",
+"k.open": "À faire",
 "k.quests": "quêtes : {n}",
 "k.haveSub": "Ton solde sur Discord",
 "set.refTitle": "Recherche de nouvelles quêtes",
@@ -566,5 +566,12 @@
 "bd.next": "Suivant : {name}",
 "bd.maxTier": "Palier maximal",
 "mini.back": "Fenêtre complète",
-"L.claimLater": "%s : Discord n'accepte pas la récupération pour l'instant – réessaie dans %s (ou actualise Discord : Ctrl+R)."
+"L.claimLater": "%s : Discord n'accepte pas la récupération pour l'instant – réessaie dans %s (ou actualise Discord : Ctrl+R).",
+"board.edit": "Modifier",
+"board.done": "Terminé",
+"board.add": "Ajouter une tuile",
+"board.remove": "Retirer la tuile",
+"board.size": "Changer la largeur",
+"board.empty": "Toutes les tuiles sont déjà affichées.",
+"board.reset": "Rétablir la disposition par défaut"
 }

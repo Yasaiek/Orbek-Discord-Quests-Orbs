@@ -230,7 +230,7 @@
 "f.g.only": "選んだものだけ",
 "f.g.except": "選んだもの以外",
 "k.claim": "受け取り待ち",
-"k.open": "未完了のクエスト内",
+"k.open": "未完了",
 "k.quests": "クエスト：{n}",
 "k.haveSub": "Discordでの残高",
 "set.refTitle": "新しいクエストの確認",
@@ -566,5 +566,12 @@
 "bd.next": "次: {name}",
 "bd.maxTier": "最高段階",
 "mini.back": "通常ウィンドウ",
-"L.claimLater": "%s: Discord が今は受け取りを受け付けていません – %s 後に再試行してください（または Discord を更新: Ctrl+R）。"
+"L.claimLater": "%s: Discord が今は受け取りを受け付けていません – %s 後に再試行してください（または Discord を更新: Ctrl+R）。",
+"board.edit": "編集",
+"board.done": "完了",
+"board.add": "タイルを追加",
+"board.remove": "タイルを削除",
+"board.size": "幅を変更",
+"board.empty": "すべてのタイルが表示されています。",
+"board.reset": "既定のレイアウトに戻す"
 }
