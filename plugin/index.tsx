@@ -18,7 +18,7 @@ import { ChannelStore, closeAllModals, FluxDispatcher, GuildChannelStore, Naviga
 
 const Native = VencordNative.pluginHelpers.Orbek as PluginNative<typeof import("./native")>;
 
-const PLUGIN_VERSION = "0.7.4";
+const PLUGIN_VERSION = "0.7.5";
 const TAG = "[Orbek]";
 
 // ---------- zadania ----------
@@ -1379,10 +1379,17 @@ let liveGame: (BadgeGame & { session: string; since: number; lastBeat: number; n
 const onTrack = (e: any) => {
     if (liveGame && e?.event === "running_game_heartbeat" && String(e?.properties?.game_id ?? "") === liveGame.id) liveGame.nativeAt = Date.now();
 };
+// Always the same game, also after a break or a restart (Orbek remembers it): Discord counts every new one for Game Variety
+let timeGame = "", liveBusy = false;
 async function startLive() {
+    if (liveBusy) return; // the game list is still coming
+    liveBusy = true;
     const pool = await badgeGames().catch(() => [] as BadgeGame[]);
-    const g = pool[Math.floor(Math.random() * pool.length)] ?? catalogue?.[Math.floor(Math.random() * (catalogue?.length ?? 1))];
+    liveBusy = false;
+    if (!badgeGo || !badgeTime || badgeVariety > 0) return;
+    const g = catalogue?.find(x => x.id === timeGame) ?? pool[Math.floor(Math.random() * pool.length)] ?? catalogue?.[Math.floor(Math.random() * (catalogue?.length ?? 1))];
     if (!g) throw new Error("brak gry do pokazania");
+    timeGame = g.id;
     const pid = Math.floor(Math.random() * 15000) * 2 + 1001, name = g.name.replace(/[\\/:*?"<>|]/g, "");
     setFake("orbek-badge", { cmdLine: `C:\\Program Files\\${name}\\${g.exe}`, exeName: g.exe, exePath: `c:/program files/${name.toLowerCase()}/${g.exe}`, hidden: false, isLauncher: false, id: g.id, name: g.name, pid, pidPath: [pid], processName: g.name, start: Date.now() });
     liveGame = { ...g, session: uuid(), since: Date.now(), lastBeat: Date.now(), nativeAt: 0, sentLaunch: false, counted: Date.now() };
@@ -1506,6 +1513,7 @@ async function readDiscordBadges() {
 async function badgeStep(cmd: any) {
     const wasGo = badgeGo;
     badgeGo = !!cmd?.go; badgeVariety = Number(cmd?.variety) || 0; badgeTime = !!cmd?.time;
+    if (cmd?.timeGame) timeGame = String(cmd.timeGame);
     for (const id of cmd?.done ?? []) badgeDone.add(String(id));
     if (cmd?.on && Date.now() - discordBadgesAt > 15 * 60_000) readDiscordBadges(); // where the account is, also while waiting
     if (!badgeGo) { stopLive(); if (wasGo || badgeState !== "idle") badgeState = badgeState === "error" ? "error" : "wait"; return; }
@@ -1523,9 +1531,10 @@ async function badgeStep(cmd: any) {
         badgeHoldUntil = Date.now() + 10 * 60_000; // tried again in 10 minutes
     }
 }
+let badgeSent: string[] = []; // the games in the last report: said again when it did not arrive, or Orbek would ask for more than the goal
 function badgeReport() {
-    const r = { state: badgeState, game: liveGame?.name ?? "", since: liveGame?.since ?? 0, err: badgeErr, newGames: badgeNewGames, timeMs: badgeTimeMs, discord: badgeDiscord, discordTime: badgeNums.time, discordGames: badgeNums.games, discordStream: badgeNums.stream, debug: badgeDebug ?? undefined };
-    badgeNewGames = []; badgeTimeMs = 0; badgeDebug = null;
+    const r = { state: badgeState, game: liveGame?.name ?? "", gameId: liveGame?.id ?? "", since: liveGame?.since ?? 0, err: badgeErr, newGames: badgeNewGames, timeMs: badgeTimeMs, discord: badgeDiscord, discordTime: badgeNums.time, discordGames: badgeNums.games, discordStream: badgeNums.stream, debug: badgeDebug ?? undefined };
+    badgeSent = badgeNewGames; badgeNewGames = []; badgeTimeMs = 0; badgeDebug = null;
     const lk = badgeLook ? JSON.stringify(badgeLook) : "";
     if (lk && lk !== badgeLookSent) { (r as any).look = badgeLook; badgeLookSent = lk; }
     return r;
@@ -1636,6 +1645,7 @@ async function tick() {
             orbDebug: (() => { const j = JSON.stringify(orbDebug); if (j === orbDebugSent) return undefined; orbDebugSent = j; return orbDebug; })()
         });
         const raw = await Native.sync(body);
+        if (!raw) badgeNewGames = badgeSent.concat(badgeNewGames);
         if (raw) {
             lastOk = Date.now();
             const res = JSON.parse(raw);

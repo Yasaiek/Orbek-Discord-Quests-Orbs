@@ -11,6 +11,9 @@ use std::{collections::{BTreeMap, HashMap, HashSet}, path::{Path, PathBuf}, sync
 pub struct Badges {
     pub games: Vec<String>, // game ids reported as played (Game Variety)
     pub time_ms: i64,       // Game Time reported (ms)
+    /// The game Game Time runs with, always the same one: Discord counts every new one for Game Variety.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub time_game: String,
     // where the account was on Discord the last time the plugin could read it (-1: not known)
     pub discord_time: f64,
     pub discord_games: f64,
@@ -20,7 +23,7 @@ pub struct Badges {
     #[serde(skip_serializing_if = "J::is_null")]
     pub discord_look: J,
 }
-impl Default for Badges { fn default() -> Badges { Badges { games: vec![], time_ms: 0, discord_time: -1.0, discord_games: -1.0, discord_stream: -1.0, discord_at: 0, discord_look: J::Null } } }
+impl Default for Badges { fn default() -> Badges { Badges { games: vec![], time_ms: 0, time_game: String::new(), discord_time: -1.0, discord_games: -1.0, discord_stream: -1.0, discord_at: 0, discord_look: J::Null } } }
 
 /// The plugin's part of a report about the badges.
 #[derive(Clone, Default, Deserialize)]
@@ -28,6 +31,7 @@ impl Default for Badges { fn default() -> Badges { Badges { games: vec![], time_
 pub struct BadgeReport {
     pub state: String, // idle | variety | time | wait | error
     pub game: String,  // the game shown as running now (Game Time)
+    game_id: String,
     pub err: String,
     new_games: Vec<String>, // reported as played since the last report
     time_ms: i64,           // Game Time reported since the last report
@@ -362,6 +366,7 @@ impl Engine {
             self.log.ok(say("L.badgeGames", &[&n, &l.games.len()]));
         }
         l.time_ms += b.time_ms.max(0);
+        if active && !b.game_id.is_empty() && b.game_id != l.time_game { l.time_game = b.game_id.clone(); changed = true }
         for (got, have) in [(b.discord_time, &mut l.discord_time), (b.discord_games, &mut l.discord_games), (b.discord_stream, &mut l.discord_stream)] {
             if let Some(g) = got.filter(|g| *g >= 0.0 && g != have) { *have = g; l.discord_at = now_ms(); changed = true } // a number read now (a miss keeps the last one)
         }
@@ -570,7 +575,10 @@ impl State {
             r["variety"] = json!(left.min(20)); // a batch at a time; the next once Orbek has it
             r["done"] = json!(l.games);         // not reported twice
         }
-        if s.badge_time && l.time_ms as f64 / 3_600_000.0 + l.discord_time.max(0.0) < s.badge_hours as f64 { r["time"] = json!(true) }
+        if s.badge_time && l.time_ms as f64 / 3_600_000.0 + l.discord_time.max(0.0) < s.badge_hours as f64 {
+            r["time"] = json!(true);
+            r["timeGame"] = json!(if l.time_game.is_empty() { l.games.first() } else { Some(&l.time_game) }); // one already counted, when there is one
+        }
         r
     }
 }

@@ -1,5 +1,5 @@
 // @description Orbek for Discord Phoenix: links Discord's Quests and Orbs with the Orbek app on this computer
-// @version 0.7.4
+// @version 0.7.5
 // @author Sówka (Yasaiek)
 // @permissions discord http gateway
 
@@ -28,7 +28,7 @@
 (function () {
   "use strict";
 
-  const PLUGIN_VERSION = "0.7.4"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
+  const PLUGIN_VERSION = "0.7.5"; // the same number as the Vencord plugin (PLUGIN_VERSION in ../index.tsx)
   const CDN = "https://cdn.discordapp.com/";
   const VIDEO = ["WATCH_VIDEO", "WATCH_VIDEO_ON_MOBILE"];
   const TASK_ORDER = ["WATCH_VIDEO", "PLAY_ON_DESKTOP", "STREAM_ON_DESKTOP", "PLAY_ACTIVITY", "WATCH_VIDEO_ON_MOBILE"];
@@ -716,18 +716,23 @@
       varietyNext = Date.now() + 10 * 60_000;
     } finally { varietyBusy = false; }
   }
-  let liveGame = null;
+  // Always the same game, also after a break or a restart (Orbek remembers it): Discord counts every new one for Game Variety
+  let liveGame = null, liveBusy = false, timeGame = "";
   async function liveTick() {
-    const now = Date.now();
     if (!liveGame) {
-      const pool = await badgeGames();
-      const g = pool[Math.floor(Math.random() * pool.length)] || (catalogue && catalogue[0]);
+      if (liveBusy) return; // the game list is still coming
+      liveBusy = true;
+      let pool;
+      try { pool = await badgeGames(); } finally { liveBusy = false; }
+      if (!badgeGo || !badgeTime || badgeVariety > 0) return;
+      const g = catalogue.find((x) => x.id === timeGame) || pool[Math.floor(Math.random() * pool.length)] || catalogue[0], now = Date.now();
       if (!g) throw new Error("no game to show");
+      timeGame = g.id;
       liveGame = Object.assign({}, g, { session: uuid(), lastBeat: now, counted: now, since: now });
       await science([launchEvent(g, now), beatEvent(g, liveGame.session, 0, true, false, now)]);
       return;
     }
-    const g = liveGame;
+    const g = liveGame, now = Date.now();
     badgeTimeMs += now - g.counted; g.counted = now;
     if (now - g.lastBeat >= 5 * 60_000) { await science([beatEvent(g, g.session, now - g.lastBeat, false, false, now)]); g.lastBeat = now; }
   }
@@ -739,6 +744,7 @@
   async function badgeStep(cmd) {
     const wasGo = badgeGo;
     badgeGo = !!(cmd && cmd.go); badgeVariety = Number(cmd && cmd.variety) || 0; badgeTime = !!(cmd && cmd.time);
+    if (cmd && cmd.timeGame) timeGame = String(cmd.timeGame);
     for (const id of (cmd && cmd.done) || []) badgeDone.add(String(id));
     if (!badgeGo) { stopLive(); if (wasGo || badgeState !== "idle") badgeState = badgeState === "error" ? "error" : "wait"; return; }
     if (Date.now() < badgeHoldUntil) return;
@@ -755,9 +761,10 @@
       badgeHoldUntil = Date.now() + 10 * 60_000;
     }
   }
+  let badgeSent = []; // the games in the last report: said again when it did not arrive, or Orbek would ask for more than the goal
   function badgeReport() {
-    const r = { state: badgeState, game: liveGame ? liveGame.name : "", since: liveGame ? liveGame.since : 0, err: badgeErr, newGames: badgeNewGames, timeMs: badgeTimeMs, discord: "" };
-    badgeNewGames = []; badgeTimeMs = 0;
+    const r = { state: badgeState, game: liveGame ? liveGame.name : "", gameId: liveGame ? liveGame.id : "", since: liveGame ? liveGame.since : 0, err: badgeErr, newGames: badgeNewGames, timeMs: badgeTimeMs, discord: "" };
+    badgeSent = badgeNewGames; badgeNewGames = []; badgeTimeMs = 0;
     return r;
   }
 
@@ -786,6 +793,7 @@
       unseen: [...unreadable].filter(([id]) => !known.has(id)).map(([id, name]) => ({ id, name })),
     });
     const raw = await sync(body);
+    if (!raw) badgeNewGames = badgeSent.concat(badgeNewGames);
     if (raw) {
       lastOk = Date.now();
       const res = JSON.parse(raw);

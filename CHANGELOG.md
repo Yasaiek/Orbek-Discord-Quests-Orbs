@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.5 (plugin 0.7.5)
+- 🔧 **Game Variety stays at your goal.** Game Time picked a new random game after every break, and Discord counted each of them for Game Variety, so the badge kept growing past the goal. Game Time now always runs with the same game, one that is already counted, also after a restart. Games Discord has already counted stay counted.
+- 🔧 **No batch counted twice.** When Orbek missed a report about reported games, it could ask for one batch too many. The plugin now says it again. After updating Orbek, click “Update plugin” in its panel.
+
 ## 0.7.4 (plugin 0.7.4)
 - ✨ **Orbek clicks “Claim reward” in Discord Phoenix by itself.** When Discord wants a captcha, Orbek finds the reward on the Quests page, scrolls to it and presses the button. All that is left for you is the captcha. Your mouse and keyboard stay free.
 - 🔧 **The reward window closes by itself.** After a claim Discord's window with the Orbs stayed open and covered the next reward. Orbek now closes it and goes on. If you like to look at your rewards, switch off “Close the reward window at once”: then it goes away only before the next one.

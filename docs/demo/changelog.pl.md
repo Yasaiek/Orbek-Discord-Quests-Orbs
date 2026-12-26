@@ -2,6 +2,10 @@
 
 Polskie opisy ostatnich wersji (okno „Co nowego” w Orbku). Pełna lista: CHANGELOG.md.
 
+## 0.7.5
+- 🔧 **Game Variety zostaje na Twoim celu.** Game Time po każdej przerwie losował nową grę, a Discord każdą z nich dopisywał do Game Variety, więc odznaka rosła dalej mimo osiągniętego celu. Teraz Game Time działa zawsze na tej samej grze, już policzonej, także po ponownym uruchomieniu. Gier, które Discord już policzył, nie da się cofnąć.
+- 🔧 **Żadnej partii za dużo.** Gdy do Orbka nie dotarł raport o zgłoszonych grach, mógł poprosić o jedną partię więcej. Teraz plugin powtarza taki raport. Po aktualizacji Orbka kliknij w panelu „Zaktualizuj plugin”.
+
 ## 0.7.4
 - ✨ **Orbek sam klika „Odbierz nagrodę” w Discord Phoenix.** Gdy Discord chce captchy, Orbek znajduje nagrodę na stronie zadań, przewija do niej i naciska przycisk. Tobie zostaje tylko captcha. Mysz i klawiatura są cały czas wolne.
 - 🔧 **Okno nagrody samo się zamyka.** Po odebraniu okno Discorda z Orbami zostawało otwarte i zasłaniało następną nagrodę. Teraz Orbek je zamyka i idzie dalej. Jeśli lubisz popatrzeć na nagrody, wyłącz „Zamykaj okno nagrody od razu”: wtedy zniknie dopiero przed następną.
