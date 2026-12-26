@@ -1,5 +1,5 @@
 //! The local server: the panel's page, its commands, and the bridge the plugin inside Discord reports to.
-use crate::{engine::{Cmd, Engine, Sync}, i18n::{self, say, tr}, location, setup, sunbird, update, usage, util::*, win, APP, VERSION};
+use crate::{engine::{Cmd, Engine, Sync}, hand, i18n::{self, say, tr}, location, setup, sunbird, update, usage, util::*, win, APP, VERSION};
 use include_dir::{include_dir, Dir};
 use std::{io::{BufRead, BufReader, Read, Write}, net::{TcpListener, TcpStream}, os::windows::io::AsRawSocket, sync::Arc, time::Duration};
 use windows::Win32::{Foundation::*, Networking::WinSock::*, Storage::FileSystem::{GetFileType, FILE_TYPE_PIPE}};
@@ -121,7 +121,9 @@ fn answer(e: &Arc<Engine>, q: &Req, body: &[u8]) -> Answer {
         "/bridge/sync" => {
             if !post { return Answer { code: 200, kind: "text/plain; charset=utf-8", body: vec![] } }
             if !known { return no() }
-            match serde_json::from_slice::<J>(body).ok().and_then(|v| serde_json::from_value::<Sync>(no_nulls(v)).ok()) { Some(s) => say_json(&e.on_sync(s)), None => say_text(400, "bad request") }
+            match serde_json::from_slice::<J>(body).ok().and_then(|v| serde_json::from_value::<Sync>(no_nulls(v)).ok()) {
+                Some(s) => { let hand = (s.client == "phoenix").then(|| hand::step(e, &s)); let mut r = e.on_sync(s); if let Some(h) = hand { r["hand"] = h } say_json(&r) }
+                None => say_text(400, "bad request") }
         }
         // a second start of the program asks the running one to show its panel
         "/api/show" => if known { show(e); Answer { code: 200, kind: "text/plain; charset=utf-8", body: b"ok".to_vec() } } else { no() },

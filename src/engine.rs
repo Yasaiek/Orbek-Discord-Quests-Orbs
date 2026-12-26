@@ -109,6 +109,7 @@ pub struct Sync {
     pub desktop: bool,  // the Discord app (not a browser): games can be done
     pub plugin: String, // the plugin's version
     pub client: String, // "phoenix" for the Phoenix plugin (Sunbird); "" for the Vencord one
+    pub hand: crate::hand::Ask, // the reward whose "Claim reward" should be pressed in Phoenix, until it is claimed
     focus: bool,        // the Discord window has the focus now (the Vencord plugin says it)
     orb_tile: String,   // Discord's Orbs pictures (from Discord's own page), when the plugin saw them
     orb_glyph: String,

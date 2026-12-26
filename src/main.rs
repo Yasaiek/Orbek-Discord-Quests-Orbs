@@ -4,6 +4,7 @@
 //! program; the work inside Discord is done by a plugin (plugin/), which reports to the same server.
 mod discord;
 mod engine;
+mod hand;
 mod i18n;
 mod location;
 mod net;

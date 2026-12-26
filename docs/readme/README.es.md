@@ -9,7 +9,7 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">Informar de un error</a> &nbsp;·&nbsp;
   <a href="#support">☕ Apoyar</a>
 </p>
-> **🔥 Discord Phoenix** – Orbek funciona en Phoenix – la nueva app de Discord reescrita en Rust – a través de Sunbird, un cargador de plugins para ella. Instala Sunbird (sunbird.tools) y abre Discord una vez con él; el panel de Orbek mostrará «Instalar para Phoenix». Vídeos, actividades y juegos funcionan allí, con un panel de progreso encima de tu cuenta; los streams siguen necesitando el Discord normal. Con «Pulsar Reclamar solo» activado, las recompensas se reclaman por la API de Discord; si Discord pide un captcha, se abre la página de misiones para tu clic. Con los dos Discord abiertos, Orbek elige el que usas y cambia de aspecto con él.
+> **🔥 Discord Phoenix** – Orbek funciona en Phoenix – la nueva app de Discord reescrita en Rust – a través de Sunbird, un cargador de plugins para ella. Instala Sunbird (sunbird.tools) y abre Discord una vez con él; el panel de Orbek mostrará «Instalar para Phoenix». Vídeos, actividades y juegos funcionan allí, con un panel de progreso encima de tu cuenta; los streams siguen necesitando el Discord normal. Con «Pulsar Reclamar solo» activado, las recompensas se reclaman por la API de Discord; si Discord pide un captcha, Orbek pulsa el botón en la página de misiones y tú solo resuelves el captcha. Con los dos Discord abiertos, Orbek elige el que usas y cambia de aspecto con él.
 
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>

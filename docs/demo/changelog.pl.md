@@ -2,6 +2,11 @@
 
 Polskie opisy ostatnich wersji (okno „Co nowego” w Orbku). Pełna lista: CHANGELOG.md.
 
+## 0.7.4
+- ✨ **Orbek sam klika „Odbierz nagrodę” w Discord Phoenix.** Gdy Discord chce captchy, Orbek znajduje nagrodę na stronie zadań, przewija do niej i naciska przycisk. Tobie zostaje tylko captcha. Mysz i klawiatura są cały czas wolne.
+- 🔧 **Okno nagrody samo się zamyka.** Po odebraniu okno Discorda z Orbami zostawało otwarte i zasłaniało następną nagrodę. Teraz Orbek je zamyka i idzie dalej. Jeśli lubisz popatrzeć na nagrody, wyłącz „Zamykaj okno nagrody od razu”: wtedy zniknie dopiero przed następną.
+- 🔧 **Druga próba przy odmowie.** Gdy Discord odmówi nagrody z błędem, na przykład „Nieznana wiadomość”, Orbek próbuje jeszcze raz przyciskiem na stronie zadań. Po aktualizacji Orbka kliknij w panelu „Zaktualizuj plugin”, a Phoenix sam uruchomi się ponownie.
+
 ## 0.7.3
 - ✨ **Captcha nie przerywa już odbierania w Discord Phoenix.** Gdy Discord chce captchy, Orbek otwiera stronę zadań, a małe okienko mówi, którą nagrodę odebrać. Klikasz tam „Odbierz nagrodę” i rozwiązujesz captchę, a Orbek widzi, że nagroda wpadła, i sam odbiera resztę. Przy następnej captchy znowu na Ciebie czeka.
 - ⚡ **Pomiń albo zatrzymaj.** W tym samym okienku pominiesz nagrodę albo zakończysz odbieranie. Gdy Cię nie ma, Orbek czeka 10 minut i zostawia nagrody na później. Po aktualizacji Orbka kliknij w panelu „Zaktualizuj plugin”, a Phoenix sam uruchomi się ponownie.

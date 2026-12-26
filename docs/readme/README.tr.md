@@ -9,7 +9,7 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">Hata bildir</a> &nbsp;·&nbsp;
   <a href="#support">☕ Destekle</a>
 </p>
-> **🔥 Discord Phoenix** – Orbek, Discord'un Rust ile yeniden yazılmış yeni uygulaması Phoenix'te, onun eklenti yükleyicisi Sunbird üzerinden çalışır. Sunbird'ü (sunbird.tools) kur ve Discord'u bir kez onunla aç; Orbek'in panelinde “Phoenix için kur” görünür. Videolar, etkinlikler ve oyunlar orada çalışır, hesabının üstünde bir ilerleme paneliyle; yayınlar için hâlâ normal Discord gerekir. “Ödülü al'a kendisi tıklasın” açıkken ödüller Discord API'siyle alınır – Discord captcha isterse görevler sayfası senin tıklaman için açılır. İki Discord da açıkken Orbek kullandığını seçer ve görünümünü ona göre değiştirir.
+> **🔥 Discord Phoenix** – Orbek, Discord'un Rust ile yeniden yazılmış yeni uygulaması Phoenix'te, onun eklenti yükleyicisi Sunbird üzerinden çalışır. Sunbird'ü (sunbird.tools) kur ve Discord'u bir kez onunla aç; Orbek'in panelinde “Phoenix için kur” görünür. Videolar, etkinlikler ve oyunlar orada çalışır, hesabının üstünde bir ilerleme paneliyle; yayınlar için hâlâ normal Discord gerekir. “Ödülü al'a kendisi tıklasın” açıkken ödüller Discord API'siyle alınır – Discord captcha isterse Orbek görevler sayfasında düğmeye basar, sen yalnızca captcha'yı çözersin. İki Discord da açıkken Orbek kullandığını seçer ve görünümünü ona göre değiştirir.
 
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>

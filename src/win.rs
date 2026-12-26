@@ -283,6 +283,7 @@ $f.Close()", q(title), q(start));
 /// folder, next to the app-<version> folder of the regular (Electron) Discord, or from Sunbird's DiscordPhoenix\app; after
 /// Sunbird installs the build it supports, the exe is DiscordDevelopment.exe.
 fn phoenix() -> Vec<u32> {
+    if cfg!(debug_assertions) { if let Ok(p) = env("ORBEK_PHOENIX").parse() { return vec![p] } } // tests: a pretend Phoenix
     let path = |pid: u32| unsafe {
         let h = usage::Handle(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid).ok()?);
         let (mut b, mut n) = (vec![0u16; 32768], 32768);
@@ -291,6 +292,14 @@ fn phoenix() -> Vec<u32> {
     };
     usage::processes().into_iter().filter(|p| matches!(p.2.as_str(), "discord.exe" | "discordptb.exe" | "discordcanary.exe" | "discorddevelopment.exe"))
         .filter(|p| path(p.0).is_some_and(|f| f.contains(r"\phoenix-") || f.contains(r"\discordphoenix\app\"))).map(|p| p.0).collect()
+}
+/// Discord Phoenix's windows on the screen now.
+pub fn phoenix_windows() -> Vec<HWND> {
+    unsafe extern "system" fn add(h: HWND, to: LPARAM) -> BOOL { if IsWindowVisible(h).as_bool() && !IsIconic(h).as_bool() { (*(to.0 as *mut Vec<HWND>)).push(h) } true.into() }
+    let (own, mut all) = (phoenix(), Vec::<HWND>::new());
+    if !own.is_empty() { unsafe { let _ = EnumWindows(Some(add), LPARAM(&mut all as *mut _ as isize)); } }
+    all.retain(|h| { let mut pid = 0; unsafe { GetWindowThreadProcessId(*h, Some(&mut pid)); } own.contains(&pid) });
+    all
 }
 pub fn phoenix_running() -> bool { !phoenix().is_empty() }
 /// Closes Discord Phoenix only (the regular Discord, also Discord.exe, stays).

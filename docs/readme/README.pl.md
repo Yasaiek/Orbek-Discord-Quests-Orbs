@@ -9,7 +9,7 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">Zgłoś błąd</a> &nbsp;·&nbsp;
   <a href="#support">☕ Wesprzyj</a>
 </p>
-> **🔥 Discord Feniks (Phoenix)** – Orbek działa w Feniksie – nowej aplikacji Discorda napisanej w Rust – przez Sunbirda, loader wtyczek do niej. Zainstaluj Sunbirda (sunbird.tools) i raz uruchom przez niego Discorda; panel Orbka pokaże wtedy „Zainstaluj do Feniksa”. Filmy, aktywności i gry działają tam, z panelem postępu nad Twoim kontem; streamy dalej wymagają zwykłego Discorda. Przy włączonym „Klikaj »Odbierz nagrodę« samo” nagrody odbierają się przez API Discorda – gdy Discord chce captchy, otwiera się strona zadań do kliknięcia. Gdy działają oba Discordy, Orbek wybiera ten, którego używasz, i razem z nim zmienia wygląd.
+> **🔥 Discord Feniks (Phoenix)** – Orbek działa w Feniksie – nowej aplikacji Discorda napisanej w Rust – przez Sunbirda, loader wtyczek do niej. Zainstaluj Sunbirda (sunbird.tools) i raz uruchom przez niego Discorda; panel Orbka pokaże wtedy „Zainstaluj do Feniksa”. Filmy, aktywności i gry działają tam, z panelem postępu nad Twoim kontem; streamy dalej wymagają zwykłego Discorda. Przy włączonym „Klikaj »Odbierz nagrodę« samo” nagrody odbierają się przez API Discorda – gdy Discord chce captchy, Orbek sam klika przycisk na stronie zadań, a Ty tylko rozwiązujesz captchę. Gdy działają oba Discordy, Orbek wybiera ten, którego używasz, i razem z nim zmienia wygląd.
 
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>

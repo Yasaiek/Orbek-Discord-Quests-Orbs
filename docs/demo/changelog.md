@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.4 (plugin 0.7.4)
+- ✨ **Orbek clicks “Claim reward” in Discord Phoenix by itself.** When Discord wants a captcha, Orbek finds the reward on the Quests page, scrolls to it and presses the button. All that is left for you is the captcha. Your mouse and keyboard stay free.
+- 🔧 **The reward window closes by itself.** After a claim Discord's window with the Orbs stayed open and covered the next reward. Orbek now closes it and goes on. If you like to look at your rewards, switch off “Close the reward window at once”: then it goes away only before the next one.
+- 🔧 **A second try for refused rewards.** When Discord refuses a reward with an error such as “Unknown Message”, Orbek tries it with the button on the Quests page. After updating Orbek, click “Update plugin” in its panel; Phoenix restarts by itself.
+
 ## 0.7.3 (plugin 0.7.3)
 - ✨ **A captcha no longer stops claiming in Discord Phoenix.** When Discord wants a captcha, Orbek opens the Quests page and a small window says which reward to claim. You click “Claim reward” there and solve the captcha; Orbek sees the reward come and claims the rest by itself. At the next captcha it waits for you again.
 - ⚡ **Skip or stop.** The same window can skip that reward or end claiming. Without you, Orbek waits 10 minutes and leaves the rewards for later. After updating Orbek, click “Update plugin” in its panel; Phoenix restarts by itself.

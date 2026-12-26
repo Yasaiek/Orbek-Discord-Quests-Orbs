@@ -9,7 +9,7 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">报告问题</a> &nbsp;·&nbsp;
   <a href="#support">☕ 支持</a>
 </p>
-> **🔥 Discord Phoenix** – Orbek 通过 Sunbird（Phoenix 的插件加载器）在 Phoenix——用 Rust 重写的 Discord 新应用——中运行。安装 Sunbird（sunbird.tools）并用它启动一次 Discord，Orbek 面板就会显示“安装到 Phoenix”。视频、活动和游戏都能在那里完成，账号上方会显示进度面板；直播仍需要普通版 Discord。开启“自动点击领取奖励”后，奖励通过 Discord API 领取——如果 Discord 需要验证码，会打开任务页面让你点击。两个 Discord 同时打开时，Orbek 会选择你正在用的那个，并随之切换外观。
+> **🔥 Discord Phoenix** – Orbek 通过 Sunbird（Phoenix 的插件加载器）在 Phoenix——用 Rust 重写的 Discord 新应用——中运行。安装 Sunbird（sunbird.tools）并用它启动一次 Discord，Orbek 面板就会显示“安装到 Phoenix”。视频、活动和游戏都能在那里完成，账号上方会显示进度面板；直播仍需要普通版 Discord。开启“自动点击领取奖励”后，奖励通过 Discord API 领取——如果 Discord 需要验证码，Orbek 会在任务页面点击按钮，你只需完成验证码。两个 Discord 同时打开时，Orbek 会选择你正在用的那个，并随之切换外观。
 
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>

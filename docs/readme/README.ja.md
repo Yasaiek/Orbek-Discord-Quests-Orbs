@@ -9,7 +9,7 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">バグを報告</a> &nbsp;·&nbsp;
   <a href="#support">☕ 支援する</a>
 </p>
-> **🔥 Discord Phoenix** – Orbek は Phoenix（Rust で作り直された Discord の新アプリ）で、そのプラグインローダー Sunbird を通じて動きます。Sunbird（sunbird.tools）をインストールして一度それで Discord を起動すると、Orbek のパネルに「Phoenix にインストール」が表示されます。動画・アクティビティ・ゲームが動作し、アカウントの上に進捗パネルが出ます。配信は通常版 Discord が必要です。「報酬受け取りを自動クリック」が有効なら Discord の API で報酬を受け取り、CAPTCHA が必要な場合はクエストページを開きます。両方の Discord が開いていると、Orbek は使っている方を選び、見た目も合わせて切り替えます。
+> **🔥 Discord Phoenix** – Orbek は Phoenix（Rust で作り直された Discord の新アプリ）で、そのプラグインローダー Sunbird を通じて動きます。Sunbird（sunbird.tools）をインストールして一度それで Discord を起動すると、Orbek のパネルに「Phoenix にインストール」が表示されます。動画・アクティビティ・ゲームが動作し、アカウントの上に進捗パネルが出ます。配信は通常版 Discord が必要です。「報酬受け取りを自動クリック」が有効なら Discord の API で報酬を受け取り、CAPTCHA が必要な場合は Orbek がクエストページでボタンを押し、あなたは CAPTCHA を解くだけです。両方の Discord が開いていると、Orbek は使っている方を選び、見た目も合わせて切り替えます。
 
 <p align="center"><img src="../../docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>

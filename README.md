@@ -9,7 +9,7 @@
   <a href="https://github.com/Yasaiek/Orbek-Discord-Quests-Orbs/issues/new">Report a bug</a> &nbsp;·&nbsp;
   <a href="#support">☕ Support</a>
 </p>
-> **🔥 Discord Phoenix** – Orbek works in Phoenix – Discord's new app rebuilt in Rust – through Sunbird, a plugin loader for it. Install Sunbird (sunbird.tools) and start Discord through it once; Orbek's panel then shows “Install for Phoenix”. Videos, activities and games work there, with a progress panel above your account; streams still need the regular Discord. With “Click Claim reward by itself” on, rewards are claimed through Discord's API – when Discord wants a captcha, the Quests page opens for your click. With both Discords open, Orbek picks the one you use and changes its look with it.
+> **🔥 Discord Phoenix** – Orbek works in Phoenix – Discord's new app rebuilt in Rust – through Sunbird, a plugin loader for it. Install Sunbird (sunbird.tools) and start Discord through it once; Orbek's panel then shows “Install for Phoenix”. Videos, activities and games work there, with a progress panel above your account; streams still need the regular Discord. With “Click Claim reward by itself” on, rewards are claimed through Discord's API – when Discord wants a captcha, Orbek clicks the button on the Quests page and you only solve the captcha. With both Discords open, Orbek picks the one you use and changes its look with it.
 
 <p align="center"><img src="docs/img/panel.png" alt="Orbek" width="880"></p>
 <table align="center"><tr>
